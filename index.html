@@ -163,6 +163,9 @@
   #d-proxy[hidden] { display: none; }
   #doc.proxy-open .d-canvas { display: none; }
   #d-proxy .dp-bar { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 8px 0 16px; border-bottom: 1px solid #dadce0; background: #fff; color: #1f1f1f; font: 400 14px/1.2 Arial, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; }
+  #d-proxy .dp-back { flex: 0 0 auto; width: 32px; height: 32px; margin-left: -8px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: #444746; font-size: 18px; line-height: 1; cursor: pointer; }
+  #d-proxy .dp-back:hover:enabled { background: #f1f3f4; }
+  #d-proxy .dp-back:disabled { color: #c4c7c5; cursor: default; }
   #d-proxy .dp-ic { flex: 0 0 auto; width: 15px; height: 20px; }
   #d-proxy .dp-note { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #5f6368; font-size: 12px; }
   #d-proxy .dp-note button { padding: 0; border: 0; background: none; color: #0b57d0; font: inherit; text-decoration: underline; cursor: pointer; }
@@ -970,6 +973,7 @@
   </div>
   <div id="d-proxy" hidden>
     <div class="dp-bar">
+      <button type="button" class="dp-back" data-doc="proxyback" title="뒤로" aria-label="뒤로" disabled>←</button>
       <svg class="dp-ic" viewBox="0 0 30 40" aria-hidden="true"><path d="M20 0H3a3 3 0 0 0-3 3v34a3 3 0 0 0 3 3h24a3 3 0 0 0 3-3V10z" fill="#4285f4"/><path d="M20 0v7a3 3 0 0 0 3 3h7z" fill="#a1c2fa"/><path d="M7 18h16v2.4H7zm0 5h16v2.4H7zm0 5h16v2.4H7zm0 5h10v2.4H7z" fill="#fff"/></svg>
       <span>미리보기</span><span class="dp-note" id="d-proxy-note" role="status"></span>
       <button type="button" class="dp-x" data-doc="proxyclose" title="닫기 (Esc)" aria-label="미리보기 닫기">✕</button>
@@ -1382,6 +1386,7 @@ const SHORTCUTS = [
 // 업데이트 내역 (도움말 메뉴, 설정). 새 기능을 올리면 맨 위에 추가한다
 const CHANGELOG = [
   ['11월 29일', [
+    '미리보기 위 막대에 ← 뒤로 단추를 넣었어요. 검색 결과에서 문서를 연 뒤 누르면 보던 검색 결과로 돌아가요. 주소창·방문 기록은 그대로 남지 않아요',
     '미리보기 첫 화면을 문서 모양 검색창으로 바꿨어요. 구글 대신 Bing으로 찾고, 검색 결과도 우리 화면에 직접 그려서 새 탭 없이 열려요. 주소를 넣으면 그 사이트가 바로 열려요. 프록시 엔진은 그대로 두고 앞단 화면만 우리 것으로 바꾼 거예요',
     '미리보기 안의 검색창을 눌러도 입력이 유지돼요. 전에는 영상 플레이어 때문에 포커스를 0.1초 만에 도로 가져가서 글자를 칠 수 없었어요',
   ]],
@@ -1549,6 +1554,11 @@ window.addEventListener('message', e => {
   if (e.data && e.data.smProxy === 'error' && $('#d-proxy') && !$('#d-proxy').hidden) {
     proxyNote('미리보기를 열지 못했어요. <button type="button" data-doc="proxyretry">다시 시도</button>');
   }
+  // 미리보기 화면이 뒤로 갈 곳이 있는지 알려 오면 막대의 '뒤로' 단추를 켠다
+  if (e.data && e.data.smProxy === 'nav') {
+    const backBtn = $('[data-doc="proxyback"]');
+    if (backBtn) backBtn.disabled = !e.data.back;
+  }
 });
 
 document.addEventListener('click', e => {
@@ -1572,6 +1582,7 @@ document.addEventListener('click', e => {
   if (d.dataset.doc === 'print') window.print();
   if (d.dataset.doc === 'proxy') openProxy();
   if (d.dataset.doc === 'proxyclose') proxyClose();
+  if (d.dataset.doc === 'proxyback') proxyBack();
   if (d.dataset.doc === 'proxyretry') { proxy.force = true; proxyConnect(); }
   if (d.dataset.doc === 'countclose') $('#d-count').hidden = true;
   if (d.dataset.doc === 'keys') showKeys();
@@ -4435,6 +4446,10 @@ function proxyClose() {
   if (doc) doc.classList.remove('proxy-open');
   proxyNote('');
 }
+// 미리보기 화면 안에서만 쌓인 방문 기록을 되돌린다(앱 주소·브라우저 기록은 그대로)
+function proxyBack() {
+  try { if (proxy.frame) proxy.frame.contentWindow.postMessage({ smProxy: 'back' }, '*'); } catch (_) {}
+}
 // 티켓 → 세션 쿠키 → 확인 순서. 렌더 무료 서버는 잠들면 첫 응답이 1분 가까이 걸려서 오래 기다리게 안내한다
 async function proxyConnect() {
   const origin = proxy.origin, win = $('#d-proxy');
@@ -4460,6 +4475,8 @@ async function proxyConnect() {
     // 미리보기를 새 세션으로 다시 열어야 한다(그대로 두면 옛 세션의 오류 화면에 갇힌다)
     if (!proxy.frame || proxy.frame.dataset.origin !== origin || proxy.start !== start || proxy.force || proxy.session !== session) {
       if (proxy.frame) proxy.frame.remove();
+      const backBtn = $('[data-doc="proxyback"]');
+      if (backBtn) backBtn.disabled = true;
       proxy.start = start;
       proxy.session = session;
       const frame = document.createElement('iframe');
