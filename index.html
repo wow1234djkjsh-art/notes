@@ -1097,8 +1097,9 @@ const CONFIG = {
   meUrl: '/api/me',
   panicUrl: 'https://docs.google.com/document/u/0/',
   proxyUrl: 'https://stealth-music-proxy.onrender.com',
-  // 문서 안 '미리보기' 창을 열면 처음 뜨는 주소. 프록시 안에서 링크를 눌러 옮겨 다닐 수 있다
-  proxyStart: 'https://www.google.com/',
+  // 문서 안 '미리보기' 창의 시작 주소. 비우면 프록시 화면의 문서 모양 검색창이 열리고,
+  // 검색은 구글 대신 Bing으로 한다(결과는 프록시 화면이 직접 그린다). 주소를 넣으면 그 사이트가 바로 열린다
+  proxyStart: '',
 };
 
 const $ = s => document.querySelector(s);
@@ -1380,6 +1381,9 @@ const SHORTCUTS = [
 ];
 // 업데이트 내역 (도움말 메뉴, 설정). 새 기능을 올리면 맨 위에 추가한다
 const CHANGELOG = [
+  ['11월 29일', [
+    '미리보기 첫 화면을 문서 모양 검색창으로 바꿨어요. 구글 대신 Bing으로 찾고, 검색 결과도 우리 화면에 직접 그려서 새 탭 없이 열려요. 주소를 넣으면 그 사이트가 바로 열려요. 프록시 엔진은 그대로 두고 앞단 화면만 우리 것으로 바꾼 거예요',
+  ]],
   ['11월 27일', [
     '곡 목록의 줄에 키보드로 초점을 옮길 수 있게 했어요. ↑/↓ 로 줄 사이를 다니고 Enter 로 재생하며, Shift+F10 이나 메뉴 키로 그 곡의 메뉴를 열어요. 초점이 있는 줄에는 흰 테두리가 보여요. 카드도 Tab 으로 골라 Enter 로 열 수 있어요',
     '창을 좁히면 위쪽 아이콘들이 \'영상 검색\' 위로 올라타던 것을 고쳤어요. 이제는 검색칸이 먼저 줄어들어 자리를 비켜 줘요',
@@ -3495,9 +3499,9 @@ function renderSettings(el) {
     ${setRow('검색 서버가 안 될 때 예비 검색 쓰기', '그때는 검색어가 아래 서버로 가요', boolBox('invidiousOn', store.settings.invidiousOn !== false))}
     <label class="set-col">예비 검색 서버<input type="text" data-setting="invidious" value="${esc(store.settings.invidious || '')}" placeholder="${esc(CONFIG.invidious)}"></label>
     <h2>웹 프록시</h2>
-    <p class="m-hint">프록시 서버 주소를 저장하면 문서 안 '미리보기' 창에서 웹사이트와 브라우저 게임을 열어요. 시작 주소를 비우면 구글이 열리고, 거기서 링크를 눌러 옮겨 다닐 수 있어요. 화면과 주소가 그대로라 방문 기록에 남지 않아요.</p>
+    <p class="m-hint">프록시 서버 주소를 저장하면 문서 안 '미리보기' 창에서 웹사이트와 브라우저 게임을 열어요. 시작 주소를 비우면 문서 모양 검색창이 열리고, 검색은 Bing으로 해요. 주소를 넣으면 그 사이트가 바로 열려요. 화면과 주소가 그대로라 방문 기록에 남지 않아요.</p>
     <label class="set-col">HTTPS 프록시 서버 주소<input type="url" data-setting="proxyUrl" value="${esc(store.settings.proxyUrl || '')}" placeholder="${esc(CONFIG.proxyUrl || 'https://stealth-music-proxy.onrender.com')}" autocomplete="url" spellcheck="false"></label>
-    <label class="set-col">미리보기 시작 주소<input type="url" data-setting="proxyStart" value="${esc(store.settings.proxyStart || '')}" placeholder="${esc(CONFIG.proxyStart)}" autocomplete="url" spellcheck="false"></label>
+    <label class="set-col">미리보기 시작 주소<input type="url" data-setting="proxyStart" value="${esc(store.settings.proxyStart || '')}" placeholder="비우면 검색 화면" autocomplete="url" spellcheck="false"></label>
     ${proxyOrigin() ? `<p class="m-hint">미리보기는 오픈소스 프록시 구성 요소를 씁니다 · <a href="${esc(proxyOrigin())}/credits.html" target="_blank" rel="noreferrer">고지</a></p>` : ''}
     <h2>긴급 탈출</h2>
     <label class="set-col">긴급 탈출로 이동할 주소<input type="text" data-setting="panicUrl" value="${esc(store.settings.panicUrl || '')}" placeholder="${esc(CONFIG.panicUrl)}"></label>
@@ -4397,11 +4401,13 @@ const PROXY_REFRESH_MS = 10 * 60 * 1000;
 const proxy = { origin: '', frame: null, busy: false, timer: 0, slow: 0, abort: null, start: '', session: '', force: false };
 // 미리보기 창이 처음 열 주소 (설정 → 웹 프록시). http/https 주소만 받는다
 function proxyStart() {
+  const raw = String(store.settings.proxyStart || CONFIG.proxyStart || '').trim();
+  if (!raw) return ''; // 비우면 프록시 화면의 검색 페이지가 열린다
   try {
-    const url = new URL(String(store.settings.proxyStart || CONFIG.proxyStart || '').trim());
+    const url = new URL(raw);
     if ((url.protocol === 'https:' || url.protocol === 'http:') && !url.username && !url.password) return url.toString();
   } catch (_) {}
-  return CONFIG.proxyStart;
+  return CONFIG.proxyStart || '';
 }
 function proxyOrigin() {
   try {
@@ -4463,7 +4469,8 @@ async function proxyConnect() {
       frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-downloads allow-modals allow-pointer-lock allow-presentation');
       // 프록시 첫 화면에 시작 주소를 넘겨 주소 입력 없이 바로 연다.
       // 세션은 주소 조각(#)으로 넘겨 서버 기록·로그에 남기지 않는다
-      frame.src = origin + '/?u=' + encodeURIComponent(start) + (session ? '#s=' + encodeURIComponent(session) : '');
+      // 시작 주소가 없으면 프록시 화면의 검색 페이지가 열린다(?u=를 붙이지 않는다)
+      frame.src = origin + '/' + (start ? '?u=' + encodeURIComponent(start) : '') + (session ? '#s=' + encodeURIComponent(session) : '');
       $('#d-proxy-body').appendChild(frame);
       proxy.frame = frame;
     }
