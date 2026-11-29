@@ -1383,6 +1383,7 @@ const SHORTCUTS = [
 const CHANGELOG = [
   ['11월 29일', [
     '미리보기 첫 화면을 문서 모양 검색창으로 바꿨어요. 구글 대신 Bing으로 찾고, 검색 결과도 우리 화면에 직접 그려서 새 탭 없이 열려요. 주소를 넣으면 그 사이트가 바로 열려요. 프록시 엔진은 그대로 두고 앞단 화면만 우리 것으로 바꾼 거예요',
+    '미리보기 안의 검색창을 눌러도 입력이 유지돼요. 전에는 영상 플레이어 때문에 포커스를 0.1초 만에 도로 가져가서 글자를 칠 수 없었어요',
   ]],
   ['11월 27일', [
     '곡 목록의 줄에 키보드로 초점을 옮길 수 있게 했어요. ↑/↓ 로 줄 사이를 다니고 Enter 로 재생하며, Shift+F10 이나 메뉴 키로 그 곡의 메뉴를 열어요. 초점이 있는 줄에는 흰 테두리가 보여요. 카드도 Tab 으로 골라 Enter 로 열 수 있어요',
@@ -2802,9 +2803,11 @@ window.addEventListener('resize', placePlayer);
 $('#main').addEventListener('scroll', placePlayer);
 $('#nowview').addEventListener('scroll', placePlayer, true);
 new ResizeObserver(() => placePlayer()).observe($('#nowview'));
-// 영상 칸 안을 클릭하면 포커스가 YouTube로 넘어가 단축키가 안 먹으므로 바로 돌려받는다
+// 영상 칸 안을 클릭하면 포커스가 YouTube로 넘어가 단축키가 안 먹으므로 바로 돌려받는다.
+// 미리보기처럼 글자를 치는 iframe에서는 뺏지 않는다 (2026-11-29: 검색창 클릭 0.1초 뒤 입력이 풀리던 원인)
 window.addEventListener('blur', () => setTimeout(() => {
-  if (document.activeElement && document.activeElement.tagName === 'IFRAME') { document.activeElement.blur(); window.focus(); }
+  const f = document.activeElement;
+  if (f && f.tagName === 'IFRAME' && f.closest('#yt-wrap')) { f.blur(); window.focus(); }
 }, 0));
 
 // ---------- 렌더링 ----------
