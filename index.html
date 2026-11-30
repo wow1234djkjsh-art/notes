@@ -476,6 +476,10 @@
   .hero-desc { color: rgba(255,255,255,.7); font-size: 14px; margin-bottom: 6px; }
   .hero-sub { font-size: 14px; color: rgba(255,255,255,.9); }
   .hero-sub b { font-weight: 700; color: #fff; }
+  .hero-rate { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin-top: 8px; font-size: 13px; color: rgba(255,255,255,.78); }
+  .hero-rate b { font-weight: 700; color: #ffd76a; }
+  .hero-rate a { color: rgba(255,255,255,.78); text-decoration: underline; text-underline-offset: 2px; }
+  .hero-rate a:hover { color: #fff; }
   .hero.artist { text-shadow: 0 1px 12px rgba(0,0,0,.45); align-items: flex-end; min-height: clamp(300px, 36vh, 400px); background-size: cover; background-position: center 30%; }
   .below { position: relative; }
   .below::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 232px; background: linear-gradient(rgba(0,0,0,.6), var(--pan) 100%), var(--hc); pointer-events: none; transition: background-color .5s; }
@@ -901,6 +905,13 @@
   #quick li:hover { background: #f1f3f4; }
   #quick li .t { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #quick li .d { color: #80868b; }
+  #quick li.q-g { padding: 8px 6px 2px; color: #80868b; font-size: 11px; cursor: default; }
+  #quick li.q-g:hover { background: none; }
+  #quick li.q-a .mi { width: 16px; height: 16px; flex: none; color: #5f6368; }
+  #quick li.q-a .k { margin-left: auto; color: #80868b; font-size: 11px; white-space: nowrap; }
+  #quick li.q-a.danger .mi, #quick li.q-a.danger .t, #quick li.q-a.danger .k { color: #d93025; }
+  #quick li.q-tip { color: #80868b; cursor: default; }
+  #quick li.q-tip:hover { background: none; }
   #quick .q-now { border-top: 1px solid #eee; margin-top: 8px; padding-top: 8px; }
   #quick .q-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #202124; }
   #quick .q-seek { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #80868b; margin: 4px 0; }
@@ -1150,7 +1161,7 @@ const fmt = s => { s = Math.max(0, Math.floor(s || 0)); const h = Math.floor(s /
 // ---------- 저장소 ----------
 const KEY = 'sm.v1';
 const STORE_MAX = 4500000; // 브라우저 저장 공간은 글자 약 500만 개
-const defaults = () => ({ liked: [], disliked: [], video: { liked: [], disliked: [], stats: {}, recent: [] }, playlists: [], recent: [], stats: {}, volume: 70, repeat: 'off', shuffle: false, smart: false, autoLog: [], autoSeq: 0, dayStats: {}, daily: {}, blocked: {}, panel: 'now', doc: null, settings: {}, following: [], folders: [], searches: [], pins: ['liked'], played: {}, lib: {}, lyricShift: {}, lyricPick: {}, albums: {}, savedAlbums: [], noArtist: [], ratings: {}, snoozed: {} });
+const defaults = () => ({ liked: [], disliked: [], video: { liked: [], disliked: [], stats: {}, recent: [] }, playlists: [], recent: [], stats: {}, volume: 70, repeat: 'off', shuffle: false, smart: false, autoLog: [], autoSeq: 0, dayStats: {}, daily: {}, blocked: {}, panel: 'now', doc: null, settings: {}, following: [], folders: [], searches: [], pins: ['liked'], played: {}, lib: {}, lyricShift: {}, lyricPick: {}, albums: {}, savedAlbums: [], noArtist: [], ratings: {}, snoozed: {}, people: {} });
 // 이 브라우저에 저장된 게 하나도 없으면 처음 온 사람 (첫 방문 안내용)
 const FIRST_VISIT = (() => { try { return !localStorage.getItem(KEY); } catch (e) { return false; } })();
 // 저장된 기록을 못 읽었을 때 빈 기록으로 덮어쓰면 다 날아간다:
@@ -1416,6 +1427,8 @@ const CHANGELOG = [
     '싫어요 대신 30일 동안만 추천에서 빼 두는 스누즈를 넣었어요. 곡의 더보기 메뉴에서 켜고 끌 수 있고, 설정에서 한 번에 풀 수 있어요',
     '설정 → 재생하기에 새 곡 발굴을 넣었어요. 익숙한 곡 위주와 새로운 가수 위주 사이에서 자동 추천의 비중이 달라져요. 새 가수 위주는 믹스에서 아는 가수와 인기 채널도 크게 줄여서 아이돌 인기곡만 이어지는 일을 줄여요',
     '곡 목록의 각 줄에서 바로 플레이리스트에 추가할 수 있어요. 검색에서 곡이 없어도 앨범을 찾았으면 앨범 선반을 보여 주고, 앨범 화면에서는 전체 재생을 누를 수 있어요',
+    '앨범 화면에 사람들 평점(Discogs 5점 평균과 평가 수)을 넣었어요. 평점이 없으면 없다고 적고, 리드머에서 그 앨범 리뷰를 찾아보는 링크도 함께 두었어요',
+    '빠른 메뉴(Ctrl+J)를 바로 가기 판으로 바꿨어요. 검색창이 빈 동안 홈·좋아요·내 별점·설정 같은 이동과 재생·좋아요·스누즈, 문서로 돌아가기·웹 프록시·단축키·긴급 탈출을 한 판에 모았고, 글자를 치면 이름으로 걸러져 하나만 남으면 Enter로 바로 실행해요',
   ]],
   ['11월 29일', [
     '미리보기 위 막대에 ← 뒤로 단추를 넣었어요. 검색 결과에서 문서를 연 뒤 누르면 보던 검색 결과로 돌아가요. 주소창·방문 기록은 그대로 남지 않아요',
@@ -2767,12 +2780,15 @@ function toggleQuick(force) {
   $('#quick').hidden = !quickOpen;
   if (quickOpen) {
     if (mode === 'music') setMode('doc');
+    // 열 때마다 빈 칸에서 시작한다: 지난번에 치던 말이 남아 바로 가기 대신 걸러진 목록이 보이면 헷갈린다
+    $('#q-input').value = '';
+    quickQuery = '';
     placeQuick();
     renderQuickNow();
     if (quickLyricsOpen) renderQuickLyrics();
     if (quickVideoOpen) renderQuickVideo();
     if (quickSettingsOpen) renderQuickSettings();
-    if (!quickLyricsOpen && !quickVideoOpen && !quickSettingsOpen) setTimeout(() => $('#q-input').focus(), 0);
+    if (!quickLyricsOpen && !quickVideoOpen && !quickSettingsOpen) { renderQuickActs($('#q-input').value); setTimeout(() => $('#q-input').focus(), 0); }
   }
   placePlayer();
 }
@@ -2795,6 +2811,7 @@ function setQuickView(view) {
   if (quickLyricsOpen) renderQuickLyrics();
   if (quickVideoOpen) renderQuickVideo();
   if (quickSettingsOpen) renderQuickSettings();
+  if (view === 'search') renderQuickActs($('#q-input').value);
   if (view === 'search' && quickOpen) setTimeout(() => $('#q-input').focus(), 0);
   placePlayer();
 }
@@ -3427,6 +3444,50 @@ function toggleAlbumSave(id) {
 }
 const dateKo = s => { const [y, m, d] = String(s).split('-').map(Number); return y && m && d ? `${y}년 ${m}월 ${d}일` : ''; };
 const albumRow = (id, x, i) => `<div class="trk alb-row${x.yt === null ? ' alb-miss' : ''}"><span class="n"><span class="num">${x.no}</span>${x.yt === null ? '' : `<button class="rp" data-act="albplay" data-id="${esc(id)}" data-i="${i}" title="재생">${ic('play')}</button>`}</span><div class="tt"><div class="tx"><div class="t1">${esc(x.t)}</div><div class="t2">${esc(x.a)}</div></div></div><div class="tail"><span class="c-dur">${fmt(x.ms / 1000)}</span></div></div>`;
+
+// 사람들 평점: Discogs 공개 평점(5점 평균과 평가 수). 키 없이 브라우저에서 바로 부른다.
+// 앨범 제목으로 릴리스를 찾고 가수·발매 연도가 맞는 것을 먼저 고른 뒤 평점을 읽는다. 한 번 본 앨범은 14일 동안 다시 묻지 않는다
+const DISCOGS = 'https://api.discogs.com', PEOPLE_TTL = 14 * 864e5;
+const peopleRatings = new Map();
+const peopleName = s => String(s || '').toLowerCase().normalize('NFKC').replace(/[([][^)\]]*[)\]]/g, ' ').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const peopleKey = a => peopleName(a.a) + '|' + peopleName(a.n);
+async function discogsGet(path) {
+  const r = await fetch(DISCOGS + path, { headers: { accept: 'application/json' } });
+  if (!r.ok) throw new Error('discogs ' + r.status);
+  return r.json();
+}
+// 아직 모르면 null을 돌려주고 뒤에서 찾아 화면을 다시 그린다. 찾는 동안 같은 앨범을 다시 묻지 않는다
+function peopleRating(a) {
+  const key = peopleKey(a), hit = peopleRatings.has(key) ? peopleRatings.get(key) : store.people[key];
+  if (hit) {
+    peopleRatings.set(key, hit);
+    if (Date.now() - hit.at < PEOPLE_TTL) return hit;
+  }
+  if (peopleRatings.has(key)) return null;
+  peopleRatings.set(key, null);
+  const want = peopleName(a.n), who = peopleName(a.a), year = String(a.y || '');
+  // 제목이 같은 것을 먼저 믿고, 한글 제목과 영어 제목이 엇갈리는 경우를 위해 가수+연도를 함께 본다.
+  // 그래도 못 고르면 결과가 한두 개뿐일 때만 연도로 고른다 (같은 제목의 다른 앨범을 붙이지 않으려고)
+  const score = x => {
+    const t = peopleName(x.title), alb = !!want && t.includes(want), sameYear = !!year && String(x.year) === year;
+    if (!alb && !(who && t.includes(who) && sameYear)) return -1;
+    return (alb ? 4 : 0) + (who && t.includes(who) ? 3 : 0) + (sameYear ? 2 : 0) + Math.min(1, (+x.community?.have || 0) / 100);
+  };
+  discogsGet('/database/search?' + new URLSearchParams({ q: `${a.a} ${a.n}`, type: 'release', per_page: '10' }))
+    .then(s => {
+      const list = s.results || [], ranked = list.map(x => ({ x, n: score(x) })).filter(v => v.n >= 0).sort((p, q) => q.n - p.n);
+      const pick = ranked[0]?.x || (list.length && list.length <= 3 ? list.find(x => String(x.year) === year) || list[0] : null);
+      return pick ? discogsGet('/releases/' + pick.id) : null;
+    })
+    .then(d => ({ avg: +d?.community?.rating?.average || 0, count: +d?.community?.rating?.count || 0, uri: +d?.community?.rating?.count ? String(d.uri || '') : '', at: Date.now() }))
+    .catch(() => ({ avg: 0, count: 0, uri: '', at: Date.now() }))
+    .then(v => {
+      peopleRatings.set(key, v); store.people[key] = v; save();
+      if (v.count && route.name === 'album' && String(route.id) === String(a.id)) renderMain();
+    });
+  return null;
+}
+const peopleStars = avg => '★'.repeat(Math.round(avg)) + '☆'.repeat(5 - Math.round(avg));
 function renderAlbum(el, r) {
   const id = String(r.id), key = 'al:' + id, d = albumShown.get(id);
   if (d === undefined) {
@@ -3443,9 +3504,12 @@ function renderAlbum(el, r) {
   const discs = d.tracks.some(x => x.disc > 1);
   let found = 0, disc = 0;
   const rows = d.tracks.map((x, i) => (discs && x.disc !== disc ? `<div class="disc">디스크 ${disc = x.disc}</div>` : '') + (x.yt ? trackRow(key, x.yt, found++, { album: false, pic: false, no: x.no }) : albumRow(id, x, i))).join('');
-  const disco = discoOf(a.a, a.aid), others = (disco?.albums || []).filter(x => String(x.id) !== id).slice(0, 8);
+  const disco = discoOf(a.a, a.aid), others = (disco?.albums || []).filter(x => String(x.id) !== id).slice(0, 8), ppl = peopleRating(a);
+  const rhy = `http://m.rhythmer.net/src/search.php?q=${encodeURIComponent(`${a.a} ${a.n}`)}`;
+  // 사람들 평점은 찾는 동안에는 줄을 비워 두고, 다 찾으면 "아직 없음"까지 보여 준다 (있는 척하지 않는다)
+  const rateLine = ppl ? `<div class="hero-rate">${ppl.count ? `<span title="Discogs 사람들 평점 · ${ppl.count}명">사람들 <b>${peopleStars(ppl.avg)}</b> ${ppl.avg.toFixed(1)} · ${ppl.count}명</span>` : '<span>사람들 평점 아직 없음</span>'}<a href="${rhy}" target="_blank" rel="noopener noreferrer" title="리드머에서 이 앨범의 리뷰를 찾아요">리드머 리뷰 찾기</a></div>` : '';
   el.innerHTML = stickBar(title, key) + `
-    <div class="hero">${a.c ? `<img class="art" src="${esc(a.c)}" alt="">` : `<div class="art">${ic('note')}</div>`}<div class="hero-t"><div class="hero-type">${albumKind(a.n)}</div><h1>${esc(title)}</h1><div class="hero-sub">${disco?.small ? `<img class="alb-who" src="${esc(disco.small)}" alt="">` : ''}<a data-act="artist" data-id="${esc(a.a)}"><b>${esc(a.a)}</b></a>${a.y ? ` • ${esc(a.y)}` : ''} • ${a.count || d.tracks.length}곡${total ? `, ${longTime(total)}` : ''}</div></div></div>
+    <div class="hero">${a.c ? `<img class="art" src="${esc(a.c)}" alt="">` : `<div class="art">${ic('note')}</div>`}<div class="hero-t"><div class="hero-type">${albumKind(a.n)}</div><h1>${esc(title)}</h1><div class="hero-sub">${disco?.small ? `<img class="alb-who" src="${esc(disco.small)}" alt="">` : ''}<a data-act="artist" data-id="${esc(a.a)}"><b>${esc(a.a)}</b></a>${a.y ? ` • ${esc(a.y)}` : ''} • ${a.count || d.tracks.length}곡${total ? `, ${longTime(total)}` : ''}</div>${rateLine}</div></div>
     <div class="below">${actBar(key, { more: 'albmore', id, find: false, extra: `<button class="pill" data-act="playalbums" data-id="${esc(id)}">${ic('play')}전체 재생</button><button class="ab${saved ? ' on' : ''}" data-act="albsave" data-id="${esc(id)}" title="${saved ? '내 라이브러리에서 삭제' : '내 라이브러리에 저장하기'}">${ic(saved ? 'check-circle' : 'add-circle')}</button>` })}
     <div class="tbl noalb nodate"><div class="thead"><span class="n">#</span><span>제목</span><span class="tail">${ic('clock')}</span></div>${rows}</div>
     <div class="alb-end">${a.date ? `<div>${esc(dateKo(a.date))}</div>` : ''}${a.copy ? `<div class="alb-copy">${esc(a.copy)}</div>` : ''}</div>
@@ -4911,6 +4975,7 @@ document.addEventListener('click', e => {
     case 'video': go(route.name === 'video' ? lastRoute : { name: 'video' }); break;
     case 'quickclose': toggleQuick(false); break;
     case 'quickview': setQuickView(el.dataset.view); break;
+    case 'qact': quickShown[+el.dataset.i]?.run(); break;
     case 'quicklyrics': toggleQuickLyrics(); break;
     case 'quickshuffle': cycleShuffle(); if (quickSettingsOpen) renderQuickSettings(); break;
     case 'quickfullsettings': toggleQuick(false); setMode('music'); go({ name: 'settings' }); break;
@@ -5545,6 +5610,47 @@ function renderQuickSettings() {
     <button class="q-settings-all" data-act="quickfullsettings">모든 설정 열기</button>`;
 }
 
+// 빠른 메뉴의 바로 가기. 음악 화면에 들어가지 않고도 되는 일과 문서·안전 쪽 일을 같이 두어,
+// 검색창이 빈 동안 무엇을 할 수 있는지 한눈에 보인다. 글자를 치면 이름으로 걸러진다
+const quickGo = r => { toggleQuick(false); if (mode !== 'music') setMode('music'); go(r); };
+const onTrack = fn => () => { const t = current(); if (!t) return toast('틀고 있는 곡이 없어요'); fn(t); };
+const QUICK_ACTS = [
+  ['음악', [
+    ['m-home', '홈', [], () => quickGo({ name: 'home' })],
+    ['m-search', '검색', [], () => quickGo({ name: 'search' })],
+    ['m-heart', '좋아요한 곡', [], () => quickGo({ name: 'liked' })],
+    ['i-star', '내 별점', [], () => quickGo({ name: 'rated' })],
+    ['m-download', '다운로드', [], () => quickGo({ name: 'downloads' })],
+    ['m-play', '재생 / 일시정지', ['Space'], togglePlay],
+    ['m-next', '다음 곡', ['Alt', '.'], skipNext],
+    ['m-prev', '이전 곡', ['Alt', ','], prev],
+    ['m-heart-o', '지금 곡 좋아요', ['Alt', 'L'], onTrack(t => { toggleLike(t, curKind()); toast(isLiked(t.id, curKind()) ? '좋아요에 추가했어요' : '좋아요를 취소했어요'); })],
+    ['m-moon', '지금 곡 30일 스누즈', [], onTrack(t => { toggleSnooze(t); toast(isSnoozed(t.id) ? '30일 동안 추천에서 뺐어요' : '다시 추천에 나와요'); })],
+    ['m-settings', '설정', [], () => { toggleQuick(false); if (mode !== 'music') setMode('music'); go({ name: 'settings' }); }],
+  ]],
+  ['문서 · 안전', [
+    ['m-doc', '문서로 돌아가기', ['Alt', 'M'], () => { toggleQuick(false); if (mode !== 'doc') setMode('doc'); }],
+    ['m-browse', '웹 프록시', ['Alt', 'P'], () => { toggleQuick(false); openProxy(); }],
+    ['m-menu', '단축키', ['Ctrl', '/'], showKeys],
+    ['m-clock', '업데이트 내역', [], showLog],
+    ['m-lock', '긴급 탈출', ['Alt', 'K'], panic],
+  ]],
+];
+const quickFlat = QUICK_ACTS.flatMap(([group, items]) => items.map(([icon, label, keys, run]) => ({ group, icon, label, keys, run })));
+let quickShown = quickFlat;
+function renderQuickActs(q = '') {
+  const s = q.trim().toLowerCase(), list = s ? quickFlat.filter(a => a.label.toLowerCase().includes(s)) : quickFlat;
+  quickShown = list;
+  const ul = $('#q-results');
+  if (!list.length) { ul.innerHTML = '<li class="q-tip">바로 가기가 없어요. Enter를 누르면 곡을 찾아요</li>'; return; }
+  let group = '';
+  ul.innerHTML = list.map((a, i) => {
+    const head = a.group !== group ? `<li class="q-g">${esc(group = a.group)}</li>` : '';
+    const key = a.keys.length ? `<span class="k">${a.keys.join(' + ')}</span>` : '';
+    return head + `<li class="q-a${a.label === '긴급 탈출' ? ' danger' : ''}" data-act="qact" data-i="${i}" title="${esc(a.label)}"><svg class="mi" aria-hidden="true"><use href="#${esc(a.icon)}"/></svg><span class="t">${esc(a.label)}</span>${key}</li>`;
+  }).join('');
+}
+
 // 다른 가사 고르기. 창을 연 곡에 적용한다 (창이 열린 사이에 다음 곡으로 넘어갈 수 있다)
 const lyricFind = { song: null, turn: 0 };
 const noBrackets = s => s.replace(BRACKET, ' ').replace(/\s+/g, ' ').trim() || s;
@@ -5662,10 +5768,22 @@ function renderMini() {
   d.querySelector('#p').innerHTML = svg(playing ? 'pause' : 'play');
 }
 
-// 빠른 패널 검색
+// 빠른 패널 검색. 빈 칸에는 바로 가기를 보여 주고, 글자를 치면 바로 가기를 거른다
 let quickResults = [], quickSeq = 0;
+let quickQuery = '';
+$('#q-input').addEventListener('input', e => {
+  if (e.target.value.trim() === quickQuery) return;
+  quickQuery = e.target.value.trim();
+  renderQuickActs(e.target.value);
+});
 $('#q-input').addEventListener('keydown', async e => {
   if (e.key !== 'Enter') return;
+  const q = e.target.value.trim();
+  // 바로 가기 이름을 그대로 치고 Enter를 누르면 그 일을 한다 ('설정' → 설정 열기). 곡 이름 검색을 가로채지 않게 정확히 같을 때만
+  const act = q ? quickShown.find(a => a.label.toLowerCase() === q.toLowerCase()) : null;
+  if (act) { act.run(); return; }
+  if (!q) return;
+  quickQuery = q;
   const ul = $('#q-results'), seq = ++quickSeq;
   ul.innerHTML = '<li>검색 중…</li>';
   let res;
