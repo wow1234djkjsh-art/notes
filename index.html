@@ -3480,9 +3480,11 @@ function peopleRating(a) {
       return pick ? discogsGet('/releases/' + pick.id) : null;
     })
     .then(d => ({ avg: +d?.community?.rating?.average || 0, count: +d?.community?.rating?.count || 0, uri: +d?.community?.rating?.count ? String(d.uri || '') : '', at: Date.now() }))
-    .catch(() => ({ avg: 0, count: 0, uri: '', at: Date.now() }))
+    // 못 물어봤을 때(연결 실패·429)는 이번 화면에서만 "없음"으로 두고 저장하지 않는다: 다음에 열 때 다시 묻는다
+    .catch(() => ({ avg: 0, count: 0, uri: '', at: Date.now(), temp: true }))
     .then(v => {
-      peopleRatings.set(key, v); store.people[key] = v; save();
+      peopleRatings.set(key, v);
+      if (!v.temp) { store.people[key] = v; save(); }
       if (v.count && route.name === 'album' && String(route.id) === String(a.id)) renderMain();
     });
   return null;
