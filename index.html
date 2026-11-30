@@ -565,10 +565,11 @@
   .trk:hover .c-alb, .trk:hover .c-art { color: #fff; }
   .tail { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
   .c-dur { width: 40px; text-align: right; font-variant-numeric: tabular-nums; }
-  .trk button.like, .trk button.more { color: var(--sub); width: 24px; height: 24px; display: grid; place-items: center; opacity: 0; flex: none; }
-  .trk button.like .mi { width: 18px; height: 18px; }
-  .trk button.like:hover, .trk button.more:hover { color: #fff; transform: scale(1.04); }
-  .trk:hover button.like, .trk:hover button.more, .trk.sel button.like, .trk.sel button.more { opacity: 1; }
+  .trk button.like, .trk button.more, .trk button.padd { color: var(--sub); width: 24px; height: 24px; display: grid; place-items: center; opacity: 0; flex: none; }
+  .trk button.like .mi, .trk button.padd .mi { width: 18px; height: 18px; }
+  .trk button.like:hover, .trk button.more:hover, .trk button.padd:hover { color: #fff; transform: scale(1.04); }
+  .trk:hover button.like, .trk:hover button.more, .trk:hover button.padd, .trk.sel button.like, .trk.sel button.more, .trk.sel button.padd { opacity: 1; }
+  @media (hover: none) { .trk button.padd { opacity: 1; } }
   .trk button.like.on { color: var(--acc); opacity: 1; }
   .tbl.compact .trk[data-row] { height: 32px; }
   .tbl.compact .trk img { display: none; }
@@ -651,6 +652,24 @@
   .np-lnote { font-size: 14px; color: rgba(255,255,255,.8); padding-bottom: 48px; }
   .np-kv { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--sub); padding: 4px 0; }
   .np-kv b { color: #fff; font-weight: 500; }
+  .np-note-btn { color: #fff; font-weight: 500; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,.35); }
+  .np-note-btn:hover { border-color: #fff; }
+  .np-note { margin: 6px 0 0; padding: 8px 10px; border-radius: 4px; background: rgba(255,255,255,.07); color: #e8e8e8; font-size: 13px; line-height: 1.5; font-style: italic; }
+  .stars { display: inline-flex; align-items: center; gap: 1px; }
+  .stars button { color: #6a6a6a; font-size: 16px; line-height: 1; padding: 0 1px; transition: color .12s, transform .12s; }
+  .stars button:hover { transform: scale(1.18); }
+  .stars button.on { color: #ffd76a; }
+  .rated-list { display: flex; flex-direction: column; }
+  .rate-row { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 4px; }
+  .rate-row:hover { background: rgba(255,255,255,.07); }
+  .rate-row img { width: 44px; height: 44px; border-radius: 4px; object-fit: cover; flex: none; }
+  .rate-row .tx { flex: 1; min-width: 0; }
+  .rate-row .t1 { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rate-row .t2 { font-size: 13px; color: var(--sub); }
+  .rate-note { margin-top: 2px; font-size: 12px; color: #d6d6d6; font-style: italic; }
+  .rate-stars { flex: none; color: #ffd76a; letter-spacing: 1px; font-size: 13px; }
+  .rate-row .rp, .rate-row .more { width: 32px; height: 32px; flex: none; display: grid; place-items: center; color: var(--sub); }
+  .rate-row .rp:hover, .rate-row .more:hover { color: #fff; }
   .np-artist { display: flex; align-items: center; gap: 12px; }
   .np-artist img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none; }
   .np-artist .tx { flex: 1; min-width: 0; }
@@ -841,6 +860,8 @@
   .m-dlg h3 button { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; color: var(--sub, #b3b3b3); }
   .m-dlg h3 button:hover { color: #fff; background: rgba(255,255,255,.1); }
   .m-dlg p { color: #b3b3b3; line-height: 1.5; margin: 0 0 16px; font-size: 14px; }
+  #note-in { width: 100%; box-sizing: border-box; background: #3e3e3e; border: 1px solid transparent; border-radius: 4px; color: #fff; padding: 12px; font: inherit; font-size: 14px; resize: vertical; }
+  #note-in:focus { border-color: #fff; outline: none; }
   .m-edit { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 16px; }
   .m-edit .cov { width: 180px; height: 180px; border-radius: 4px; background: #333; overflow: hidden; position: relative; display: grid; place-items: center; cursor: pointer; color: #b3b3b3; }
   .m-edit .cov .pic { width: 100%; height: 100%; object-fit: cover; display: grid; place-items: center; }
@@ -940,6 +961,11 @@
   #menu button:hover, #menu2 button:hover { background: rgba(255,255,255,.1); }
   #menu hr, #menu2 hr { border: 0; border-top: 1px solid rgba(255,255,255,.1); margin: 0; }
   #menu .m-cap { color: #b3b3b3; font-size: 12px; font-weight: 700; margin: 0; padding: 10px 12px 6px; }
+  #menu .m-rate { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; color: rgba(255,255,255,.9); }
+  #menu .m-rate > span:first-child { flex: 1; }
+  #menu .m-rate .stars { flex: none; }
+  #menu .m-rate .stars button { width: auto; height: 24px; min-width: 0; padding: 0; display: inline-block; }
+  #menu .m-rate-clear { flex: none; width: auto; height: 24px; padding: 0 6px; font-size: 11px; color: #b3b3b3; }
   #toast { position: fixed; left: 50%; bottom: 100px; transform: translateX(-50%); background: #323232; color: #fff; padding: 9px 16px; border-radius: 6px; font-size: 13px; z-index: 90; pointer-events: none; }
   #music:not([hidden]) ~ #toast { background: #fff; color: #000; border-radius: 4px; padding: 8px 12px; font-size: 14px; font-family: Figtree, "Noto Sans KR", "Malgun Gothic", sans-serif; box-shadow: 0 4px 12px rgba(0,0,0,.3); }
   ::-webkit-scrollbar { width: 10px; height: 10px; }
@@ -1124,7 +1150,7 @@ const fmt = s => { s = Math.max(0, Math.floor(s || 0)); const h = Math.floor(s /
 // ---------- 저장소 ----------
 const KEY = 'sm.v1';
 const STORE_MAX = 4500000; // 브라우저 저장 공간은 글자 약 500만 개
-const defaults = () => ({ liked: [], disliked: [], video: { liked: [], disliked: [], stats: {}, recent: [] }, playlists: [], recent: [], stats: {}, volume: 70, repeat: 'off', shuffle: false, smart: false, autoLog: [], autoSeq: 0, dayStats: {}, daily: {}, blocked: {}, panel: 'now', doc: null, settings: {}, following: [], folders: [], searches: [], pins: ['liked'], played: {}, lib: {}, lyricShift: {}, lyricPick: {}, albums: {}, savedAlbums: [], noArtist: [] });
+const defaults = () => ({ liked: [], disliked: [], video: { liked: [], disliked: [], stats: {}, recent: [] }, playlists: [], recent: [], stats: {}, volume: 70, repeat: 'off', shuffle: false, smart: false, autoLog: [], autoSeq: 0, dayStats: {}, daily: {}, blocked: {}, panel: 'now', doc: null, settings: {}, following: [], folders: [], searches: [], pins: ['liked'], played: {}, lib: {}, lyricShift: {}, lyricPick: {}, albums: {}, savedAlbums: [], noArtist: [], ratings: {}, snoozed: {} });
 // 이 브라우저에 저장된 게 하나도 없으면 처음 온 사람 (첫 방문 안내용)
 const FIRST_VISIT = (() => { try { return !localStorage.getItem(KEY); } catch (e) { return false; } })();
 // 저장된 기록을 못 읽었을 때 빈 기록으로 덮어쓰면 다 날아간다:
@@ -1385,6 +1411,12 @@ const SHORTCUTS = [
 ];
 // 업데이트 내역 (도움말 메뉴, 설정). 새 기능을 올리면 맨 위에 추가한다
 const CHANGELOG = [
+  ['11월 30일', [
+    '곡마다 1~5 별점과 한 줄 감상을 남길 수 있어요. 별점이 높은 곡은 자동 추천의 씨앗으로 더 자주 쓰이고, 왼쪽 라이브러리의 내 별점에서 모아 볼 수 있어요',
+    '싫어요 대신 30일 동안만 추천에서 빼 두는 스누즈를 넣었어요. 곡의 더보기 메뉴에서 켜고 끌 수 있고, 설정에서 한 번에 풀 수 있어요',
+    '설정 → 재생하기에 새 곡 발굴을 넣었어요. 익숙한 곡 위주와 새로운 가수 위주 사이에서 자동 추천의 비중이 달라져요. 새 가수 위주는 믹스에서 아는 가수와 인기 채널도 크게 줄여서 아이돌 인기곡만 이어지는 일을 줄여요',
+    '곡 목록의 각 줄에서 바로 플레이리스트에 추가할 수 있어요. 검색에서 곡이 없어도 앨범을 찾았으면 앨범 선반을 보여 주고, 앨범 화면에서는 전체 재생을 누를 수 있어요',
+  ]],
   ['11월 29일', [
     '미리보기 위 막대에 ← 뒤로 단추를 넣었어요. 검색 결과에서 문서를 연 뒤 누르면 보던 검색 결과로 돌아가요. 주소창·방문 기록은 그대로 남지 않아요',
     '미리보기 첫 화면을 문서 모양 검색창으로 바꿨어요. 구글 대신 Bing으로 찾고, 검색 결과도 우리 화면에 직접 그려서 새 탭 없이 열려요. 주소를 넣으면 그 사이트가 바로 열려요. 프록시 엔진은 그대로 두고 앞단 화면만 우리 것으로 바꾼 거예요',
@@ -1865,6 +1897,21 @@ function setVolume(v) {
 // @@autoplay-pure-start
 // mine: 내 기록, mix: 지금 곡의 YouTube 믹스, taste: 내 취향 곡의 믹스, artist: 아는 가수의 안 들어 본 곡 (인기 음악은 뺐다. 비중은 임시)
 const AUTO_WEIGHTS = { mine: 50, mix: 30, taste: 15, artist: 5 };
+// 탐색 성향: 0 익숙한 곡, 1 균형, 2 새로운 곡. 새 곡 쪽은 믹스·취향 묶음을 늘려 잡는다
+function autoWeights() {
+  const d = Math.max(0, Math.min(2, Number(store.settings.discovery ?? 1))), k = d - 1;
+  return { mine: AUTO_WEIGHTS.mine * (1 - 0.35 * k), mix: AUTO_WEIGHTS.mix * (1 + 0.55 * k), taste: AUTO_WEIGHTS.taste * (1 + 0.25 * k), artist: AUTO_WEIGHTS.artist };
+}
+// 새 가수 위주: 믹스가 인기 아이돌·아는 가수만 물어 오는 일을 줄인다.
+// 후보를 지우지 않고 무게만 낮춰서, 정말 후보가 없을 때는 곡이 끊기지 않게 한다.
+function discoveryFactor(t, known, chart) {
+  const d = Math.max(0, Math.min(2, Number(store.settings.discovery ?? 1)));
+  if (!d) return 1;
+  const names = artistsOf(t).map(a => artistKey(a.name));
+  const familiar = names.some(n => known.has(n)), charted = names.some(n => chart.has(n));
+  if (d >= 2) return familiar || charted ? 0.22 : 1.65;
+  return familiar || charted ? 0.82 : 1.06;
+}
 // 싫어요: 아예 막지 않고 덜 나오게. 그 곡 자체, 같은 채널, 그 곡 YouTube 믹스에 있던 곡 (해당되면 곱해짐)
 const DISLIKE = { self: 0.1, artist: 0.5, similar: 0.8 };
 // 링크로 붙여 넣은 곡의 채널 자리 (가수가 아니므로 같은 가수 감점에서 뺀다)
@@ -1901,15 +1948,18 @@ function recency(last, now) {
 }
 const monthKey = ms => { const d = new Date(ms); return d.getFullYear() * 100 + d.getMonth() + 1; };
 // 내 기록 묶음: 점수에 이번 달 들은 횟수를 더하고 최근성을 곱한다
-function minePool(stats, likedTracks, now = Date.now()) {
+function minePool(stats, likedTracks, now = Date.now(), ratings = {}) {
   const liked = new Set(likedTracks.map(t => t.id));
   const pool = [];
   for (const id in stats) {
     const s = stats[id], month = s.m && s.m[0] === monthKey(now) ? s.m[1] : 0;
-    const w = (scoreOf(s, liked.has(id)) + month) * recency(s.last, now);
+    // 별점은 '내 기록' 씨앗의 점수를 더한다 (높게 평가한 곡이 추천의 기준이 된다)
+    const w = (scoreOf(s, liked.has(id)) + month + (ratings[id]?.r || 0) * 3) * recency(s.last, now);
     if (w > 0) pool.push({ t: s.t, w });
   }
-  for (const t of likedTracks) if (!stats[t.id]) pool.push({ t, w: scoreOf(undefined, true) });
+  for (const t of likedTracks) if (!stats[t.id]) pool.push({ t, w: scoreOf(undefined, true) + (ratings[t.id]?.r || 0) * 3 });
+  // 재생 기록은 없지만 별점만 준 곡도 기준이 된다
+  for (const id in ratings) { const x = ratings[id]; if (x?.r > 0 && x.t && !stats[id]) pool.push({ t: x.t, w: x.r * 3 }); }
   return pool;
 }
 // 비중대로 묶음을 고르고 그 안에서 한 곡. 제외 후 후보가 남은 묶음만 고려하므로 모두 비면 null.
@@ -2441,7 +2491,7 @@ function videoSearch(q) {
 }
 async function fillVideo(token) {
   const B = store.video, cur = current(), idx = dislikeIndex(B.disliked);
-  const exclude = new Set([...store.recent.slice(0, 20), ...store.video.recent.slice(0, 20), ...Q.list, ...Q.auto].map(t => t.id).concat([...Q.removed]));
+  const exclude = new Set([...store.recent.slice(0, 20), ...store.video.recent.slice(0, 20), ...Q.list, ...Q.auto].map(t => t.id).concat([...Q.removed], [...snoozedIds()]));
   const ch = cur && cur.channel && cur.channel !== LINK_CHANNEL ? cur.channel : '';
   const epQ = ch ? nextEpisodeQuery(cur.title, ch) : null;
   const favs = topChannels(B.stats, 5).filter(c => c.name !== ch);
@@ -2511,7 +2561,7 @@ function fetchMix(id) {
   }
   return mixCache.get(id);
 }
-let popularP = null;
+let popularList = null, popularP = null;
 // 인기 음악 검색엔 1시간짜리 모음 같은 게 섞이니 1~10분만 남긴다
 const fetchPopular = () => popularP || (popularP = search('인기 음악', { backup: false })
   .then(r => r.filter(t => t.seconds >= 60 && t.seconds <= 600)).catch(() => [])
@@ -2532,9 +2582,9 @@ function refillAuto() {
     const idx = dislikeIndex(B.disliked, t => artistsOf(t).map(a => artistKey(a.name)));
     // 싫어요 곡은 믹스를 가져올 기준(지금 곡, 내 취향, 최근에 들은 곡)으로 쓰지 않는다
     const ok = t => !idx.ids.has(t.id);
-    const mine = weigh(minePool(B.stats, B.liked), idx);
+    const mine = weigh(minePool(B.stats, B.liked, Date.now(), store.ratings), idx);
     const seeds = pickSeeds(Q.list, Q.i, Q.autoInfo, Q.heard, t => ok(t) && !Q.skipped.has(t.id));
-    const exclude = new Set([...store.recent.slice(0, 20), ...store.video.recent.slice(0, 20), ...Q.list, ...Q.auto].map(t => t.id).concat([...Q.removed]));
+    const exclude = new Set([...store.recent.slice(0, 20), ...store.video.recent.slice(0, 20), ...Q.list, ...Q.auto].map(t => t.id).concat([...Q.removed], [...snoozedIds()]));
     const top = mine.filter(x => ok(x.t)).sort((a, b) => b.w - a.w).slice(0, 10);
     const tasteSeed = top.length ? top[Math.floor(Math.random() * top.length)].t.id : null;
     // 가수 경로: 많이 들은 가수와 팔로우한 가수 중 하나를 골라 그 가수의 곡 (음악 쪽만. 검색이 실패하면 비어 있다)
@@ -2564,9 +2614,14 @@ function refillAuto() {
     const known = [...topArtists(B.stats, 30).map(a => a.name), ...store.following.map(a => a.name)];
     const stranger = t => isCover(t) && !known.some(n => sameArtist(n, cleanChannel(t.channel)));
     const fresh = l => dedupe(l.filter(x => !isAltCut(x.t) && !stranger(x.t)), heardList);
-    const pools = { mine: open(mine), mix: fresh(open(lower(weigh(mix, idx)))), taste: fresh(open(lower(weigh(taste, idx)))), artist: fresh(open(weigh(artist, idx))) };
+    // 발굴 성향이 높을수록 믹스·취향 경로에서 아는 가수와 인기 검색에 나온 채널을 크게 감점한다
+    const knownKeys = new Set(known.map(artistKey));
+    const chartKeys = new Set((popularList || []).flatMap(t => artistsOf(t).map(a => artistKey(a.name))));
+    const explore = l => l.map(x => ({ ...x, w: x.w * discoveryFactor(x.t, knownKeys, chartKeys) }));
+    if (Number(store.settings.discovery ?? 1) >= 2) loadPopular();
+    const pools = { mine: open(mine), mix: fresh(open(lower(explore(weigh(mix, idx))))), taste: fresh(open(lower(explore(weigh(taste, idx))))), artist: fresh(open(weigh(artist, idx))) };
     while (Q.auto.length < 5) {
-      const p = pickNext(pools, AUTO_WEIGHTS, exclude, Math.random);
+      const p = pickNext(pools, autoWeights(), exclude, Math.random);
       if (!p) break;
       // 다른 경로에서 이번에 이미 뽑은 곡과 같은 곡이면 건너뛴다
       if (p.from !== 'mine' && Q.auto.some(a => sameSong(a, p.t))) { exclude.add(p.t.id); continue; }
@@ -2824,6 +2879,44 @@ window.addEventListener('blur', () => setTimeout(() => {
 // ---------- 렌더링 ----------
 const lists = {};
 const isLiked = (id, k) => bucket(k).liked.some(t => t.id === id);
+// 내 별점·한 줄 감상·30일 스누즈 (음악만. 영상 화면 메뉴에는 안 띄운다)
+const ratingOf = id => store.ratings[id]?.r || 0;
+const snoozeOf = id => store.snoozed[id]?.until || 0;
+const isSnoozed = id => snoozeOf(id) > Date.now();
+const snoozedIds = () => new Set(Object.keys(store.snoozed).filter(isSnoozed));
+const ratedEntries = () => Object.entries(store.ratings).filter(([, x]) => x?.t && (x.r > 0 || x.note)).sort((a, b) => (b[1].r || 0) - (a[1].r || 0) || (b[1].at || 0) - (a[1].at || 0));
+const ratedTracks = () => ratedEntries().filter(([, x]) => x.r > 0).map(([, x]) => x.t);
+const starButtons = (id, act) => `<span class="stars">${[1, 2, 3, 4, 5].map(n => `<button data-act="${act}" data-r="${n}" class="${ratingOf(id) >= n ? 'on' : ''}" title="${n}점" aria-label="${n}점">★</button>`).join('')}</span>`;
+function setRating(t, r) {
+  if (!t || !t.id) return;
+  const old = store.ratings[t.id], keep = +r === ratingOf(t.id) ? 0 : +r; // 같은 별을 다시 누르면 지운다
+  if (!keep) delete store.ratings[t.id];
+  else store.ratings[t.id] = { r: keep, note: old?.note || '', at: Date.now(), t: slim(t) };
+  save();
+  if (mode === 'music') { renderMain(); renderNowView(); }
+}
+function toggleSnooze(t) {
+  if (!t) return;
+  if (isSnoozed(t.id)) delete store.snoozed[t.id];
+  else { store.snoozed[t.id] = { until: Date.now() + 30 * 864e5, t: slim(t) }; Q.auto = Q.auto.filter(x => x.id !== t.id); }
+  save();
+  if (mode === 'music') { renderNowView(); renderQueue(); }
+}
+let noteTrack = null;
+function editNote(t) {
+  noteTrack = t;
+  const x = store.ratings[t.id];
+  openModal(`<h3>한 줄 감상<button data-act="modalclose" title="닫기">${ic('close')}</button></h3><p>${esc(meta(t).title)} · 이 브라우저에만 저장돼요.</p><textarea id="note-in" maxlength="140" rows="3" placeholder="이 곡에 대한 짧은 메모 (140자)">${esc(x?.note || '')}</textarea><div class="m-btns"><button class="no" data-act="modalclose">취소</button><button class="go" data-act="notesave">저장</button></div>`);
+  setTimeout(() => $('#note-in')?.focus(), 0);
+}
+function saveNote() {
+  if (!noteTrack) return;
+  const v = ($('#note-in')?.value || '').trim().slice(0, 140), x = store.ratings[noteTrack.id];
+  if (!v && !x?.r) { delete store.ratings[noteTrack.id]; save(); closeModal(); return; }
+  store.ratings[noteTrack.id] = { r: x?.r || 0, note: v, at: x?.at || Date.now(), t: slim(noteTrack) };
+  save(); closeModal(); renderMain(); renderNowView();
+  toast(v ? '감상을 저장했어요' : '감상을 지웠어요');
+}
 // 목록에서 누른 저장 버튼·더보기는 그 목록의 쪽 (좋아요 표시한 영상 목록이면 영상)
 const VIDEO_LISTS = new Set(['vsearch', 'vrecent', 'vtop']);
 const listKind = key => (VIDEO_LISTS.has(key) || (key === 'liked' && route.name === 'liked' && route.id === 'video') ? 'video' : kind());
@@ -2900,7 +2993,7 @@ function trackRow(key, t, i, o) {
     <span class="n"><span class="num">${o.no ?? i + 1}</span><button class="rp" data-act="play" data-list="${k}" data-i="${i}" title="재생">${ic('play')}</button><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></span>
     <div class="tt">${o.pic === false ? '' : `<img src="${thumb(t.id)}" loading="lazy" alt="">`}<div class="tx"><div class="t1">${esc(m.title)}</div><div class="t2">${artistLinks(t)}</div></div></div>
     ${store.settings.compact ? `<span class="c-art">${artistLinks(t)}</span>` : ''}${o.album === false ? '' : `<span class="c-alb">${albumCell(t)}</span>`}${o.date ? `<span class="c-date">${esc(dateText(t.at))}</span>` : ''}
-    <div class="tail"><button class="like${on ? ' on' : ''}" data-act="like" data-list="${k}" data-i="${i}" title="${on ? '좋아요 취소' : '좋아요'}">${ic(on ? 'check-circle' : 'add-circle')}</button><span class="c-dur">${esc(t.duration || '')}</span><button class="more" data-act="more" data-list="${k}" data-i="${i}" title="더보기">${ic('more')}</button></div>
+    <div class="tail"><button class="padd" data-act="addrow" data-list="${k}" data-i="${i}" title="플레이리스트에 추가">${ic('add')}</button><button class="like${on ? ' on' : ''}" data-act="like" data-list="${k}" data-i="${i}" title="${on ? '좋아요 취소' : '좋아요'}">${ic(on ? 'check-circle' : 'add-circle')}</button><span class="c-dur">${esc(t.duration || '')}</span><button class="more" data-act="more" data-list="${k}" data-i="${i}" title="더보기">${ic('more')}</button></div>
   </div>`;
 }
 function trackTable(key, arr, o = {}) {
@@ -2947,7 +3040,6 @@ function rewind() { // 예전에 많이 들었는데 2주 넘게 안 들은 곡
   const old = Date.now() - 14 * 864e5;
   return Object.values(store.stats).filter(s => s.plays >= 2 && s.last < old).sort((a, b) => b.plays - a.plays).slice(0, 24).map(s => s.t);
 }
-let popularList = null;
 function loadPopular() {
   if (popularList) return;
   fetchPopular().then(r => { if (r.length && !popularList) { popularList = r; if (route.name === 'home' || (route.name === 'search' && !searchState.q) || route.id === 'popular') renderMain(); } });
@@ -2955,6 +3047,7 @@ function loadPopular() {
 const SHELVES = {
   recent: ['최근 재생', () => store.recent],
   top: ['자주 듣는 곡', () => topTracks(store.stats, 50)],
+  rated: ['높게 평가한 곡', ratedTracks],
   rewind: ['다시 들어 보세요', rewind],
   popular: ['오늘의 인기 음악', () => popularList || []],
   vrecent: ['최근 본 영상', () => store.video.recent],
@@ -2983,6 +3076,7 @@ function renderHome(el) {
     const mixes = myMixes();
     if (mixes.length) parts.push(shelf('나를 위한 믹스', mixes.map(cardMix).join('')));
     if (tracks('top').length) parts.push(shelf('자주 듣는 곡', row('top'), 'top'));
+    if (tracks('rated').length) parts.push(shelf('높게 평가한 곡', row('rated'), 'rated'));
     if (store.playlists.length) parts.push(shelf('내 플레이리스트', pls.map(cardPlaylist).join('')));
     const ars = topArtists(store.stats, 12);
     if (ars.length) parts.push(shelf('많이 듣는 아티스트', ars.map(cardArtist).join('')));
@@ -3010,6 +3104,13 @@ function renderShelf(el, r) {
   lists[r.id] = l;
   el.innerHTML = `<div class="pad"><h1>${esc(s[0])}</h1><div class="gridall">${l.map((t, i) => cardTrack(r.id, t, i)).join('')}</div></div>`;
 }
+// 내 별점과 한 줄 감상 모아 보기
+function renderRated(el) {
+  const rows = ratedEntries();
+  lists.rated = rows.map(([, x]) => x.t);
+  el.innerHTML = `<div class="pad"><h1>내 별점</h1><p class="m-hint">곡의 더보기 메뉴에서 남긴 별점과 한 줄 감상이에요. 별점이 높은 곡은 자동 추천의 씨앗으로 더 자주 쓰여요.</p>
+    ${rows.length ? `<div class="rated-list">${rows.map(([, x], i) => { const t = x.t; return `<div class="rate-row"><button class="rp" data-act="play" data-list="rated" data-i="${i}" title="재생">${ic('play')}</button><img src="${thumb(t.id)}" alt="" loading="lazy"><div class="tx"><div class="t1">${esc(meta(t).title)}</div><div class="t2">${artistLinks(t)}</div>${x.note ? `<div class="rate-note">${esc(x.note)}</div>` : ''}</div><span class="rate-stars" title="${x.r || 0}점">${x.r ? '★'.repeat(x.r) + '☆'.repeat(5 - x.r) : '감상'}</span><button class="more" data-act="more" data-list="rated" data-i="${i}" title="더보기">${ic('more')}</button></div>`; }).join('')}</div>` : '<p class="m-hint">아직 별점을 준 곡이 없어요. 곡의 더보기 메뉴에서 별을 눌러 보세요.</p>'}</div>`;
+}
 
 const BROWSE = [['가요', '#2d46b9', '가요 인기곡'], ['팝', '#477d95', '팝송 인기곡'], ['힙합', '#ba5d07', '국내 힙합 인기곡'], ['R&B', '#8d67ab', '알앤비 인기곡'], ['발라드', '#e8115b', '발라드 명곡'],
   ['인디', '#e91429', '인디 음악 추천'], ['록', '#006450', '록 명곡'], ['댄스/일렉트로닉', '#477d95', 'EDM 인기곡'], ['재즈', '#1e3264', '재즈 플레이리스트'], ['클래식', '#7d4b32', '클래식 명곡'],
@@ -3031,24 +3132,27 @@ function renderSearch(el) {
     </div>`;
     return;
   }
-  const res = s.results;
+  const res = s.results, foundAlbums = albumsFor(s.q);
   const artists = [];
   for (const t of res) for (const { name } of artistsOf(t)) if (!artists.some(a => sameArtist(a.name, name))) artists.push({ name, t });
   const chips = `<div class="chips search-chips">${[['all', '모두'], ['songs', '곡'], ['artists', '아티스트'], ['albums', '앨범']].map(([k, l]) => `<button class="chip${searchTab === k ? ' on' : ''}" data-act="searchchip" data-id="${k}">${l}</button>`).join('')}</div>`;
-  if (!res.length) { lists.search = []; el.innerHTML = `<div class="pad s-empty"><h2>'${esc(s.q)}'에 대한 검색 결과가 없습니다</h2><p class="m-hint">철자를 확인하거나 다른 검색어를 사용해 보세요.</p></div>`; return; }
+  if (!res.length) {
+    lists.search = [];
+    if (foundAlbums === null) { el.innerHTML = `<div class="pad"><p class="m-hint">앨범도 찾아보는 중…</p></div>`; return; }
+    if (!foundAlbums.length) { el.innerHTML = `<div class="pad s-empty"><h2>'${esc(s.q)}'에 대한 검색 결과가 없습니다</h2><p class="m-hint">철자를 확인하거나 다른 검색어를 사용해 보세요.</p></div>`; return; }
+  }
   let body;
   if (searchTab === 'songs') body = trackTable('search', res);
   else if (searchTab === 'artists') { lists.search = res; body = `<div class="gridall">${artists.map(cardArtist).join('')}</div>`; }
   else if (searchTab === 'albums') {
     lists.search = res;
-    const found = albumsFor(s.q);
-    body = !found ? '<p class="m-hint">불러오는 중…</p>' : found.length ? `<div class="gridall">${found.map(cardAlbum).join('')}</div>` : '<p class="m-hint">찾는 앨범이 없어요</p>';
+    body = foundAlbums === null ? '<p class="m-hint">불러오는 중…</p>' : foundAlbums.length ? `<div class="gridall">${foundAlbums.map(cardAlbum).join('')}</div>` : '<p class="m-hint">찾는 앨범이 없어요</p>';
   }
   else {
     // 맨 위 띠: 검색어가 가수 이름이면 가수, 아니면 첫 곡. 그 아래는 곡과 가수가 섞인 한 줄 목록
     lists.search = res;
-    const hit = artists.find(a => sameArtist(a.name, s.q)), t = res[0], m = meta(t);
-    const band = hit
+    const hit = artists.find(a => sameArtist(a.name, s.q)), t = res[0], m = t && meta(t);
+    const band = !t ? '' : hit
       ? `<div class="top ar" tabindex="0" data-act="go" data-route="artist" data-id="${esc(hit.name)}"><img src="${thumb(hit.t.id)}" alt=""><div class="tx"><div class="t1">${esc(shortName(hit.name))}</div><div class="t2">아티스트</div></div>${followBtn(hit.name)}<button class="cplay" data-act="playartist" data-id="${esc(hit.name)}" title="재생">${ic('play')}</button></div>`
       : `<div class="top" tabindex="0" data-act="play" data-list="search" data-i="0" data-ctx="track"><img src="${thumb(t.id)}" alt=""><div class="tx"><div class="t1">${esc(m.title)}</div><div class="t2">곡${m.artist ? ` · ${esc(artistText(t))}` : ''}</div></div><button class="cplay" data-act="play" data-list="search" data-i="0" title="재생">${ic('play')}</button></div>`;
     const mixArtist = a => `<div class="mix-art" data-act="go" data-route="artist" data-id="${esc(a.name)}"><div class="tt"><img src="${thumb(a.t.id)}" alt="" loading="lazy"><div class="tx"><div class="t1">${esc(shortName(a.name))}</div><div class="t2">아티스트</div></div></div>${followBtn(a.name)}</div>`;
@@ -3058,7 +3162,8 @@ function renderSearch(el) {
       mixed.push(trackRow('search', x, i, { album: false }));
       if (mixed.length % 4 === 3 && others.length) mixed.push(mixArtist(others.shift()));
     });
-    body = `${band}<div class="tbl mixed noalb nodate">${mixed.concat(others.map(mixArtist)).join('')}</div>`;
+    const albumShelf = foundAlbums?.length ? `<div class="sec"><h2>앨범</h2><div class="row1">${foundAlbums.slice(0, 10).map(cardAlbum).join('')}</div></div>` : '';
+    body = `${band}<div class="tbl mixed noalb nodate">${mixed.concat(others.map(mixArtist)).join('')}</div>${albumShelf}`;
   }
   el.innerHTML = `<div class="pad" style="padding-top:8px">${chips}${body}</div>`;
 }
@@ -3341,7 +3446,7 @@ function renderAlbum(el, r) {
   const disco = discoOf(a.a, a.aid), others = (disco?.albums || []).filter(x => String(x.id) !== id).slice(0, 8);
   el.innerHTML = stickBar(title, key) + `
     <div class="hero">${a.c ? `<img class="art" src="${esc(a.c)}" alt="">` : `<div class="art">${ic('note')}</div>`}<div class="hero-t"><div class="hero-type">${albumKind(a.n)}</div><h1>${esc(title)}</h1><div class="hero-sub">${disco?.small ? `<img class="alb-who" src="${esc(disco.small)}" alt="">` : ''}<a data-act="artist" data-id="${esc(a.a)}"><b>${esc(a.a)}</b></a>${a.y ? ` • ${esc(a.y)}` : ''} • ${a.count || d.tracks.length}곡${total ? `, ${longTime(total)}` : ''}</div></div></div>
-    <div class="below">${actBar(key, { more: 'albmore', id, find: false, extra: `<button class="ab${saved ? ' on' : ''}" data-act="albsave" data-id="${esc(id)}" title="${saved ? '내 라이브러리에서 삭제' : '내 라이브러리에 저장하기'}">${ic(saved ? 'check-circle' : 'add-circle')}</button>` })}
+    <div class="below">${actBar(key, { more: 'albmore', id, find: false, extra: `<button class="pill" data-act="playalbums" data-id="${esc(id)}">${ic('play')}전체 재생</button><button class="ab${saved ? ' on' : ''}" data-act="albsave" data-id="${esc(id)}" title="${saved ? '내 라이브러리에서 삭제' : '내 라이브러리에 저장하기'}">${ic(saved ? 'check-circle' : 'add-circle')}</button>` })}
     <div class="tbl noalb nodate"><div class="thead"><span class="n">#</span><span>제목</span><span class="tail">${ic('clock')}</span></div>${rows}</div>
     <div class="alb-end">${a.date ? `<div>${esc(dateKo(a.date))}</div>` : ''}${a.copy ? `<div class="alb-copy">${esc(a.copy)}</div>` : ''}</div>
     ${others.length ? `<div class="sec">${shelf(`${a.a}의 곡 더 보기`, others.map(cardAlbum).join(''))}</div>` : ''}</div>`;
@@ -3452,12 +3557,14 @@ function renderMe(el) {
   const ym = thisMonth(), month = {};
   for (const [id, x] of Object.entries(store.stats)) if (x.m && x.m[0] === ym) month[id] = { ...x, plays: x.m[1] };
   const hasMonth = Object.keys(month).length > 0, src = hasMonth ? month : store.stats, label = hasMonth ? '이번 달 ' : '';
-  const ars = topArtists(src, 12), top = topTracks(src, 10);
+  const ars = topArtists(src, 12), top = topTracks(src, 10), rated = ratedTracks();
+  lists.rated = rated;
   el.innerHTML = `<div class="hero round"><div class="art" style="background:${nameColor(myName())};color:#fff;font-size:clamp(48px,10cqw,96px);font-weight:700">${esc([...myName()][0])}</div><div class="hero-t"><div class="hero-type">프로필</div><h1>${esc(myName())}</h1><div class="hero-sub">플레이리스트 ${store.playlists.length}개 • 팔로잉 ${store.following.length}명</div></div></div>
     <div class="below"><div class="actbar"><button class="pill" data-act="go" data-route="settings">설정으로 이동</button><button class="ab" data-act="memenu" title="더보기">${ic('more')}</button></div>
-    <div class="kpis"><div><b>${plays}</b>번 들음</div><div><b>${secs ? longTime(secs) : '0분'}</b>들은 시간</div><div><b>${s.length}</b>곡을 들음</div><div><b>${store.liked.length}</b>좋아요</div></div>
+    <div class="kpis"><div><b>${plays}</b>번 들음</div><div><b>${secs ? longTime(secs) : '0분'}</b>들은 시간</div><div><b>${s.length}</b>곡을 들음</div><div><b>${store.liked.length}</b>좋아요</div><div><b>${rated.length}</b>별점</div></div>
     ${ars.length ? `<div class="sec">${shelf(label + '많이 들은 아티스트', ars.map(cardArtist).join(''))}</div>` : ''}
     ${top.length ? `<div class="sec"><h2>${label}많이 들은 곡</h2>${trackTable('metop', top, { head: false, album: false })}</div>` : ''}
+    ${rated.length ? `<div class="sec">${shelf('높게 평가한 곡', rated.slice(0, 12).map((t, i) => cardTrack('rated', t, i)).join(''), 'rated')}</div>` : ''}
     ${store.playlists.length ? `<div class="sec">${shelf('내 플레이리스트', store.playlists.map(cardPlaylist).join(''))}</div>` : ''}
     ${store.following.length ? `<div class="sec">${shelf('팔로잉', store.following.map(cardArtist).join(''))}</div>` : ''}</div>`;
   setHero(top[0]?.id, myName());
@@ -3504,7 +3611,11 @@ function renderSettings(el) {
     ${setRow('가사 모양', '빠른 가사와 큰 가사 화면에 적용돼요', `<select data-lyrics-style>${[['doc', 'Google 문서처럼'], ['spotify', 'Spotify처럼 산뜻하게'], ['clean', '깔끔하게']].map(([v, label]) => `<option value="${v}" ${((store.settings.lyricsStyle || 'clean') === v) ? 'selected' : ''}>${label}</option>`).join('')}</select>`)}
     <h2>재생하기</h2>
     ${setRow('자동 추천', '곡이 끝나면 어울리는 곡을 이어서 재생', boolBox('autoplay', autoplayOn()))}
+    ${setRow('새 곡 발굴', '새 가수 위주는 믹스에서 아는 가수·인기 채널도 크게 줄여요. 인기 아이돌만 나올 때 골라 보세요', `<select data-discovery>${[[0, '익숙한 곡 위주'], [1, '균형'], [2, '새로운 가수 위주']].map(([v, l]) => `<option value="${v}" ${Number(store.settings.discovery ?? 1) === v ? 'selected' : ''}>${l}</option>`).join('')}</select>`)}
     ${setRow('재생 속도', '', `<select data-speed>${[0.75, 1, 1.25, 1.5, 2].map(v => `<option value="${v}" ${v === speed ? 'selected' : ''}>${v}배</option>`).join('')}</select>`)}
+    <h2>내 별점과 스누즈</h2>
+    <p class="m-hint">곡의 더보기 메뉴에서 별점과 한 줄 감상을 남기고, 30일 동안 추천에서 뺄 수 있어요. 별점이 높은 곡은 자동 추천의 씨앗으로 더 자주 쓰여요.</p>
+    <div class="actions"><button class="pill" data-act="go" data-route="rated">내 별점 보기 · ${ratedTracks().length}곡</button>${snoozedIds().size ? `<button class="pill" data-act="snoozeclear">스누즈 모두 풀기 · ${snoozedIds().size}곡</button>` : ''}</div>
     <h2>청취 활동</h2>
     ${setRow('비공개 세션', '켜 두면 듣는 곡이 기록과 추천에 안 남고 친구에게도 안 보여요', boolBox('privateSession', !!store.settings.privateSession))}
     <h2>다른 사람에게 보이는 정보</h2>
@@ -3562,7 +3673,7 @@ function renderVSearch(el) {
     : `<div class="pad s-empty"><h2>'${esc(s.q)}'에 대한 영상이 없습니다</h2><p class="m-hint">철자를 확인하거나 다른 검색어를 사용해 보세요.</p></div>`;
 }
 
-const PAGES = { home: renderHome, search: renderSearch, vsearch: renderVSearch, liked: renderLiked, playlist: renderPlaylist, folder: renderFolder, artist: renderArtist, album: renderAlbum, radio: renderRadio, shelf: renderShelf, me: renderMe, downloads: renderDownloads, disliked: renderDisliked, settings: renderSettings, video: renderVideo, lyrics: renderLyrics };
+const PAGES = { home: renderHome, search: renderSearch, vsearch: renderVSearch, liked: renderLiked, playlist: renderPlaylist, folder: renderFolder, artist: renderArtist, album: renderAlbum, radio: renderRadio, shelf: renderShelf, rated: renderRated, me: renderMe, downloads: renderDownloads, disliked: renderDisliked, settings: renderSettings, video: renderVideo, lyrics: renderLyrics };
 let searchState = { q: '', results: [], loading: false, error: '' };
 let vsearchState = { q: '', results: [], loading: false, error: '' }, vsearchTimer = 0, vsearchSeq = 0;
 function renderMain() {
@@ -3586,6 +3697,7 @@ function onMainScroll() {
 function libEntries() {
   const n = store.liked.length, out = [
     { key: 'liked', type: 'pl', name: '좋아요 표시한 곡', sub: `플레이리스트 · ${n}곡`, attrs: 'data-route="liked"', pic: `<span class="pic" style="background:${GRAD.liked}">${ic('heart')}</span>`, grad: true, on: route.name === 'liked' && route.id !== 'video', at: 1 },
+    { key: 'rated', type: 'pl', name: '내 별점', sub: `별점과 감상 · ${ratedTracks().length}곡`, attrs: 'data-route="rated"', pic: `<span class="pic" style="background:linear-gradient(135deg,#8a6d00,#ffd76a);font-size:20px;font-weight:700;color:#1c1c1c">★</span>`, grad: true, on: route.name === 'rated', at: 1 },
     { key: 'liked:video', type: 'pl', name: '좋아요 표시한 영상', sub: `플레이리스트 · ${store.video.liked.length}곡`, attrs: 'data-route="liked" data-id="video"', pic: `<span class="pic" style="background:${GRAD.video}">${ic('video')}</span>`, grad: true, on: route.name === 'liked' && route.id === 'video', at: 1 },
   ];
   const q = store.lib.q?.trim();
@@ -3623,7 +3735,7 @@ function renderLib() {
   box.className = 'm-lib' + (L.view === 'compact' ? ' compact' : L.view === 'grid' ? ' grid' : '') + (wide ? ' wide' : '');
   const list = libList(), col = (id, label, cls) => `<button class="${cls}${sort === id ? ' on' : ''}" data-act="libsortset" data-id="${id}">${label}</button>`;
   box.innerHTML = (wide && L.view !== 'grid' ? `<div class="lib-thead">${col('alpha', '제목', 'c0')}${col('added', '추가한 날짜', 'c1')}${col('recent', '재생함', 'c1')}</div>` : '') + list.map(e => `
-    <button class="li${e.on ? ' on' : ''}${e.round ? ' round' : ''}${e.grad ? ' grad' : ''}${ctx === e.key ? ' playing' : ''}" data-act="go" ${e.attrs} data-lib="${esc(e.key)}" data-ctx="${esc(e.key)}" ${e.type === 'pl' ? `data-drop="${esc(e.key)}"` : ''} ${e.type === 'folder' ? `data-dropfolder="${esc(e.key.slice(3))}"` : ''} ${e.key.startsWith('pl:') ? 'draggable="true"' : ''} title="${esc(e.name)}">
+    <button class="li${e.on ? ' on' : ''}${e.round ? ' round' : ''}${e.grad ? ' grad' : ''}${ctx === e.key ? ' playing' : ''}" data-act="go" ${e.attrs} data-lib="${esc(e.key)}" data-ctx="${esc(e.key)}" ${e.type === 'pl' && e.key !== 'rated' ? `data-drop="${esc(e.key)}"` : ''} ${e.type === 'folder' ? `data-dropfolder="${esc(e.key.slice(3))}"` : ''} ${e.key.startsWith('pl:') ? 'draggable="true"' : ''} title="${esc(e.name)}">
       ${e.pic}<span class="tx"><div class="t1">${esc(e.name)}</div><div class="t2">${store.pins.includes(e.key) ? ic('pin') : ''}${esc(e.sub)}</div></span>${ctx === e.key ? `<span class="vol">${ic('volume')}</span>` : ''}${wide ? `<span class="c-lib">${esc(dateText(e.at))}</span><span class="c-lib">${esc(dateText(store.played[e.key]))}</span>` : ''}
     </button>`).join('') + (store.playlists.length || L.q || L.filter ? '' : `<div class="lib-empty"><b>첫 번째 플레이리스트를 만드세요</b><p>어렵지 않아요. 저희가 도와드릴게요.</p><button class="pill solid" data-act="newpl">플레이리스트 만들기</button></div>`);
   document.querySelectorAll('.m-nav [data-route], .m-homeb').forEach(b => b.classList.toggle('on', b.dataset.route === route.name));
@@ -3680,7 +3792,7 @@ function renderNowView() {
   if (store.panel !== 'now') return;
   if (!t) { el.dataset.sig = ''; el.innerHTML = `<div class="rp-head"><b>지금 재생 중</b>${closeBtn}</div><div class="rp-body"><p class="m-hint">재생 중인 곡이 없어요</p></div>`; npl.lines = null; placePlayer(); return; }
   const m = meta(t), arts = artistsOf(t), a0 = arts[0]?.name, n = nextUp(), liked = isLiked(t.id, curKind()), s = bucket(curKind()).stats[t.id], ctx = Q.ctx;
-  const key = lyricKey(t), sig = [t.id, t.title, liked, s?.plays, n?.id, ctx?.name, arts.map(a => +isFollowing(a.name)).join(''), key].join('|');
+  const key = lyricKey(t), sig = [t.id, t.title, liked, s?.plays, n?.id, ctx?.name, arts.map(a => +isFollowing(a.name)).join(''), key, ratingOf(t.id), isSnoozed(t.id), store.ratings[t.id]?.note || ''].join('|');
   if (el.dataset.sig === sig) return;
   // 같은 곡을 다시 그릴 때(재생 횟수가 오를 때 등)는 보던 자리를 지킨다
   const keep = npl.id === t.id ? $('#nowview .rp-body')?.scrollTop || 0 : 0;
@@ -3692,7 +3804,7 @@ function renderNowView() {
       <div class="np-card np-lyr" id="np-lyr" style="--lc:${seedColor(t.title)}" hidden><h4><span class="np-lt"></span><span class="np-lb"><button data-act="lyrfull" title="전체 화면으로 전환"><svg class="mi" aria-hidden="true"><use href="#m-fullscreen"/></svg></button><button data-act="lyrics" title="큰 화면으로 열기"><svg class="mi" aria-hidden="true"><use href="#m-expand"/></svg></button></span></h4><div class="np-lines"></div><button class="np-lmore" data-act="nplyr"></button></div>
       ${a0 ? `<div class="np-card"><h4>아티스트 정보</h4><div class="np-artist"><img src="${thumb(t.id)}" alt=""><div class="tx"><div class="t1">${artistLink(a0)}</div><div class="t2">아티스트</div></div>${followBtn(a0)}</div></div>` : ''}
       ${arts.length > 1 ? `<div class="np-card"><h4>참여한 가수</h4>${arts.map(a => `<div class="np-credit"><div class="tx"><div class="t1">${artistLink(a.name)}</div><div class="t2">${a.feat ? '피처링' : '가수'}</div></div>${followBtn(a.name)}</div>`).join('')}</div>` : ''}
-      <div class="np-card"><h4>곡 정보</h4><div class="np-kv"><span>채널</span><b>${esc(t.channel || '-')}</b></div><div class="np-kv"><span>길이</span><b>${esc(t.duration || fmt(t.seconds))}</b></div><div class="np-kv"><span>내가 들은 횟수</span><b>${s ? s.plays : 0}번</b></div></div>
+      <div class="np-card"><h4>곡 정보</h4><div class="np-kv"><span>채널</span><b>${esc(t.channel || '-')}</b></div><div class="np-kv"><span>길이</span><b>${esc(t.duration || fmt(t.seconds))}</b></div><div class="np-kv"><span>내가 들은 횟수</span><b>${s ? s.plays : 0}번</b></div><div class="np-kv"><span>내 별점</span>${starButtons(t.id, 'ratecur')}</div><div class="np-kv"><span>한 줄 감상</span><button class="np-note-btn" data-act="notecur">${store.ratings[t.id]?.note ? '고치기' : '쓰기'}</button></div>${store.ratings[t.id]?.note ? `<p class="np-note">${esc(store.ratings[t.id].note)}</p>` : ''}</div>
       <div class="np-card"><h4>다음 재생 항목<a data-act="panel" data-panel="queue">재생목록 열기</a></h4>${n ? `<div class="np-artist" style="cursor:pointer" data-act="next"><img src="${thumb(n.id)}" alt="" style="border-radius:4px;width:48px;height:48px"><div class="tx"><div class="t1" style="font-weight:400">${esc(meta(n).title)}</div><div class="t2">${esc(artistText(n))}</div></div></div>` : '<p class="m-hint" style="margin:0">다음 곡이 없어요</p>'}</div>
     </div>`;
   paintNpCard();
@@ -3842,6 +3954,7 @@ function showMenu(anchor, key, i) {
     ${mi('m-queue', 'queue', '재생목록에 추가하기')}
     ${mi('m-next', 'next', '다음에 재생')}
     ${mi('m-dislike', 'thumb-down-o', isDisliked(menuTrack.id, menuKind) ? '싫어요 취소' : '싫어요')}
+    ${menuKind === 'video' ? '' : `<hr><div class="m-rate"><span>내 별점</span>${starButtons(menuTrack.id, 'm-rate')}${ratingOf(menuTrack.id) ? '<button class="m-rate-clear" data-act="m-rateclear">지우기</button>' : ''}</div>${mi('m-note', 'edit', store.ratings[menuTrack.id]?.note ? '한 줄 감상 고치기' : '한 줄 감상 쓰기')}${mi('m-snooze', 'moon', isSnoozed(menuTrack.id) ? '30일 스누즈 풀기' : '30일 동안 추천에서 빼기')}`}
     ${many ? '' : `<hr>${mi('m-radio', 'radio', '음악 라디오 보러가기')}${artistsOf(menuTrack).length > 1 ? `<button data-act="m-artist" data-sub="1">${ic('person')}<span>아티스트로 이동하기</span>${ic('chev-r')}</button>` : artistsOf(menuTrack).length ? mi('m-artist', 'person', '아티스트로 이동하기') : ''}${store.albums[menuTrack.id]?.id ? mi('m-album', 'note', '앨범으로 이동하기') : ''}${mi('m-share', 'link', '곡 링크 복사')}`}
     <hr>${DL_ITEMS}${key === 'now' ? `<hr>${mi('sleepmenu', 'moon', '수면 타이머')}${mi('speedmenu', 'speed', '재생 속도')}` : ''}`;
   placeMenu(anchor);
@@ -4569,10 +4682,27 @@ document.addEventListener('click', e => {
     case 'likecur': if (current()) { toggleLike(current(), curKind()); toast(isLiked(current().id, curKind()) ? '좋아요 표시한 곡에 추가했어요' : '좋아요 표시한 곡에서 뺐어요'); } break;
     case 'more': showMenu(el, key, i); break;
     case 'm-addto': showAddTo(el); break;
+    case 'addrow': {
+      const key = el.dataset.list, i = +el.dataset.i;
+      if (!(sel.key === key && sel.set.has(i))) setSel(key, [i]);
+      menuTrack = lists[key]?.[i] || null;
+      menuTracks = selTracks();
+      menuKind = listKind(key);
+      showAddTo(el);
+      break;
+    }
     case 'm-next': if (Q.list.length) [...menuTracks].reverse().forEach(playNext); else setQueue(menuTracks, 0); hideMenu(); break;
     case 'm-queue': menuTracks.forEach(addToQueue); hideMenu(); break;
     case 'm-like': { const on = isLiked(menuTrack.id, menuKind); menuTracks.forEach(t => { if (isLiked(t.id, menuKind) === on) toggleLike(t, menuKind); }); hideMenu(); break; }
     case 'm-dislike': menuTracks.forEach(t => toggleDislike(t, menuKind)); hideMenu(); break;
+    case 'm-rate': setRating(menuTrack, +el.dataset.r); hideMenu(); break;
+    case 'm-rateclear': setRating(menuTrack, 0); hideMenu(); break;
+    case 'm-note': { const t = menuTrack; hideMenu(); if (t) editNote(t); break; }
+    case 'notesave': saveNote(); break;
+    case 'm-snooze': { const t = menuTrack; toggleSnooze(t); hideMenu(); if (t) toast(isSnoozed(t.id) ? '30일 동안 추천에서 뺐어요' : '다시 추천에 나와요'); break; }
+    case 'ratecur': if (current()) { setRating(current(), +el.dataset.r); toast(ratingOf(current().id) ? `${ratingOf(current().id)}점을 줬어요` : '별점을 지웠어요'); } break;
+    case 'notecur': if (current()) editNote(current()); break;
+    case 'snoozeclear': { for (const id of Object.keys(store.snoozed)) delete store.snoozed[id]; save(); renderMain(); toast('스누즈를 모두 풀었어요'); break; }
     case 'm-dl': menuTracks.forEach(t => downloadTrack(t, el.dataset.fmt)); hideMenu(); break;
     case 'm-radio': goRadio(menuTrack); hideMenu(); break;
     case 'm-artist': if (el.dataset.sub) showArtistsSub(el); else { go({ name: 'artist', id: artistsOf(menuTrack)[0]?.name || meta(menuTrack).artist }); hideMenu(); } break;
@@ -4583,6 +4713,7 @@ document.addEventListener('click', e => {
     case 'albplay': playAlbumSong(id, +el.dataset.i); break;
     case 'albretry': albumShown.delete(id); renderMain(); break;
     case 'playalbum': playAlbum(id); break;
+    case 'playalbums': playAlbum(id); break;
     case 'discotab': discoTab = id; renderMain(); break;
     case 'm-share': copyLink(menuTrack); hideMenu(); break;
     case 'dlcur': if (current()) showDlMenu(el); break;
@@ -5159,6 +5290,7 @@ document.addEventListener('change', e => {
     return;
   }
   if (t.matches('[data-speed]')) { setSpeed(+t.value); return; }
+  if (t.matches('[data-discovery]')) { store.settings.discovery = +t.value; save(); toast('추천 방식을 저장했어요'); return; }
   if (t.matches('[data-lyrics-style]')) {
     store.settings.lyricsStyle = t.value; save();
     if (quickLyricsOpen) renderQuickLyrics();
