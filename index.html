@@ -967,7 +967,7 @@
   #quick .q-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #202124; }
   #quick .q-seek { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #80868b; margin: 4px 0; }
   #quick input[type=range] { accent-color: #1a73e8; }
-  #quick .q-ctl { display: flex; justify-content: space-between; gap: 4px; }
+  #quick .q-ctl { display: flex; justify-content: space-between; gap: 2px; }
   #quick .q-ctl button { flex: 1; background: #f1f3f4; border-radius: 6px; padding: 5px 0; font-size: 12px; color: #3c4043; }
   #quick .q-ctl button:hover { background: #e8eaed; }
   #quick .q-ctl button.on { background: #d2e3fc; }
@@ -1150,7 +1150,7 @@
     <div class="q-title" id="q-title"></div>
     <div class="q-seek"><span id="q-cur">0:00</span><input type="range" id="q-seek" min="0" max="1000" value="0"><span id="q-dur">0:00</span></div>
     <div class="q-ctl">
-      <button data-act="prev" title="이전"><svg class="mi" aria-hidden="true"><use href="#m-prev"/></svg></button><button data-act="back10" title="10초 뒤로"><svg class="mi" aria-hidden="true"><use href="#m-replay"/></svg><small>10</small></button><button data-act="toggle" id="q-play" title="재생/일시정지"><svg class="mi" aria-hidden="true"><use href="#m-play"/></svg></button><button data-act="fwd10" title="10초 앞으로"><svg class="mi" aria-hidden="true"><use href="#m-forward"/></svg><small>10</small></button><button data-act="next" title="다음"><svg class="mi" aria-hidden="true"><use href="#m-next"/></svg></button><button data-act="dislikecur" title="싫어요"><svg class="mi" aria-hidden="true"><use href="#m-thumb-down-o"/></svg></button><button data-act="dlcur" title="MP3/MP4로 받기"><svg class="mi" aria-hidden="true"><use href="#m-download"/></svg></button><button data-act="voldown" title="소리 작게"><svg class="mi" aria-hidden="true"><use href="#m-volume-down"/></svg></button><button data-act="volup" title="소리 크게"><svg class="mi" aria-hidden="true"><use href="#m-volume"/></svg></button>
+      <button data-act="prev" title="이전"><svg class="mi" aria-hidden="true"><use href="#m-prev"/></svg></button><button data-act="back10" title="10초 뒤로"><svg class="mi" aria-hidden="true"><use href="#m-replay"/></svg><small>10</small></button><button data-act="toggle" id="q-play" title="재생/일시정지"><svg class="mi" aria-hidden="true"><use href="#m-play"/></svg></button><button data-act="fwd10" title="10초 앞으로"><svg class="mi" aria-hidden="true"><use href="#m-forward"/></svg><small>10</small></button><button data-act="next" title="다음"><svg class="mi" aria-hidden="true"><use href="#m-next"/></svg></button><button data-act="likecur" title="좋아요"><svg class="mi" aria-hidden="true"><use href="#m-heart-o"/></svg></button><button data-act="dislikecur" title="싫어요"><svg class="mi" aria-hidden="true"><use href="#m-thumb-down-o"/></svg></button><button data-act="snoozecur" title="30일 스누즈"><svg class="mi" aria-hidden="true"><use href="#m-moon"/></svg></button><button data-act="voldown" title="소리 작게"><svg class="mi" aria-hidden="true"><use href="#m-volume-down"/></svg></button><button data-act="volup" title="소리 크게"><svg class="mi" aria-hidden="true"><use href="#m-volume"/></svg></button>
     </div>
   </div>
 </div>
@@ -1464,7 +1464,7 @@ function downloadDoc() {
 // 단축키 목록 (Ctrl+/, 도움말 메뉴, 설정)
 const SHORTCUTS = [
   ['마우스만으로 쓰기', [
-    ['Alt + `', '조작판을 열고 닫아요. 제목을 끌어 옮기고 오른쪽 아래 손잡이로 크기를 바꿀 수 있어요'],
+    ['Alt + ` 또는 Ctrl + `', '조작판을 열고 닫아요. 제목을 끌어 옮기고 오른쪽 아래 손잡이로 크기를 바꿀 수 있어요'],
   ]],
   ['키보드 필수 단축키 (간소화)', [
     ['Alt+P 또는 Alt+/', '문서 안 미리보기 창으로 게임·웹사이트 열기'],
@@ -1472,6 +1472,7 @@ const SHORTCUTS = [
     ['↑ / ↓, Enter', '곡 줄로 옮겨 다니고 고른 곡을 재생해요 (Shift+F10: 곡 메뉴)'],
     ['Esc', '음악 화면에서 닥스 화면으로 즉시 탈출 (일시정지)'],
     ['Ctrl+/', '이 사용법 창 열기 / 닫기'],
+    ['Alt+Z', '지금 곡을 30일 동안 자동 추천에서 빼거나 다시 넣어요'],
   ]],
 ];
 // 업데이트 내역 (도움말 메뉴, 설정). 새 기능을 올리면 맨 위에 추가한다
@@ -1479,6 +1480,7 @@ const CHANGELOG = [
   ['11월 30일', [
     '빠른 메뉴를 문서 화면에 머문 채 쓰기 좋게 다듬었어요. 재생 조작은 판 아래에 고정되고 나머지 목록만 스크롤되며, 판을 닫으면 크기는 원래대로 돌아가지만 옮긴 자리는 기억해요. 문서에서 곡을 검색해 바로 틀 수 있어 Alt+M 없이도 음악을 이어 들을 수 있어요',
     '빠른 메뉴 첫 화면에 지금 곡 스누즈를 다시 넣었어요. 재생 조작 줄 아래 한 줄을 누르면 30일 동안 자동 추천에서 빠지고, 다시 누르면 풀려요',
+    '빠른 메뉴 재생 막대에 좋아요와 30일 스누즈 단추를 넣고 다운로드 단추를 뺐어요. 검색해서 곡을 틀면 검색칸이 비워지고 바로 가기 판으로 돌아가요. Alt+Z로도 스누즈를 켜고 끌 수 있어요',
     '곡마다 1~5 별점과 한 줄 감상을 남길 수 있어요. 별점이 높은 곡은 자동 추천의 씨앗으로 더 자주 쓰이고, 왼쪽 라이브러리의 내 별점에서 모아 볼 수 있어요',
     '싫어요 대신 30일 동안만 추천에서 빼 두는 스누즈를 넣었어요. 곡의 더보기 메뉴에서 켜고 끌 수 있고, 설정에서 한 번에 풀 수 있어요',
     '설정 → 재생하기에 새 곡 발굴을 넣었어요. 익숙한 곡 위주와 새로운 가수 위주 사이에서 자동 추천의 비중이 달라져요. 새 가수 위주는 믹스에서 아는 가수와 인기 채널도 크게 줄여서 아이돌 인기곡만 이어지는 일을 줄여요',
@@ -1695,10 +1697,10 @@ document.addEventListener('click', e => {
   if (d.dataset.doc === 'logclose') $('#d-log').hidden = true;
   if (d.dataset.doc === 'takeover') location.reload();
 });
-// Alt + ` 로 조작판을 열고 닫는다. 열어 둔 채 제목을 끌어 옮기고 크기를 바꿀 수 있다.
+// Alt + ` (또는 Ctrl + `) 로 조작판을 열고 닫는다. 열어 둔 채 제목을 끌어 옮기고 크기를 바꿀 수 있다.
 // Alt 하나만 누르는 것으로는 아무것도 뜨지 않아 문서 위장은 그대로다.
 window.addEventListener('keydown', e => {
-  if (!e.altKey || e.ctrlKey || e.metaKey || e.code !== 'Backquote') return;
+  if (e.code !== 'Backquote' || e.metaKey || e.shiftKey || (!e.altKey && !e.ctrlKey)) return;
   e.preventDefault();
   if (!e.repeat) toggleAltPad();
 });
@@ -4054,6 +4056,8 @@ function renderQuickNow() {
   if (t) $('#q-title').textContent = t.title;
   const qd = $('#quick [data-act="dislikecur"]'), off = !t || !isDisliked(t.id);
   qd.classList.toggle('on', !off); qd.innerHTML = ic(off ? 'thumb-down-o' : 'thumb-down');
+  const ql = $('#quick [data-act="likecur"]'), liked = !!t && isLiked(t.id, curKind());
+  ql.disabled = !t; ql.classList.toggle('on', liked); ql.innerHTML = ic(liked ? 'heart' : 'heart-o');
   renderQuickSnooze();
 }
 function renderAll() {
@@ -4812,7 +4816,7 @@ document.addEventListener('click', e => {
     case 'dl-retry': { const d = downloads.find(x => x.key === +el.dataset.key); if (d) downloadTrack(d.t, d.fmt, d); break; }
     case 'dl-cancel': { const d = downloads.find(x => x.key === +el.dataset.key); if (d) dlCancel(d); break; }
     case 'dl-clear': downloads.splice(0, downloads.length, ...downloads.filter(dlBusy)); renderMain(); break;
-    case 'play': playFrom(key, i); break;
+    case 'play': playFrom(key, i); if (key === 'quick' && quickOpen) resetQuickSearch(); break;
     case 'playall': {
       const l = lists[key], c = ctxOf(key);
       if (key.startsWith('al:') && !l?.length) { playAlbum(key.slice(3)); break; }
@@ -4847,12 +4851,12 @@ document.addEventListener('click', e => {
     case 'm-rateclear': setRating(menuTrack, 0); hideMenu(); break;
     case 'm-note': { const t = menuTrack; hideMenu(); if (t) editNote(t); break; }
     case 'notesave': saveNote(); break;
-    case 'qsnooze': {
+    case 'qsnooze': case 'snoozecur': {
       const t = current();
       if (!t) { toast('틀고 있는 곡이 없어요'); break; }
       toggleSnooze(t);
       toast(isSnoozed(t.id) ? '30일 동안 추천에서 뺐어요' : '다시 추천에 나와요');
-      renderQuickSnooze();
+      renderQuickNow();
       break;
     }
     case 'm-snooze': { const t = menuTrack; toggleSnooze(t); hideMenu(); if (t) toast(isSnoozed(t.id) ? '30일 동안 추천에서 뺐어요' : '다시 추천에 나와요'); break; }
@@ -5734,13 +5738,18 @@ const quickAt = label => quickFlat.find(a => a.label === label);
 const QUICK_CARDS = ['홈', '좋아요한 곡', '내 별점', '다운로드', '설정', '문서로 돌아가기'];
 // 지금 곡 스누즈. 판을 열 때마다 지금 곡 기준으로 다시 그린다
 function renderQuickSnooze() {
-  const b = $('#quick .q-track');
-  if (!b) return;
   const t = current(), on = !!t && isSnoozed(t.id);
-  b.disabled = !t;
-  b.classList.toggle('on', on);
-  b.title = t ? (on ? '30일 스누즈를 풀면 다시 추천에 나와요' : '30일 동안 자동 추천에서 빼 둬요') : '틀고 있는 곡이 없어요';
-  b.innerHTML = `${ic('moon')}<span>${on ? '지금 곡 30일 스누즈 풀기' : t ? '지금 곡 30일 동안 추천에서 빼기' : '틀고 있는 곡이 없어요'}</span>`;
+  const title = t ? (on ? '30일 스누즈를 풀면 다시 추천에 나와요' : '30일 동안 자동 추천에서 빼 둬요') : '틀고 있는 곡이 없어요';
+  const b = $('#quick .q-track');
+  if (b) {
+    b.disabled = !t;
+    b.classList.toggle('on', on);
+    b.title = title;
+    b.innerHTML = `${ic('moon')}<span>${on ? '지금 곡 30일 스누즈 풀기' : t ? '지금 곡 30일 동안 추천에서 빼기' : '틀고 있는 곡이 없어요'}</span>`;
+  }
+  // 맨 아래 재생 막대의 스누즈 단추도 같은 상태를 따른다
+  const bar = $('#quick [data-act="snoozecur"]');
+  if (bar) { bar.disabled = !t; bar.classList.toggle('on', on); bar.title = title; }
 }
 const QUICK_LINKS = ['웹 프록시', '단축키', '업데이트 내역'];
 let quickShown = [];
@@ -5889,6 +5898,16 @@ function renderMini() {
 // 빠른 패널 검색. 빈 칸에는 바로 가기를 보여 주고, 글자를 치면 바로 가기를 거른다
 let quickResults = [], quickSeq = 0;
 let quickQuery = '';
+// 곡을 골라 틀면 검색을 접고 바로 가기 판으로 돌아간다. 치던 말이 남아 결과만 보이면 다음에 헷갈린다
+function resetQuickSearch() {
+  const input = $('#q-input');
+  input.value = '';
+  quickQuery = '';
+  quickResults = [];
+  quickSeq++; // 아직 오고 있던 검색 결과가 뒤늦게 결과 판을 덮지 않게
+  renderQuickActs('');
+  if (quickOpen) setTimeout(() => input.focus(), 0);
+}
 $('#q-input').addEventListener('input', e => {
   if (e.target.value.trim() === quickQuery) return;
   quickQuery = e.target.value.trim();
@@ -5951,6 +5970,7 @@ const ALT_PAD = [
     ['m-volume-off', '음소거', '소리를 껐다가 다시 켜요', ['M'], toggleMute],
     ['m-heart', '좋아요', '이 곡을 좋아요에 넣어요', ['Alt', 'L'], () => { const t = current(); if (!t) return toast('틀고 있는 곡이 없어요'); toggleLike(t, curKind()); toast(isLiked(t.id, curKind()) ? '좋아요에 추가했어요' : '좋아요를 취소했어요'); }],
     ['m-thumb-down', '싫어요', '이 곡을 추천에서 빼요', ['Alt', 'X'], dislikeCurrent],
+    ['m-moon', '30일 스누즈', '이 곡을 30일 동안 자동 추천에서 빼요', ['Alt', 'Z'], () => { const t = current(); if (!t) return toast('틀고 있는 곡이 없어요'); toggleSnooze(t); toast(isSnoozed(t.id) ? '30일 동안 추천에서 뺐어요' : '다시 추천에 나와요'); renderQuickNow(); }],
   ]],
   ['화면', [
     ['m-note', '가사', '재생 중인 곡의 가사를 봐요', ['L'], inMusic(toggleLyrics)],
@@ -5980,7 +6000,8 @@ const ALT_PAD = [
     ['m-clock', '업데이트 내역', '무엇이 바뀌었는지 봐요', [], showLog],
   ]],
 ];
-const ALT_CARDS = ['좋아요', '가사', '대기열', '영상 화면', '전체 화면', '검색창', '문서 ↔ 음악', '빠른 메뉴'];
+const ALT_CARDS = ['좋아요', '가사', '대기열', '영상 화면', '전체 화면', '검색창', '문서 ↔ 음악', '빠른 메뉴', '30일 스누즈'];
+const ALT_COUNT = ALT_PAD.reduce((n, [, items]) => n + items.length, 0);
 function apAt(label) {
   for (let g = 0; g < ALT_PAD.length; g++) {
     const i = ALT_PAD[g][1].findIndex(it => it[1] === label);
@@ -5998,11 +6019,11 @@ function buildAltPad() {
     return `<button type="button" class="${cls}" data-g="${p.g}" data-i="${p.i}" title="${esc(name)} — ${esc(desc)}"><svg aria-hidden="true"><use href="#${esc(icon)}"/></svg><span>${esc(text)}</span></button>`;
   };
   const danger = apAt('긴급 탈출');
-  altPad.innerHTML = `<div class="ap-head"><strong>Alt 조작판</strong><span>자주 쓰는 것만 · Alt + \` 닫기</span><button type="button" class="ap-x" title="닫기" aria-label="닫기">✕</button></div>
+  altPad.innerHTML = `<div class="ap-head"><strong>Alt 조작판</strong><span>자주 쓰는 것만 · Alt / Ctrl + \` 닫기</span><button type="button" class="ap-x" title="닫기" aria-label="닫기">✕</button></div>
     <div class="ap-body">
       <div class="ap-transport">${move('이전 곡', '이전')}${move('재생 / 일시정지', '재생', 'main ap-main')}${move('다음 곡', '다음')}</div>
       <div class="ap-cards">${ALT_CARDS.map(card).join('')}</div>
-      <div class="ap-foot"><button type="button" class="ap-all-btn" data-apall>모든 조작 28개 보기</button><button type="button" class="ap-danger" data-g="${danger.g}" data-i="${danger.i}">긴급 탈출</button></div>
+      <div class="ap-foot"><button type="button" class="ap-all-btn" data-apall>모든 조작 ${ALT_COUNT}개 보기</button><button type="button" class="ap-danger" data-g="${danger.g}" data-i="${danger.i}">긴급 탈출</button></div>
       <div class="ap-all" hidden><div class="ap-groups">${ALT_PAD.map(([title, items], gi) => `<div class="ap-g"><h5>${esc(title)}</h5>${items.map(([icon, label, desc, keys], i) =>
         `<button type="button" class="ap-b${label === '긴급 탈출' ? ' danger' : ''}" data-g="${gi}" data-i="${i}" title="${esc(label)} — ${esc(desc)}"><svg class="ap-i" aria-hidden="true"><use href="#${esc(icon)}"/></svg><span class="ap-n">${esc(label)}</span><span class="kbd">${keys.map(k => `<kbd>${esc(k)}</kbd>`).join('')}</span></button>`).join('')}</div>`).join('')}</div>
     </div>
@@ -6021,7 +6042,7 @@ function toggleAltAll(force) {
   if (!box || !btn) return;
   const open = force ?? box.hidden;
   box.hidden = !open;
-  btn.textContent = open ? '모든 조작 접기' : '모든 조작 28개 보기';
+  btn.textContent = open ? '모든 조작 접기' : `모든 조작 ${ALT_COUNT}개 보기`;
 }
 function showAltPad() { if (!altPad.innerHTML) buildAltPad(); else syncAltPad(); altPad.hidden = false; placeAltPad(); }
 function hideAltPad() { altPad.hidden = true; }
@@ -6125,6 +6146,7 @@ function onKey(e) {
     if (e.code === 'Comma') { e.preventDefault(); prev(); return; }
     if (e.code === 'KeyL') { e.preventDefault(); const t = current(); if (t) { toggleLike(t, curKind()); toast(isLiked(t.id, curKind()) ? '좋아요에 추가했어요' : '좋아요를 취소했어요'); } return; }
     if (e.code === 'KeyX') { e.preventDefault(); dislikeCurrent(); return; }
+    if (e.code === 'KeyZ') { e.preventDefault(); const t = current(); if (!t) { toast('틀고 있는 곡이 없어요'); return; } toggleSnooze(t); toast(isSnoozed(t.id) ? '30일 동안 추천에서 뺐어요' : '다시 추천에 나와요'); renderQuickNow(); return; }
   }
   if (e.key === 'Escape') {
     if (!$('#m-sug').hidden) e.preventDefault();
