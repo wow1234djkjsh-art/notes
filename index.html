@@ -954,6 +954,12 @@
   #quick .q-trans button { display: grid; place-items: center; width: 100%; height: 38px; border-radius: 8px; background: #f1f3f4; color: #3c4043; }
   #quick .q-trans button:hover { background: #e8eaed; }
   #quick .q-trans .mi { width: 18px; height: 18px; fill: currentColor; }
+  #quick .q-track { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 8px; padding: 9px 10px; border: 1px solid #e8eaed; border-radius: 10px; background: #fff; color: #202124; font: inherit; font-size: 12px; text-align: left; cursor: pointer; }
+  #quick .q-track:hover { background: #f8f9fa; border-color: #dadce0; }
+  #quick .q-track .mi { flex: none; width: 18px; height: 18px; fill: #5f6368; color: #5f6368; }
+  #quick .q-track.on { background: #e8f0fe; border-color: #d2e3fc; color: #1967d2; }
+  #quick .q-track.on .mi { fill: #1967d2; color: #1967d2; }
+  #quick .q-track[disabled] { opacity: .55; cursor: default; }
   #quick .q-links { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 8px; margin: 9px 2px 2px; font-size: 11px; color: #80868b; }
   #quick .q-links button { width: auto; height: auto; display: inline; border-radius: 0; font-size: 11px; color: #5f6368; text-decoration: underline; text-underline-offset: 2px; }
   #quick .q-links button:hover { color: #1967d2; }
@@ -1471,7 +1477,8 @@ const SHORTCUTS = [
 // 업데이트 내역 (도움말 메뉴, 설정). 새 기능을 올리면 맨 위에 추가한다
 const CHANGELOG = [
   ['11월 30일', [
-    '빠른 메뉴를 문서 화면에 머문 채 쓰기 좋게 다듬었어요. 재생 조작은 판 아래에 고정되고 나머지 목록만 스크롤되며, 판을 닫으면 원래 크기로 돌아가요. 문서에서 곡을 검색해 바로 틀 수 있어 Alt+M 없이도 음악을 이어 들을 수 있어요',
+    '빠른 메뉴를 문서 화면에 머문 채 쓰기 좋게 다듬었어요. 재생 조작은 판 아래에 고정되고 나머지 목록만 스크롤되며, 판을 닫으면 크기는 원래대로 돌아가지만 옮긴 자리는 기억해요. 문서에서 곡을 검색해 바로 틀 수 있어 Alt+M 없이도 음악을 이어 들을 수 있어요',
+    '빠른 메뉴 첫 화면에 지금 곡 스누즈를 다시 넣었어요. 재생 조작 줄 아래 한 줄을 누르면 30일 동안 자동 추천에서 빠지고, 다시 누르면 풀려요',
     '곡마다 1~5 별점과 한 줄 감상을 남길 수 있어요. 별점이 높은 곡은 자동 추천의 씨앗으로 더 자주 쓰이고, 왼쪽 라이브러리의 내 별점에서 모아 볼 수 있어요',
     '싫어요 대신 30일 동안만 추천에서 빼 두는 스누즈를 넣었어요. 곡의 더보기 메뉴에서 켜고 끌 수 있고, 설정에서 한 번에 풀 수 있어요',
     '설정 → 재생하기에 새 곡 발굴을 넣었어요. 익숙한 곡 위주와 새로운 가수 위주 사이에서 자동 추천의 비중이 달라져요. 새 가수 위주는 믹스에서 아는 가수와 인기 채널도 크게 줄여서 아이돌 인기곡만 이어지는 일을 줄여요',
@@ -2778,11 +2785,22 @@ function resetQuickBox() {
   const st = quickEl.style;
   st.left = st.top = st.width = st.height = st.right = st.bottom = '';
 }
+// 판을 닫을 때는 크기만 기본으로 돌리고 옮긴 자리는 남긴다. 다음에 열어도 같은 자리에 뜬다
+function resetQuickSize() {
+  const st = quickEl.style;
+  if (store.settings.quickBox) {
+    const r = quickEl.getBoundingClientRect();
+    store.settings.quickBox = { x: Math.round(r.left), y: Math.round(r.top), w: 0, h: 0 };
+    save();
+  }
+  quickEl.classList.remove('sized');
+  st.width = st.height = st.right = st.bottom = '';
+}
 function placeQuick() {
   const b = store.settings.quickBox, st = quickEl.style;
   quickEl.classList.toggle('sized', !!(b && b.h));
   if (!b) { st.left = st.top = st.width = st.height = st.right = st.bottom = ''; return; }
-  st.width = clamp(b.w, QUICK_MIN.w, innerWidth) + 'px';
+  st.width = b.w ? clamp(b.w, QUICK_MIN.w, innerWidth) + 'px' : '';
   st.height = b.h ? clamp(b.h, QUICK_MIN.h, innerHeight) + 'px' : '';
   const r = quickEl.getBoundingClientRect();
   st.right = st.bottom = 'auto';
@@ -2791,7 +2809,7 @@ function placeQuick() {
 }
 function saveQuickBox() {
   const r = quickEl.getBoundingClientRect();
-  store.settings.quickBox = { x: r.left, y: r.top, w: r.width, h: quickEl.classList.contains('sized') ? r.height : 0 };
+  store.settings.quickBox = { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: quickEl.classList.contains('sized') ? Math.round(r.height) : 0 };
   save();
 }
 function quickPointer(e, onMove) {
@@ -2836,8 +2854,8 @@ quickBody.addEventListener('scroll', placePlayer, { passive: true });
 function toggleQuick(force) {
   const wasOpen = quickOpen;
   quickOpen = force ?? !quickOpen;
-  // 닫을 때마다 기본 크기로 돌아간다. 크기 조절은 한 번 쓰고 마는 임시 동작이다
-  if (!quickOpen && wasOpen) resetQuickBox();
+  // 닫을 때마다 기본 크기로 돌아간다. 크기 조절은 한 번 쓰고 마는 임시 동작이다. 옮긴 자리는 남긴다
+  if (!quickOpen && wasOpen) resetQuickSize();
   $('#quick').hidden = !quickOpen;
   if (quickOpen) {
     if (mode === 'music') setMode('doc');
@@ -4036,6 +4054,7 @@ function renderQuickNow() {
   if (t) $('#q-title').textContent = t.title;
   const qd = $('#quick [data-act="dislikecur"]'), off = !t || !isDisliked(t.id);
   qd.classList.toggle('on', !off); qd.innerHTML = ic(off ? 'thumb-down-o' : 'thumb-down');
+  renderQuickSnooze();
 }
 function renderAll() {
   renderQuickNow();
@@ -4828,6 +4847,14 @@ document.addEventListener('click', e => {
     case 'm-rateclear': setRating(menuTrack, 0); hideMenu(); break;
     case 'm-note': { const t = menuTrack; hideMenu(); if (t) editNote(t); break; }
     case 'notesave': saveNote(); break;
+    case 'qsnooze': {
+      const t = current();
+      if (!t) { toast('틀고 있는 곡이 없어요'); break; }
+      toggleSnooze(t);
+      toast(isSnoozed(t.id) ? '30일 동안 추천에서 뺐어요' : '다시 추천에 나와요');
+      renderQuickSnooze();
+      break;
+    }
     case 'm-snooze': { const t = menuTrack; toggleSnooze(t); hideMenu(); if (t) toast(isSnoozed(t.id) ? '30일 동안 추천에서 뺐어요' : '다시 추천에 나와요'); break; }
     case 'ratecur': if (current()) { setRating(current(), +el.dataset.r); toast(ratingOf(current().id) ? `${ratingOf(current().id)}점을 줬어요` : '별점을 지웠어요'); } break;
     case 'notecur': if (current()) editNote(current()); break;
@@ -5705,6 +5732,16 @@ const quickFlat = QUICK_ACTS.flatMap(([group, items]) => items.map(([icon, label
 const quickAt = label => quickFlat.find(a => a.label === label);
 // 자주 쓰는 여섯 개만 카드로 두고, 나머지는 글자를 치면 줄로 걸러 보여 준다
 const QUICK_CARDS = ['홈', '좋아요한 곡', '내 별점', '다운로드', '설정', '문서로 돌아가기'];
+// 지금 곡 스누즈. 판을 열 때마다 지금 곡 기준으로 다시 그린다
+function renderQuickSnooze() {
+  const b = $('#quick .q-track');
+  if (!b) return;
+  const t = current(), on = !!t && isSnoozed(t.id);
+  b.disabled = !t;
+  b.classList.toggle('on', on);
+  b.title = t ? (on ? '30일 스누즈를 풀면 다시 추천에 나와요' : '30일 동안 자동 추천에서 빼 둬요') : '틀고 있는 곡이 없어요';
+  b.innerHTML = `${ic('moon')}<span>${on ? '지금 곡 30일 스누즈 풀기' : t ? '지금 곡 30일 동안 추천에서 빼기' : '틀고 있는 곡이 없어요'}</span>`;
+}
 const QUICK_LINKS = ['웹 프록시', '단축키', '업데이트 내역'];
 let quickShown = [];
 function renderQuickActs(q = '') {
@@ -5716,7 +5753,9 @@ function renderQuickActs(q = '') {
     const play = (a, i) => `<button type="button" data-act="qact" data-i="${i}" title="${esc(a.label)}" aria-label="${esc(a.label)}"><svg class="mi" aria-hidden="true"><use href="#${esc(a.icon)}"/></svg></button>`;
     ul.innerHTML = `<li class="q-block"><div class="q-cards">${cards.map(card).join('')}</div></li>
       <li class="q-block"><div class="q-trans">${trans.map((a, k) => play(a, cards.length + k)).join('')}</div></li>
+      <li class="q-block"><button type="button" class="q-track" data-act="qsnooze"></button></li>
       <li class="q-block"><div class="q-links">${links.map((a, k) => `<button type="button" data-act="qact" data-i="${cards.length + trans.length + k}">${esc(a.label)}</button>`).join('<span>·</span>')}</div></li>`;
+    renderQuickSnooze();
     return;
   }
   const list = quickFlat.filter(a => a.label.toLowerCase().includes(s));
