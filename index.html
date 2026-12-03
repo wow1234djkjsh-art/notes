@@ -1487,6 +1487,8 @@ const CHANGELOG = [
   ['12월 3일', [
     '큰 가사 화면을 Spotify처럼 바꿨어요. 앨범 표지를 흐리게 깔고 지금 줄만 앨범 색으로 밝게 보여 줘서, 흰 글씨만 뜨던 화면과 달리 곡마다 분위기가 달라져요',
     '앨범·가사 서버가 잠깐 막혀도 표지와 앨범 정보를 브라우저가 애플 음악에서 직접 받아 와요. 못 찾은 곡도 하루 뒤에 다시 찾아보고, 큰 표지가 깨지면 작은 그림으로 내려가요',
+    '플레이리스트 공유 단추를 더 눈에 띄게 옮겼어요. 재생 단추 옆에 공유 아이콘을 두고, 플레이리스트 위의 단추들도 공유를 맨 앞에 두었어요',
+    '빠른 메뉴(Ctrl+J)에서도 플레이리스트를 만들고 지금 곡을 담고 공유할 수 있어요. 플레이리스트가 없으면 지금 곡으로 바로 만들어 줘요',
   ]],
   ['11월 30일', [
     'Spotify 공개 플레이리스트 링크를 붙여 넣으면 곡을 찾아 내 플레이리스트로 가져와요. 최대 50곡이고, 넣을 폴더를 골라 바로 정리할 수 있어요',
@@ -3338,7 +3340,7 @@ function renderPlaylist(el, r) {
   el.innerHTML = stickBar(p.name, key) + `
     <div class="hero"><button class="art" data-act="pledit" data-id="${p.id}" title="세부 정보 수정">${plArt(p, 'art')}</button>
       <div class="hero-t"><div class="hero-type">플레이리스트</div><h1 class="edit" data-act="pledit" data-id="${p.id}">${esc(p.name)}</h1>${p.desc ? `<div class="hero-desc">${esc(p.desc)}</div>` : ''}<div class="hero-sub"><b>${esc(myName())}</b> • ${p.tracks.length}곡${total ? `, ${longTime(total)}` : ''}</div></div></div>
-    <div class="below">${actBar(key, { more: 'plmore', id: p.id })}<div class="pl-tools"><button class="pill" data-act="plfindopen" data-id="${p.id}">${ic('add')}추가</button><button class="pill" data-act="pledit" data-id="${p.id}">${ic('edit')}이름 및 세부 정보</button><button class="pill" data-act="plshare" data-id="${p.id}">${ic('link')}공유</button></div>${trackTable(key, p.tracks, { date: true, empty: '아래에서 곡을 찾아 넣어 보세요' })}</div>${finderHtml(p)}`;
+    <div class="below">${actBar(key, { more: 'plmore', id: p.id, extra: `<button class="ab" data-act="plshare" data-id="${p.id}" title="공유">${ic('link')}</button>` })}<div class="pl-tools"><button class="pill" data-act="plshare" data-id="${p.id}">${ic('link')}공유</button><button class="pill" data-act="plfindopen" data-id="${p.id}">${ic('add')}추가</button><button class="pill" data-act="pledit" data-id="${p.id}">${ic('edit')}이름 및 세부 정보</button></div>${trackTable(key, p.tracks, { date: true, empty: '아래에서 곡을 찾아 넣어 보세요' })}</div>${finderHtml(p)}`;
   setHero(p.tracks[0]?.id, p.name);
 }
 function renderFolder(el, r) {
@@ -5069,6 +5071,9 @@ document.addEventListener('click', e => {
     case 'plfindclose': finderOpen.delete(id); renderMain(); break;
     case 'plmore': showPlMenu(el, plById(id)); break;
     case 'plshare': hideMenu(); sharePlaylist(plById(id)); break;
+    case 'pladdcur': { const p = plById(el.dataset.id); if (p) { const t = current(); if (t) addToPlaylist(p, t); } closeModal(); break; }
+    case 'pladdcurnew': { const t = current(); if (t) { const p = newPlaylist(t); closeModal(); renderLibHead(); go({ name: 'playlist', id: p.id }); toast(`'${p.name}'을 만들었어요`); } else closeModal(); break; }
+    case 'plsharepick': { const p = plById(el.dataset.id); if (p) { closeModal(); sharePlaylist(p); } break; }
     case 'plsharecopy': copyPlaylistShareUrl(); break;
     case 'plshareimport': importSharedPlaylist(); break;
     case 'likedmore': $('#menu').innerHTML = mi('likedcopy', 'add', '플레이리스트로 만들기', `data-id="${id}"`); placeMenu(el); break;
@@ -5905,6 +5910,26 @@ function renderQuickSettings() {
 // 검색창이 빈 동안 무엇을 할 수 있는지 한눈에 보인다. 글자를 치면 이름으로 걸러진다
 const quickGo = r => { toggleQuick(false); if (mode !== 'music') setMode('music'); go(r); };
 const onTrack = fn => () => { const t = current(); if (!t) return toast('틀고 있는 곡이 없어요'); fn(t); };
+function openAddCurrentToPlaylist() {
+  const t = current();
+  if (!t) return toast('틀고 있는 곡이 없어요');
+  if (!store.playlists.length) {
+    const p = newPlaylist(t);
+    renderLibHead(); go({ name: 'playlist', id: p.id });
+    toast(`'${p.name}'을 만들었어요`);
+    return;
+  }
+  openModal(`<h3>플레이리스트에 추가<button data-act="modalclose" title="닫기">${ic('close')}</button></h3>
+    <div class="lyr-list">${store.playlists.map(p => `<button class="lyr-row" data-act="pladdcur" data-id="${p.id}"><b>${esc(p.name)}</b><span>${p.tracks.length}곡</span></button>`).join('')}</div>
+    <div class="m-btns"><button class="no" data-act="modalclose">취소</button><button class="go" data-act="pladdcurnew">새 플레이리스트</button></div>`);
+}
+function openSharePlaylistPick() {
+  if (!store.playlists.length) return toast('공유할 플레이리스트가 없어요');
+  openModal(`<h3>플레이리스트 공유<button data-act="modalclose" title="닫기">${ic('close')}</button></h3>
+    <p class="m-hint">공유할 플레이리스트를 고르세요.</p>
+    <div class="lyr-list">${store.playlists.map(p => `<button class="lyr-row" data-act="plsharepick" data-id="${p.id}"><b>${esc(p.name)}</b><span>${p.tracks.length}곡</span></button>`).join('')}</div>
+    <div class="m-btns"><button class="no" data-act="modalclose">취소</button></div>`);
+}
 const QUICK_ACTS = [
   ['음악', [
     ['m-home', '홈', [], () => quickGo({ name: 'home' })],
@@ -5918,6 +5943,11 @@ const QUICK_ACTS = [
     ['m-heart-o', '지금 곡 좋아요', ['Alt', 'L'], onTrack(t => { toggleLike(t, curKind()); toast(isLiked(t.id, curKind()) ? '좋아요에 추가했어요' : '좋아요를 취소했어요'); })],
     ['m-moon', '지금 곡 30일 스누즈', [], onTrack(t => { toggleSnooze(t); toast(isSnoozed(t.id) ? '30일 동안 추천에서 뺐어요' : '다시 추천에 나와요'); })],
     ['m-settings', '설정', [], () => { toggleQuick(false); if (mode !== 'music') setMode('music'); go({ name: 'settings' }); }],
+  ]],
+  ['플레이리스트', [
+    ['m-note', '플레이리스트 만들기', [], () => { toggleQuick(false); if (mode !== 'music') setMode('music'); const p = newPlaylist(); renderLibHead(); go({ name: 'playlist', id: p.id }); }],
+    ['m-add-circle', '지금 곡을 플레이리스트에 추가', [], () => { toggleQuick(false); openAddCurrentToPlaylist(); }],
+    ['m-link', '플레이리스트 공유', [], () => { toggleQuick(false); openSharePlaylistPick(); }],
   ]],
   ['문서 · 안전', [
     ['m-doc', '문서로 돌아가기', ['Alt', 'M'], () => { toggleQuick(false); if (mode !== 'doc') setMode('doc'); }],
