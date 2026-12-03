@@ -762,30 +762,30 @@
   .big-vid #video-slot { max-width: min(1400px, calc((100vh - 240px) * 16 / 9)); }
   .big-photo { background-size: cover; background-position: center 25%; background-repeat: no-repeat; }
   .big-photo.tall { background-size: contain; background-position: center; }
-  .lyr { min-height: calc(100% - 64px); padding: 40px 32px 120px; background: linear-gradient(rgba(0,0,0,.4), rgba(0,0,0,.4)), var(--hc); transition: background-color .5s; font-size: 32px; font-weight: 700; line-height: 1.35; letter-spacing: -.01em; }
-  @container (min-width: 800px) { .lyr { font-size: 48px; } }
-  @container (min-width: 1600px) { .lyr { font-size: 64px; } }
-  .lyr p { margin: 0 0 .6em; max-width: 1024px; color: rgba(0,0,0,.65); cursor: pointer; transition: color .2s; user-select: text; word-break: keep-all; }
-  .lyr p:hover { color: rgba(255,255,255,.9); }
-  .lyr p.past { color: rgba(255,255,255,.5); }
-  .lyr-sync { position: sticky; top: 76px; float: left; background: #fff; color: #000; height: 32px; padding: 0 16px; border-radius: 16px; font-size: 14px; font-weight: 700; letter-spacing: 0; z-index: 2; }
-  .lyr p.on { color: #fff; }
-  .lyr.plain p { color: #fff; cursor: text; }
-  .lyr.theme-doc { max-width: 816px; margin: 0 auto; padding: 64px clamp(28px, 8vw, 96px); background: #fff; color: #202124; box-shadow: 0 1px 3px rgba(60,64,67,.2); font: 22px/1.65 Arial, "Malgun Gothic", sans-serif; letter-spacing: 0; }
-  .lyr.theme-doc p, .lyr.theme-doc.plain p { color: #3c4043; }
-  .lyr.theme-doc p.past { color: #9aa0a6; }
-  .lyr.theme-doc p.on { color: #1a73e8; }
-  .lyr.theme-doc p:hover { color: #174ea6; }
-  .lyr.theme-doc .lyr-why, .lyr.theme-doc .lyr-note { color: #5f6368; }
-  .lyr.theme-spotify { background: radial-gradient(ellipse at 75% 0, #24553b 0, #202820 35%, #121212 78%); }
-  .lyr.theme-spotify p { color: rgba(255,255,255,.72); }
-  .lyr.theme-spotify p.past { color: rgba(255,255,255,.38); }
-  .lyr.theme-spotify p.on { color: #1ed760; }
-  .lyr.theme-clean { background: #111; }
-  .lyr.theme-clean p { color: rgba(255,255,255,.68); }
-  .lyr.theme-clean p.past { color: rgba(255,255,255,.34); }
-  .lyr.theme-clean p.on { color: #fff; }
-  .lyr-shift { position: sticky; top: 72px; float: right; display: flex; gap: 4px; align-items: center; background: rgba(0,0,0,.45); border-radius: 16px; padding: 2px 4px; font-size: 13px; font-weight: 400; letter-spacing: 0; z-index: 2; }
+  /* 큰 가사: Spotify처럼 앨범 표지를 흐리게 깔고, 지금 줄만 앨범 색으로 강조한다.
+     표지가 밝아도 어두운 막을 한 겹 씌워 흰 글씨가 묻히지 않게 한다 */
+  .lyr { position: relative; min-height: calc(100% - 64px); padding: 48px 32px 120px; background: #101012; font-size: 32px; font-weight: 700; line-height: 1.35; letter-spacing: -.01em; }
+  .lyr-bg { position: absolute; inset: 0; background-size: cover; background-position: center; filter: blur(64px) saturate(1.35); opacity: .42; pointer-events: none; }
+  .lyr-shade { position: absolute; inset: 0; background: radial-gradient(120% 90% at 18% 0, color-mix(in srgb, var(--hc) 70%, transparent) 0, transparent 62%), linear-gradient(180deg, rgba(7,7,9,.58) 0, rgba(7,7,9,.93) 70%); pointer-events: none; }
+  .lyr-inner { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(200px, 300px) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); max-width: 1280px; margin: 0 auto; align-items: start; }
+  .lyr-hero { position: sticky; top: 88px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .lyr-cover { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; background: #222; box-shadow: 0 18px 54px rgba(0,0,0,.55); }
+  .lyr-meta b { display: block; font-size: 22px; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
+  .lyr-meta span { display: block; margin-top: 4px; color: rgba(255,255,255,.62); font-size: 14px; font-weight: 400; overflow-wrap: anywhere; }
+  .lyr-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .lyr-tools > button { height: 30px; padding: 0 12px; border-radius: 15px; background: rgba(255,255,255,.12); color: #fff; font-size: 13px; font-weight: 700; }
+  .lyr-tools > button:hover { background: rgba(255,255,255,.2); }
+  .lyr-lines { min-width: 0; padding-top: 6px; }
+  .lyr.stage { max-width: none; margin: 0; padding: 48px 32px 120px; background: #101012; color: #fff; box-shadow: none; font: inherit; letter-spacing: -.01em; }
+  .lyr.stage .lyr-lines p { margin: 0 0 .55em; max-width: 900px; color: rgba(255,255,255,.5); cursor: pointer; transition: transform .2s; user-select: text; word-break: keep-all; font-size: clamp(24px, 3vw, 40px); font-weight: 700; line-height: 1.38; letter-spacing: -.015em; }
+  .lyr.stage .lyr-lines p:hover { color: rgba(255,255,255,.82); }
+  .lyr.stage .lyr-lines p.past { color: rgba(255,255,255,.24); }
+  .lyr.stage .lyr-lines p.on { color: oklch(from var(--hc) clamp(0.74, l, 0.86) clamp(0.04, c, 0.16) h); font-weight: 800; transform: translateX(6px); }
+  .lyr.stage.plain .lyr-lines p { color: rgba(255,255,255,.7); cursor: text; }
+  .lyr.stage.plain .lyr-lines p.past, .lyr.stage.plain .lyr-lines p.on { color: rgba(255,255,255,.7); transform: none; }
+  .lyr.stage .lyr-why { color: rgba(255,255,255,.66); }
+  .lyr-sync { position: sticky; top: 76px; z-index: 4; display: block; margin: 0 auto 10px; background: #fff; color: #000; height: 32px; padding: 0 16px; border-radius: 16px; font-size: 14px; font-weight: 700; letter-spacing: 0; }
+  .lyr-shift { display: flex; gap: 4px; align-items: center; background: rgba(255,255,255,.1); border-radius: 16px; padding: 2px 4px; font-size: 13px; font-weight: 400; letter-spacing: 0; }
   .lyr-shift span { padding: 0 6px; color: #fff; min-width: 56px; text-align: center; }
   .lyr-shift button { color: #fff; height: 26px; padding: 0 10px; border-radius: 13px; font-size: 13px; }
   .lyr-shift button:hover { background: rgba(255,255,255,.2); }
@@ -797,8 +797,17 @@
   .lyr-row b { font-size: 14px; font-weight: 700; }
   .lyr-row span { margin-top: 2px; font-size: 13px; color: var(--sub); }
   .lyr-row.on b { color: var(--acc); }
-  .lyr-why { font-size: 14px; font-weight: 400; color: rgba(255,255,255,.8); line-height: 30px; margin-bottom: 16px; letter-spacing: 0; }
-  .lyr-note { clear: both; font-size: 14px; font-weight: 400; color: rgba(255,255,255,.8); margin-top: 32px; letter-spacing: 0; }
+  .lyr-why { font-size: 15px; font-weight: 400; color: rgba(255,255,255,.66); line-height: 1.5; margin: 0 0 24px; letter-spacing: 0; }
+  .lyr-note { position: relative; z-index: 1; max-width: 1280px; margin: 40px auto 0; padding: 0 2px; font-size: 13px; font-weight: 400; color: rgba(255,255,255,.42); letter-spacing: 0; }
+  @container (max-width: 900px) {
+    .lyr, .lyr.stage { padding: 24px 20px 96px; }
+    .lyr-inner { grid-template-columns: 1fr; gap: 18px; }
+    .lyr-hero { position: static; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px 16px; align-items: center; }
+    .lyr-cover { width: 96px; border-radius: 8px; }
+    .lyr-tools { grid-column: 1 / -1; }
+    .lyr.stage .lyr-lines p { font-size: 27px; }
+  }
+  @container (max-width: 560px) { .lyr.stage .lyr-lines p { font-size: 23px; } .lyr-meta b { font-size: 18px; } }
 
   /* 프로필, 설정, 다운로드, 영상 */
   .kpis { display: flex; gap: 32px; flex-wrap: wrap; padding: 0 24px 8px; color: var(--sub); }
@@ -911,6 +920,8 @@
   .m-edit input[type=text], .m-edit textarea { width: 100%; box-sizing: border-box; background: rgba(255,255,255,.1); border: 1px solid transparent; border-radius: 4px; color: #fff; padding: 10px 12px; font-family: inherit; font-size: 14px; outline: 0; }
   .m-edit input[type=text]:focus, .m-edit textarea:focus { border-color: #535353; background: #333; }
   .m-edit input[type=text] { height: 40px; }
+  .sp-folder { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; color: #b3b3b3; font-size: 13px; }
+  .sp-folder select { flex: 1; min-width: 0; height: 36px; border: 0; border-radius: 4px; padding: 0 8px; background: rgba(255,255,255,.1); color: #fff; font-family: inherit; }
   .m-edit textarea { height: 124px; resize: none; margin-top: 8px; }
   .m-btns { display: flex; justify-content: flex-end; gap: 12px; margin-top: 16px; }
   .m-btns button { height: 48px; padding: 0 32px; border-radius: 24px; font-weight: 700; font-size: 16px; }
@@ -954,12 +965,6 @@
   #quick .q-trans button { display: grid; place-items: center; width: 100%; height: 38px; border-radius: 8px; background: #f1f3f4; color: #3c4043; }
   #quick .q-trans button:hover { background: #e8eaed; }
   #quick .q-trans .mi { width: 18px; height: 18px; fill: currentColor; }
-  #quick .q-track { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 8px; padding: 9px 10px; border: 1px solid #e8eaed; border-radius: 10px; background: #fff; color: #202124; font: inherit; font-size: 12px; text-align: left; cursor: pointer; }
-  #quick .q-track:hover { background: #f8f9fa; border-color: #dadce0; }
-  #quick .q-track .mi { flex: none; width: 18px; height: 18px; fill: #5f6368; color: #5f6368; }
-  #quick .q-track.on { background: #e8f0fe; border-color: #d2e3fc; color: #1967d2; }
-  #quick .q-track.on .mi { fill: #1967d2; color: #1967d2; }
-  #quick .q-track[disabled] { opacity: .55; cursor: default; }
   #quick .q-links { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 8px; margin: 9px 2px 2px; font-size: 11px; color: #80868b; }
   #quick .q-links button { width: auto; height: auto; display: inline; border-radius: 0; font-size: 11px; color: #5f6368; text-decoration: underline; text-underline-offset: 2px; }
   #quick .q-links button:hover { color: #1967d2; }
@@ -1193,7 +1198,7 @@ const CONFIG = {
   panicUrl: 'https://docs.google.com/document/u/0/',
   proxyUrl: 'https://stealth-music-proxy.onrender.com',
   // 문서 안 '미리보기' 창의 시작 주소. 비우면 프록시 화면의 문서 모양 검색창이 열리고,
-  // 검색은 구글 대신 Bing으로 한다(결과는 프록시 화면이 직접 그린다). 주소를 넣으면 그 사이트가 바로 열린다
+  // 검색은 야후에서 한다(결과는 프록시 화면이 직접 그린다). 주소를 넣으면 그 사이트가 바로 열린다
   proxyStart: '',
 };
 
@@ -1203,6 +1208,8 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const ic = name => `<svg class="mi" aria-hidden="true"><use href="#m-${name}"/></svg>`;
 const ytThumb = id => `https://i.ytimg.com/vi/${encodeURIComponent(id)}/mqdefault.jpg`;
 const ytBig = id => `https://i.ytimg.com/vi/${encodeURIComponent(id)}/maxresdefault.jpg`;
+// 표지도 썸네일도 없을 때 깨진 그림 대신 남기는 자리 그림 (600x600)
+const BLANK_COVER = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><rect width="600" height="600" fill="#282828"/><path d="M250 410a40 40 0 1 0 20 35V250l120-25v125a40 40 0 1 0 20 35V190l-160 34z" fill="#6a6a6a"/></svg>');
 // 앨범을 찾은 곡은 앨범 표지를 쓴다. 영상 화면은 영상 그림 그대로
 const videoScreen = () => route.name === 'video' || route.name === 'vsearch' || (route.name === 'liked' && route.id === 'video');
 const thumb = id => (!videoScreen() && store.albums[id]?.c) || ytThumb(id);
@@ -1477,9 +1484,15 @@ const SHORTCUTS = [
 ];
 // 업데이트 내역 (도움말 메뉴, 설정). 새 기능을 올리면 맨 위에 추가한다
 const CHANGELOG = [
+  ['12월 3일', [
+    '큰 가사 화면을 Spotify처럼 바꿨어요. 앨범 표지를 흐리게 깔고 지금 줄만 앨범 색으로 밝게 보여 줘서, 흰 글씨만 뜨던 화면과 달리 곡마다 분위기가 달라져요',
+    '앨범·가사 서버가 잠깐 막혀도 표지와 앨범 정보를 브라우저가 애플 음악에서 직접 받아 와요. 못 찾은 곡도 하루 뒤에 다시 찾아보고, 큰 표지가 깨지면 작은 그림으로 내려가요',
+  ]],
   ['11월 30일', [
+    'Spotify 공개 플레이리스트 링크를 붙여 넣으면 곡을 찾아 내 플레이리스트로 가져와요. 최대 50곡이고, 넣을 폴더를 골라 바로 정리할 수 있어요',
+    '만들기 메뉴에 장르 폴더를 넣었어요. 가요·팝·힙합·R&B 같은 폴더를 한 번에 만들고 플레이리스트를 끌어다 묶을 수 있어요',
+    '웹 프록시 서버가 잠들었을 때의 기다림을 줄였어요. 앱을 켜 두면 9분마다 미리 깨워 두고, 미리보기를 열 때 서버 준비 상태를 안내해요. 프록시 검색은 엉뚱한 결과를 주던 Bing 대신 야후 결과를 써요',
     '빠른 메뉴를 문서 화면에 머문 채 쓰기 좋게 다듬었어요. 재생 조작은 판 아래에 고정되고 나머지 목록만 스크롤되며, 판을 닫으면 크기는 원래대로 돌아가지만 옮긴 자리는 기억해요. 문서에서 곡을 검색해 바로 틀 수 있어 Alt+M 없이도 음악을 이어 들을 수 있어요',
-    '빠른 메뉴 첫 화면에 지금 곡 스누즈를 다시 넣었어요. 재생 조작 줄 아래 한 줄을 누르면 30일 동안 자동 추천에서 빠지고, 다시 누르면 풀려요',
     '빠른 메뉴 재생 막대에 좋아요와 30일 스누즈 단추를 넣고 다운로드 단추를 뺐어요. 검색해서 곡을 틀면 검색칸이 비워지고 바로 가기 판으로 돌아가요. Alt+Z로도 스누즈를 켜고 끌 수 있어요',
     '곡마다 1~5 별점과 한 줄 감상을 남길 수 있어요. 별점이 높은 곡은 자동 추천의 씨앗으로 더 자주 쓰이고, 왼쪽 라이브러리의 내 별점에서 모아 볼 수 있어요',
     '싫어요 대신 30일 동안만 추천에서 빼 두는 스누즈를 넣었어요. 곡의 더보기 메뉴에서 켜고 끌 수 있고, 설정에서 한 번에 풀 수 있어요',
@@ -1707,7 +1720,7 @@ window.addEventListener('keydown', e => {
 window.addEventListener('blur', () => hideAltPad());
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) hideAltPad();
-  else if (!$('#d-proxy').hidden) proxyConnect(); // 다른 탭에 다녀오면 30분 세션을 다시 확인한다
+  else { warmProxy(); if (!$('#d-proxy').hidden) proxyConnect(); } // 다른 탭에 다녀오면 30분 세션을 다시 확인한다
 });
 
 sizeIn.addEventListener('keydown', e => {
@@ -3093,7 +3106,7 @@ function trackRow(key, t, i, o) {
     <span class="n"><span class="num">${o.no ?? i + 1}</span><button class="rp" data-act="play" data-list="${k}" data-i="${i}" title="재생">${ic('play')}</button><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></span>
     <div class="tt">${o.pic === false ? '' : `<img src="${thumb(t.id)}" loading="lazy" alt="">`}<div class="tx"><div class="t1">${esc(m.title)}</div><div class="t2">${artistLinks(t)}</div></div></div>
     ${store.settings.compact ? `<span class="c-art">${artistLinks(t)}</span>` : ''}${o.album === false ? '' : `<span class="c-alb">${albumCell(t)}</span>`}${o.date ? `<span class="c-date">${esc(dateText(t.at))}</span>` : ''}
-    <div class="tail"><button class="padd" data-act="addrow" data-list="${k}" data-i="${i}" title="플레이리스트에 추가">${ic('add')}</button><button class="like${on ? ' on' : ''}" data-act="like" data-list="${k}" data-i="${i}" title="${on ? '좋아요 취소' : '좋아요'}">${ic(on ? 'check-circle' : 'add-circle')}</button><span class="c-dur">${esc(t.duration || '')}</span><button class="more" data-act="more" data-list="${k}" data-i="${i}" title="더보기">${ic('more')}</button></div>
+    <div class="tail"><button class="padd" data-act="addrow" data-list="${k}" data-i="${i}" title="플레이리스트에 추가">${ic('add')}</button><button class="like${on ? ' on' : ''}" data-act="like" data-list="${k}" data-i="${i}" title="${on ? '좋아요 취소' : '좋아요'}">${ic(on ? 'heart' : 'heart-o')}</button><span class="c-dur">${esc(t.duration || '')}</span><button class="more" data-act="more" data-list="${k}" data-i="${i}" title="더보기">${ic('more')}</button></div>
   </div>`;
 }
 function trackTable(key, arr, o = {}) {
@@ -3340,10 +3353,60 @@ function renderFolder(el, r) {
 // 아티스트: 곡 정보만 있어서 검색 결과와 내 기록으로 만든다
 const artistData = new Map();
 // 앨범 자료. YouTube에는 앨범이 없어서 러버블을 거쳐 애플 음악 자료에서 찾는다
+const ITUNES = 'https://itunes.apple.com';
+const itunesCover = v => { const s = String(v || ''); return /^https:\/\/is\d+-ssl\.mzstatic\.com\//.test(s) ? s.replace(/\/\d+x\d+bb\./, '/300x300bb.') : ''; };
+const itunesSong = r => ({ t: String(r.trackName || ''), a: String(r.artistName || ''), aid: +r.artistId || 0, n: String(r.collectionName || ''), id: +r.collectionId || 0, no: +r.trackNumber || 0, disc: +r.discNumber || 0, ms: +r.trackTimeMillis || 0, c: itunesCover(r.artworkUrl100), y: String(r.releaseDate || '').slice(0, 4), g: String(r.primaryGenreName || '').slice(0, 40) });
+const itunesAlbum = r => ({ id: +r.collectionId || 0, n: String(r.collectionName || ''), a: String(r.artistName || ''), aid: +r.artistId || 0, c: itunesCover(r.artworkUrl100), y: String(r.releaseDate || '').slice(0, 4), date: String(r.releaseDate || '').slice(0, 10), count: +r.trackCount || 0, copy: String(r.copyright || '') });
+function itunesGet(path, params) {
+  const u = new URL(ITUNES + path);
+  for (const [k, v] of Object.entries(params)) u.searchParams.set(k, String(v));
+  return fetch(u, { credentials: 'omit', headers: { accept: 'application/json' }, signal: AbortSignal.timeout ? AbortSignal.timeout(8000) : undefined })
+    .then(r => { if (!r.ok) throw new Error('itunes ' + r.status); return r.json(); });
+}
+// 서버가 애플 자료를 못 받아도(iTunes가 러버블 서버를 막거나 잠깐 실패) 표지·앨범 정보는 브라우저가 직접 받는다.
+// itunes.apple.com은 CORS를 열어 두어 사이트 주소에서 바로 부를 수 있다 (2026-12-02 확인: access-control-allow-origin: *)
+async function albumDirect(body) {
+  const term = String(body.term || '').trim().slice(0, 200), act = body.action;
+  if ((act === 'song' || act === 'albums') && term) {
+    const j = await itunesGet('/search', { term, country: 'US', media: 'music', entity: act === 'song' ? 'song' : 'album', limit: act === 'song' ? '10' : '20' });
+    const list = Array.isArray(j.results) ? j.results : [];
+    return act === 'song' ? { results: list.map(itunesSong) } : { albums: list.map(itunesAlbum) };
+  }
+  if (act === 'album' && Number.isSafeInteger(+body.id) && +body.id > 0) {
+    const j = await itunesGet('/lookup', { id: String(body.id), entity: 'song', country: 'US', limit: '200' });
+    const list = Array.isArray(j.results) ? j.results : [], head = list.find(x => x.wrapperType === 'collection');
+    return { album: head ? itunesAlbum(head) : null, tracks: list.filter(x => x.wrapperType === 'track').map(itunesSong).sort((x, y) => x.disc - y.disc || x.no - y.no) };
+  }
+  if (act === 'artist') {
+    const name = String(body.name || '').trim().slice(0, 100);
+    let id = Number.isSafeInteger(+body.id) && +body.id > 0 ? +body.id : 0, found = name, albums = [];
+    try {
+      if (!id) {
+        const s = await itunesGet('/search', { term: name, country: 'US', media: 'music', entity: 'musicArtist', limit: '5' });
+        id = +s.results?.[0]?.artistId || 0;
+        found = String(s.results?.[0]?.artistName || name);
+      }
+      if (id) {
+        const l = await itunesGet('/lookup', { id: String(id), entity: 'album', country: 'US', limit: '200' });
+        albums = (l.results || []).filter(x => x.wrapperType === 'collection').map(itunesAlbum);
+      }
+    } catch (e) { albums = []; }
+    return { artist: { id, name: found }, albums, photo: '', small: '', wide: false, bio: '' };
+  }
+  throw new Error('album action');
+}
 async function albumApi(body) {
-  const r = await fetch(CONFIG.albumUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify(body) });
-  if (r.status === 401) kicked();
-  if (!r.ok) throw new Error('album ' + r.status);
+  let r;
+  try { r = await fetch(CONFIG.albumUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify(body) }); }
+  catch (e) { return albumDirect(body); }
+  if (r.status === 401) { kicked(); throw new Error('album 401'); }
+  if (!r.ok) {
+    const j = await r.json().catch(() => ({}));
+    // 서버가 애플 쪽 거절(상태 번호가 실린 502)을 받으면 브라우저가 애플을 직접 부른다.
+    // 상태 번호가 없는 일반 오류는 자료를 잘못 읽은 것일 수 있어 예전처럼 실패로 둔다
+    if (r.status === 502 && typeof j.status === 'number') return albumDirect(body);
+    throw new Error('album ' + r.status);
+  }
   return r.json();
 }
 const albumTitle = n => String(n ?? '').replace(/\s+-\s+(?:Single|EP)$/i, '');
@@ -3375,14 +3438,17 @@ function pickAlbum(t, results) {
     const known = artist || results.filter(x => x.a === r.a).length >= 2;
     const over = secs && r.ms ? secs - r.ms / 1000 : NaN, gap = Math.abs(over);
     let score = artist && title ? 4 : (artist || title) && gap <= 5 ? 3 : known && gap <= 3 ? 2 : 0;
-    // 제목이 번역돼 비교할 수 없을 때: 첫 곡이고, 영상이 앞뒤로 조금 긴 정도면 같은 곡으로 본다
-    if (!score && first && native && known && over >= -8 && over <= (artist ? 40 : 15)) score = 1;
+    // 제목이 번역돼 비교할 수 없을 때: 첫 곡이고, 영상이 앞뒤로 조금 긴 정도면 같은 곡으로 본다.
+    // '좋은 날'처럼 애플이 영어 제목(Good Day)만 주는 곡은 영상이 30초쯤 길어도 같은 앨범을 고른다
+    if (!score && first && native && known && over >= -8 && over <= (artist ? 50 : 45)) score = 1;
     first = false;
     if (score > top) { top = score; best = r; }
   }
   return best;
 }
-const albumNeeded = t => !!t && !store.albums[t.id] && t.channel !== LINK_CHANNEL && !!meta(t).title;
+// 못 찾은 곡도 하루가 지나면 다시 찾는다. 서버가 잠깐 막혔던 날의 빈 기록이 영영 남지 않게
+const ALBUM_RETRY = 864e5;
+const albumNeeded = t => { const a = t && store.albums[t.id]; return !!t && (!a || (!a.id && Date.now() - (a.at || 0) > ALBUM_RETRY)) && t.channel !== LINK_CHANNEL && !!meta(t).title; };
 // 화면에 보이는 곡만, 천천히 하나씩 찾는다. 찾은 결과는 없었던 것까지 저장해서 다시 묻지 않는다
 function wantAlbums() {
   if (mode !== 'music' || videoScreen()) { albumWait = []; return; }
@@ -3404,7 +3470,7 @@ async function pumpAlbums() {
     const terms = albumTerms(m), n = albumTried.get(t.id) || 0;
     const hit = pickAlbum(t, (await albumApi({ action: 'song', term: terms[n] })).results || []);
     if (hit || n + 1 >= terms.length) {
-      store.albums[t.id] = hit ? albumRecord(hit) : {};
+      store.albums[t.id] = hit ? { ...albumRecord(hit), at: Date.now() } : { at: Date.now() };
       save();
       if (hit) albumFound(t.id);
     } else albumTried.set(t.id, n + 1);
@@ -3417,6 +3483,8 @@ async function pumpAlbums() {
 }
 // 다시 그리지 않고 그림과 앨범 칸만 바꾼다. 표에 앨범 열이 아직 없을 때만 다시 그린다
 function albumFound(id) {
+  // 큰 표지 자리는 maxresdefault가 없어 자리 그림으로 바뀌었어도 앨범 표지를 찾으면 다시 채운다
+  document.querySelectorAll(`img[data-big="${CSS.escape(id)}"]`).forEach(im => { const src = thumbBig(id); if (im.getAttribute('src') !== src) im.src = src; });
   for (const im of document.querySelectorAll('img')) {
     if (im.src === ytThumb(id)) im.src = thumb(id);
     else if (im.src === ytBig(id)) { delete im.dataset.big; im.src = thumbBig(id); }
@@ -3685,7 +3753,16 @@ function renderArtist(el, r) {
 // 위키미디어는 큰 그림을 429로 막을 때가 있다. 작은 그림으로 바꾸고, 그것도 안 오면 깨진 그림 대신 없앤다
 document.addEventListener('error', e => {
   const im = e.target;
-  if (!(im instanceof HTMLImageElement) || !im.matches('.bio-card img, .alb-who, .hero img.round')) return;
+  if (!(im instanceof HTMLImageElement)) return;
+  // 큰 표지는 maxresdefault가 없는 영상이 많다. 앨범 표지가 아직 없으면 mqdefault로 내려가고, 그것도 없으면 감춘다.
+  // data-big를 지우지 않아 나중에 앨범 표지를 찾으면 albumFound가 다시 바꿔 준다
+  if (im.matches('[data-big]')) {
+    const id = im.dataset.big, src = im.getAttribute('src');
+    if (id && src !== ytThumb(id)) { im.src = ytThumb(id); return; }
+    if (src !== BLANK_COVER) { im.src = BLANK_COVER; return; }
+    im.remove(); return;
+  }
+  if (!im.matches('.bio-card img, .alb-who, .hero img.round')) return;
   const alt = im.dataset.alt;
   if (alt && alt !== im.getAttribute('src')) { im.dataset.alt = ''; im.src = alt; } else im.remove();
 }, true);
@@ -3757,7 +3834,7 @@ function renderSettings(el) {
     <div class="actions"><button class="pill" data-act="export">내보내기 (.json)</button><label class="pill" style="cursor:pointer">가져오기<input type="file" id="import" accept=".json,application/json" hidden></label><button class="pill" data-act="go" data-route="disliked">싫어요 목록 보기 · 음악 ${store.disliked.length} · 영상 ${store.video.disliked.length}</button></div>
     <h2>디스플레이</h2>
     ${setRow('곡을 틀면 지금 재생 중 패널 열기', '', boolBox('nowOnPlay', store.settings.nowOnPlay !== false))}
-    ${setRow('가사 모양', '빠른 가사와 큰 가사 화면에 적용돼요', `<select data-lyrics-style>${[['doc', 'Google 문서처럼'], ['spotify', 'Spotify처럼 산뜻하게'], ['clean', '깔끔하게']].map(([v, label]) => `<option value="${v}" ${((store.settings.lyricsStyle || 'clean') === v) ? 'selected' : ''}>${label}</option>`).join('')}</select>`)}
+    ${setRow('가사 모양', '빠른 가사와 사이드 가사에 적용되고, 큰 가사 화면은 앨범 색을 따라가요', `<select data-lyrics-style>${[['doc', 'Google 문서처럼'], ['spotify', 'Spotify처럼 산뜻하게'], ['clean', '깔끔하게']].map(([v, label]) => `<option value="${v}" ${((store.settings.lyricsStyle || 'clean') === v) ? 'selected' : ''}>${label}</option>`).join('')}</select>`)}
     <h2>재생하기</h2>
     ${setRow('자동 추천', '곡이 끝나면 어울리는 곡을 이어서 재생', boolBox('autoplay', autoplayOn()))}
     ${setRow('새 곡 발굴', '새 가수 위주는 믹스에서 아는 가수·인기 채널도 크게 줄여요. 인기 아이돌만 나올 때 골라 보세요', `<select data-discovery>${[[0, '익숙한 곡 위주'], [1, '균형'], [2, '새로운 가수 위주']].map(([v, l]) => `<option value="${v}" ${Number(store.settings.discovery ?? 1) === v ? 'selected' : ''}>${l}</option>`).join('')}</select>`)}
@@ -3773,7 +3850,7 @@ function renderSettings(el) {
     ${setRow('검색 서버가 안 될 때 예비 검색 쓰기', '그때는 검색어가 아래 서버로 가요', boolBox('invidiousOn', store.settings.invidiousOn !== false))}
     <label class="set-col">예비 검색 서버<input type="text" data-setting="invidious" value="${esc(store.settings.invidious || '')}" placeholder="${esc(CONFIG.invidious)}"></label>
     <h2>웹 프록시</h2>
-    <p class="m-hint">프록시 서버 주소를 저장하면 문서 안 '미리보기' 창에서 웹사이트와 브라우저 게임을 열어요. 시작 주소를 비우면 문서 모양 검색창이 열리고, 검색은 Bing으로 해요. 주소를 넣으면 그 사이트가 바로 열려요. 화면과 주소가 그대로라 방문 기록에 남지 않아요.</p>
+    <p class="m-hint">프록시 서버 주소를 저장하면 문서 안 '미리보기' 창에서 웹사이트와 브라우저 게임을 열어요. 시작 주소를 비우면 문서 모양 검색창이 열리고, 검색은 야후에서 해요. 주소를 넣으면 그 사이트가 바로 열려요. 화면과 주소가 그대로라 방문 기록에 남지 않아요.</p>
     <label class="set-col">HTTPS 프록시 서버 주소<input type="url" data-setting="proxyUrl" value="${esc(store.settings.proxyUrl || '')}" placeholder="${esc(CONFIG.proxyUrl || 'https://stealth-music-proxy.onrender.com')}" autocomplete="url" spellcheck="false"></label>
     <label class="set-col">미리보기 시작 주소<input type="url" data-setting="proxyStart" value="${esc(store.settings.proxyStart || '')}" placeholder="비우면 검색 화면" autocomplete="url" spellcheck="false"></label>
     ${proxyOrigin() ? `<p class="m-hint">미리보기는 오픈소스 프록시 구성 요소를 씁니다 · <a href="${esc(proxyOrigin())}/credits.html" target="_blank" rel="noreferrer">고지</a></p>` : ''}
@@ -3949,7 +4026,7 @@ function renderNowView() {
   el.innerHTML = `<div class="rp-head"><b>${ctx?.route ? `<a data-act="goctx">${esc(ctx.name)}</a>` : esc(ctx?.name || '지금 재생 중')}</b><span style="display:flex;gap:4px"><button data-act="nowmore" title="더보기">${ic('more')}</button>${closeBtn}</span></div>
     <div class="rp-body">
       <div class="np-vid" id="np-video" data-act="video" title="영상 크게 보기"><img class="np-art" src="${thumbBig(t.id)}" data-big="${esc(t.id)}" alt=""></div>
-      <div class="np-row"><div class="np-tx"><div class="np-t">${esc(m.title)}</div><div class="np-a">${artistLinks(t)}</div></div><button class="${liked ? 'on' : ''}" data-act="likecur" title="${liked ? '좋아요 취소' : '좋아요'}">${ic(liked ? 'check-circle' : 'add-circle')}</button></div>
+      <div class="np-row"><div class="np-tx"><div class="np-t">${esc(m.title)}</div><div class="np-a">${artistLinks(t)}</div></div><button class="${liked ? 'on' : ''}" data-act="likecur" title="${liked ? '좋아요 취소' : '좋아요'}">${ic(liked ? 'heart' : 'heart-o')}</button></div>
       <div class="np-card np-lyr" id="np-lyr" style="--lc:${seedColor(t.title)}" hidden><h4><span class="np-lt"></span><span class="np-lb"><button data-act="lyrfull" title="전체 화면으로 전환"><svg class="mi" aria-hidden="true"><use href="#m-fullscreen"/></svg></button><button data-act="lyrics" title="큰 화면으로 열기"><svg class="mi" aria-hidden="true"><use href="#m-expand"/></svg></button></span></h4><div class="np-lines"></div><button class="np-lmore" data-act="nplyr"></button></div>
       ${a0 ? `<div class="np-card"><h4>아티스트 정보</h4><div class="np-artist"><img src="${thumb(t.id)}" alt=""><div class="tx"><div class="t1">${artistLink(a0)}</div><div class="t2">아티스트</div></div>${followBtn(a0)}</div></div>` : ''}
       ${arts.length > 1 ? `<div class="np-card"><h4>참여한 가수</h4>${arts.map(a => `<div class="np-credit"><div class="tx"><div class="t1">${artistLink(a.name)}</div><div class="t2">${a.feat ? '피처링' : '가수'}</div></div>${followBtn(a.name)}</div>`).join('')}</div>` : ''}
@@ -4006,7 +4083,7 @@ function renderNow() {
   if (nowEl.dataset.sig !== sig || !t) nowEl.innerHTML = t ? `
     <img src="${thumb(t.id)}" alt="" data-act="panel" data-panel="now">
     <div class="tx"><div class="t1" data-act="nowtitle">${esc(m.title)}</div><div class="t2">${artistLinks(t)}</div></div>
-    <button data-act="likecur" class="${liked ? 'liked-on' : ''}" title="${liked ? '좋아요 취소' : '좋아요'}">${ic(liked ? 'check-circle' : 'add-circle')}</button>
+    <button data-act="likecur" class="${liked ? 'liked-on' : ''}" title="${liked ? '좋아요 취소' : '좋아요'}">${ic(liked ? 'heart' : 'heart-o')}</button>
     <button data-act="dislikecur" class="${isDisliked(t.id) ? 'liked-on' : ''}" title="싫어요">${ic(isDisliked(t.id) ? 'thumb-down' : 'thumb-down-o')}</button>
     <button data-act="dlcur" title="MP3/MP4로 받기">${ic('download')}</button>` : '';
   nowEl.dataset.sig = sig;
@@ -4102,7 +4179,7 @@ function showMenu(anchor, key, i) {
   $('#menu').innerHTML = `
     <button data-act="m-addto">${ic('add')}<span>플레이리스트에 추가하기</span>${ic('chev-r')}</button>
     ${key.startsWith('pl:') ? mi('m-remove', 'delete', '이 플레이리스트에서 삭제하기') : ''}
-    ${mi('m-like', liked ? 'check-circle' : 'add-circle', liked ? '좋아요 표시한 곡에서 삭제' : '좋아요 표시한 곡에 추가')}
+    ${mi('m-like', liked ? 'heart' : 'heart-o', liked ? '좋아요 표시한 곡에서 삭제' : '좋아요 표시한 곡에 추가')}
     ${mi('m-queue', 'queue', '재생목록에 추가하기')}
     ${mi('m-next', 'next', '다음에 재생')}
     ${mi('m-dislike', 'thumb-down-o', isDisliked(menuTrack.id, menuKind) ? '싫어요 취소' : '싫어요')}
@@ -4197,6 +4274,79 @@ function editPlaylist(p) {
     <div><input type="text" name="name" maxlength="100" value="${esc(p.name)}" placeholder="이름 추가" autocomplete="off" spellcheck="false"><textarea name="desc" maxlength="300" placeholder="설명 추가 (선택 사항)" spellcheck="false">${esc(p.desc || '')}</textarea></div></div>
     <div class="m-btns"><button type="submit" class="go">저장하기</button></div><p class="m-note">사진은 이 브라우저에만 저장돼요.</p></form>`);
   setTimeout(() => modalEl.querySelector('[name="name"]')?.select(), 0);
+}
+// Spotify 공개 플레이리스트 가져오기: embed 페이지에서 읽은 곡을 유튜브에서 찾아 내 플레이리스트로 만든다
+const SPOTIFY_GENRES = ['가요', '팝', '힙합', 'R&B', '발라드', '인디', '록', '댄스/일렉트로닉', '재즈', '클래식', '일본 음악', '애니메이션', '게임 음악', '로파이'];
+function spotifyModal() {
+  const folders = store.folders.slice().sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'ko'))
+    .map(f => `<option value="${esc(f.id)}">${esc(f.name)}</option>`).join('');
+  openModal(`<h3>Spotify에서 가져오기<button data-act="modalclose" title="닫기">${ic('close')}</button></h3>
+    <p>공개 Spotify 플레이리스트 링크를 붙여 넣으면 곡을 찾아 내 플레이리스트로 만들어요. 최대 50곡이고, 맞는 영상이 없는 곡은 건너뛰어요.</p>
+    <form data-form="spotifyimport"><div class="m-edit" style="display:block"><input type="text" name="url" inputmode="url" placeholder="https://open.spotify.com/playlist/..." autocomplete="off" spellcheck="false"></div>
+      <label class="sp-folder">넣을 폴더 <select name="folder"><option value="">폴더 없음</option>${folders}</select></label>
+      <div class="m-btns"><button type="button" class="no" data-act="modalclose">취소</button><button type="submit" class="go">가져오기</button></div></form>
+    <p class="m-hint" data-sp-progress hidden></p>`);
+  setTimeout(() => modalEl.querySelector('[name="url"]')?.focus(), 0);
+}
+const sq = s => String(s || '').toLowerCase().normalize('NFKC').replace(/[^\p{L}\p{N}]+/gu, '');
+// 제목이 겹치고 길이가 비슷한 영상을 고른다. 커버·라이브·모음은 뒤로 밀어낸다
+function pickSpotifyTrack(list, x) {
+  const want = (+x.ms || 0) / 1000, title = sq(x.t || x.title), artist = sq(String(x.a || x.artist || '').split(',')[0]);
+  let best = null, top = 0;
+  for (const t of list.slice(0, 10)) {
+    const sec = +t.seconds || 0;
+    if (sec && (sec < 45 || sec > 900)) continue;
+    const tt = sq(t.title), ch = sq(t.channel);
+    let score = title && tt.includes(title) ? 4 : 0;
+    if (artist && ch.includes(artist.slice(0, Math.min(4, artist.length)))) score += 1;
+    if (want && sec) { const gap = Math.abs(sec - want); score += gap <= 4 ? 3 : gap <= 12 ? 2 : gap <= 30 ? 1 : -2; }
+    if (/cover|live|1시간|한시간|playlist|모음|mix|sped|slowed|reaction/i.test(t.title)) score -= 2;
+    if (score > top) { top = score; best = t; }
+  }
+  return top >= 3 ? best : null;
+}
+async function importSpotify(form) {
+  const box = modalEl.querySelector('[data-sp-progress]'), btn = form.querySelector('button[type="submit"]');
+  const say = (text, bad) => { if (box) { box.hidden = false; box.textContent = text; box.style.color = bad ? '#f87171' : ''; } };
+  if (btn) { btn.disabled = true; btn.textContent = '가져오는 중…'; }
+  try {
+    say('플레이리스트 정보를 받는 중…');
+    const r = await fetch('/api/spotify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify({ url: form.elements.url.value }) });
+    if (r.status === 401) { kicked(); return; }
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error === 'url' || j.error === 'bad request' ? 'Spotify 플레이리스트 주소가 아니에요' : j.error === 'empty' ? '가져올 곡이 없어요' : '비공개이거나 읽을 수 없는 플레이리스트예요');
+    const list = Array.isArray(j.tracks) ? j.tracks.slice(0, 50) : [];
+    if (!list.length) throw new Error('가져올 곡이 없어요');
+    const out = new Array(list.length);
+    let done = 0, next = 0;
+    const work = async () => {
+      while (next < list.length) {
+        const i = next++, x = list[i];
+        try {
+          const s = await searchApi({ action: 'search', q: `${x.t || x.title} ${x.a || x.artist}`.trim().slice(0, 200) });
+          const t = pickSpotifyTrack(s.results || [], x);
+          if (t) out[i] = { ...slim(t), at: Date.now() };
+        } catch (e) {}
+        done++;
+        say(`${done}/${list.length}곡 찾는 중…`);
+      }
+    };
+    await Promise.all([work(), work(), work()]);
+    const seen = new Set(), tracks = out.filter(t => t && !seen.has(t.id) && seen.add(t.id));
+    if (!tracks.length) throw new Error('맞는 영상을 찾지 못했어요');
+    const p = newPlaylist();
+    p.name = String(j.name || 'Spotify 플레이리스트').slice(0, 100);
+    p.desc = `Spotify에서 가져옴 · ${tracks.length}/${list.length}곡`;
+    p.tracks = tracks;
+    if (j.cover) p.cover = j.cover;
+    if (form.elements.folder.value && folderById(form.elements.folder.value)) p.folder = form.elements.folder.value;
+    save(); closeModal(); renderLibHead(); go({ name: 'playlist', id: p.id });
+    toast(`${tracks.length}곡을 가져왔어요`);
+  } catch (e) {
+    say(e.message || '가져오지 못했어요', true);
+    delete form.dataset.busy;
+    if (btn) { btn.disabled = false; btn.textContent = '가져오기'; }
+  }
 }
 function editFolder(f) {
   openModal(`<h3>폴더 이름<button data-act="modalclose" title="닫기">${ic('close')}</button></h3>
@@ -4723,7 +4873,7 @@ async function proxyConnect() {
   const ctrl = proxy.abort = new AbortController();
   const giveUp = setTimeout(() => ctrl.abort(), 75000);
   clearTimeout(proxy.slow);
-  proxy.slow = setTimeout(() => { if (!win.hidden) proxyNote('서버를 준비하는 중이에요. 처음 한 번은 1분쯤 걸려요'); }, 6000);
+  proxy.slow = setTimeout(() => { if (!win.hidden) proxyNote('프록시 서버를 깨우는 중이에요. 처음 한 번은 30초~1분 걸려요'); }, 6000);
   try {
     const ticketRes = await fetch('/api/proxy/ticket', { method: 'POST', credentials: 'same-origin', headers: { accept: 'application/json', 'content-type': 'application/json' }, body: JSON.stringify({ origin }), cache: 'no-store', signal: ctrl.signal });
     const ticketData = await ticketRes.json().catch(() => ({}));
@@ -4790,6 +4940,19 @@ function openProxy() {
   proxy.timer = setInterval(proxyConnect, PROXY_REFRESH_MS);
   proxyConnect();
 }
+// Render 무료 서버는 15분 동안 요청이 없으면 잠들고, GitHub Actions의 8분 깨우기는 실제로 하루 몇 번만 돈다.
+// 앱을 여는 순간과 켜 둔 동안 9분마다 /healthz를 두드려 미리 깨워, 미리보기를 열 때 기다리는 시간을 줄인다
+const PROXY_WARM_MS = 9 * 60 * 1000;
+function warmProxy() {
+  if (document.hidden) return;
+  const origin = proxyOrigin();
+  if (!origin) return;
+  try {
+    fetch(origin + '/healthz?warm=' + Date.now(), { mode: 'no-cors', cache: 'no-store', credentials: 'omit' }).catch(() => {});
+  } catch (_) {}
+}
+warmProxy();
+setInterval(warmProxy, PROXY_WARM_MS);
 
 // ---------- 이벤트 ----------
 document.addEventListener('click', e => {
@@ -4851,7 +5014,7 @@ document.addEventListener('click', e => {
     case 'm-rateclear': setRating(menuTrack, 0); hideMenu(); break;
     case 'm-note': { const t = menuTrack; hideMenu(); if (t) editNote(t); break; }
     case 'notesave': saveNote(); break;
-    case 'qsnooze': case 'snoozecur': {
+    case 'snoozecur': {
       const t = current();
       if (!t) { toast('틀고 있는 곡이 없어요'); break; }
       toggleSnooze(t);
@@ -4886,9 +5049,20 @@ document.addEventListener('click', e => {
       const p = plById(menuKey.slice(3)), gone = new Set(menuTracks.map(t => t.id));
       p.tracks = p.tracks.filter(t => !gone.has(t.id)); clearSel(); save(); hideMenu(); renderAll(); break;
     }
-    case 'newmenu': $('#menu').innerHTML = mi('newpl', 'note', '플레이리스트') + mi('newfolder', 'folder', '폴더'); placeMenu(el); break;
+    case 'newmenu': $('#menu').innerHTML = mi('newpl', 'note', '플레이리스트') + mi('newfolder', 'folder', '폴더') + mi('newgenre', 'folder', '장르 폴더') + mi('newsp', 'link', 'Spotify에서 가져오기'); placeMenu(el); break;
     case 'newpl': { const p = newPlaylist(); hideMenu(); renderLibHead(); go({ name: 'playlist', id: p.id }); break; }
     case 'newfolder': { const f = newFolder(); hideMenu(); renderLibHead(); go({ name: 'folder', id: f.id }); editFolder(f); break; }
+    case 'newgenre': showSub(el, SPOTIFY_GENRES.map(g => mi('newgenrefolder', 'folder', g, `data-genre="${esc(g)}"`)).join('')); break;
+    case 'newgenrefolder': {
+      const name = el.dataset.genre || '장르';
+      let f = store.folders.find(x => x.name === name);
+      const had = !!f;
+      if (!f) { f = newFolder(); f.name = name; save(); }
+      hideMenu(); renderLibHead(); go({ name: 'folder', id: f.id });
+      toast(had ? `'${name}' 폴더를 열었어요` : `'${name}' 장르 폴더를 만들었어요`);
+      break;
+    }
+    case 'newsp': hideMenu(); spotifyModal(); break;
     case 'folderedit': { const f = folderById(id); if (f) { hideMenu(); editFolder(f); } break; }
     case 'pledit': { const p = plById(id); if (p) editPlaylist(p); break; }
     case 'plfindopen': finderOpen.add(id); renderMain(); $('#main .finder input')?.focus(); $('#main .finder')?.scrollIntoView({ block: 'nearest' }); break;
@@ -5382,6 +5556,10 @@ document.addEventListener('submit', async e => {
     if (x && name) x.name = name;
     save(); closeModal(); renderAll();
   }
+  if (form === 'spotifyimport' && !f.dataset.busy) {
+    f.dataset.busy = '1';
+    importSpotify(f);
+  }
   if (form === 'lyricfind') { const q = f.elements.q.value.trim(); if (q) findLyricChoices(q); }
   if (form === 'plfind') {
     const id = f.dataset.id, fd = finderOf(id), q = f.querySelector('input').value;
@@ -5630,15 +5808,32 @@ function renderLyrics(el) {
     el.scrollTop = 0;
     fetchLyrics(t).then(d => { if (lyr.key === key) { lyr.data = d; if (route.name === 'lyrics' && bigTab() === 'lyrics') renderMain(); } });
   }
-  const d = lyr.data;
-  if (!d || d.waiting) { el.innerHTML = `${top}<div class="lyr ${theme}"><p class="past">가사를 찾는 중…</p></div>`; return; }
+  const d = lyr.data, m = meta(t);
+  // Spotify식 큰 가사: 왼쪽에 앨범 표지를 붙여 두고 오른쪽 가사가 따라간다.
+  // 배경은 같은 표지를 크게 흐리게 깔고 앨범 색을 더해, 흰 글씨만 뜨던 예전 화면과 달리 곡마다 색이 달라진다
+  const stage = (body, o = {}) => {
+    const tools = `${o.shift ? `<div class="lyr-shift" title="뮤직비디오는 앞에 영상이 붙어서 가사가 어긋날 수 있어요"><button data-act="lyricshift" data-id="-0.5">늦추기</button><span>${shiftText(t.id)}</span><button data-act="lyricshift" data-id="0.5">앞당기기</button></div>` : ''}${o.pick ? otherBtn : ''}`;
+    return `${top}<div class="lyr stage ${theme}${o.plain ? ' plain' : ''}">
+      <div class="lyr-bg" style="background-image:url('${esc(thumb(t.id))}')"></div><div class="lyr-shade"></div>
+      ${lyr.free ? syncBtn : ''}
+      <div class="lyr-inner">
+        <aside class="lyr-hero">
+          <img class="lyr-cover" src="${esc(thumbBig(t.id))}" data-big="${esc(t.id)}" alt="">
+          <div class="lyr-meta"><b>${esc(m.title)}</b><span>${esc(m.artist)}</span></div>
+          ${tools ? `<div class="lyr-tools">${tools}</div>` : ''}
+        </aside>
+        <div class="lyr-lines">${body}</div>
+      </div>
+      <div class="lyr-note">가사 제공: LRCLIB</div></div>`;
+  };
+  if (!d || d.waiting) { el.innerHTML = stage('<p class="past" style="font-size:15px">가사를 찾는 중…</p>'); return; }
   if (d.lines.length) {
-    el.innerHTML = `${top}<div class="lyr ${theme}">${lyr.free ? syncBtn : ''}<div class="lyr-shift" title="뮤직비디오는 앞에 영상이 붙어서 가사가 어긋날 수 있어요"><button data-act="lyricshift" data-id="-0.5">늦추기</button><span>${shiftText(t.id)}</span><button data-act="lyricshift" data-id="0.5">앞당기기</button>${otherBtn}</div>${d.lines.map(l => `<p data-act="lyricline" data-t="${l.t}">${esc(l.x) || '…'}</p>`).join('')}<div class="lyr-note">가사 제공: LRCLIB</div></div>`;
+    el.innerHTML = stage(d.lines.map(l => `<p data-act="lyricline" data-t="${l.t}">${esc(l.x) || '…'}</p>`).join(''), { shift: true, pick: true });
     lyr.at = -2; tickLyrics();
   } else if (d.plain) {
-    el.innerHTML = `${top}<div class="lyr plain ${theme}"><div class="lyr-shift">${otherBtn}</div><div class="lyr-why">${LYRIC_WHY[d.why]}</div>${d.plain.split('\n').map(x => `<p>${esc(x) || '&nbsp;'}</p>`).join('')}<div class="lyr-note">가사 제공: LRCLIB</div></div>`;
+    el.innerHTML = stage(`<div class="lyr-why">${LYRIC_WHY[d.why]}</div>${d.plain.split('\n').map(x => `<p>${esc(x) || '&nbsp;'}</p>`).join('')}`, { plain: true, pick: true });
   } else {
-    el.innerHTML = `${top}<div class="lyr plain ${theme}"><div class="lyr-shift">${otherBtn}</div><p>${d.failed ? '가사를 불러오지 못했어요' : '이 곡의 가사를 찾지 못했어요'}</p><div class="lyr-note">${esc(meta(t).artist)} · ${esc(meta(t).title)}</div></div>`;
+    el.innerHTML = stage(`<p>${d.failed ? '가사를 불러오지 못했어요' : '이 곡의 가사를 찾지 못했어요'}</p><div class="lyr-why">${esc(m.artist)} · ${esc(m.title)}</div>`, { plain: true, pick: true });
   }
 }
 const otherBtn = '<button data-act="lyricpick">다른 가사</button>';
@@ -5740,14 +5935,7 @@ const QUICK_CARDS = ['홈', '좋아요한 곡', '내 별점', '다운로드', '�
 function renderQuickSnooze() {
   const t = current(), on = !!t && isSnoozed(t.id);
   const title = t ? (on ? '30일 스누즈를 풀면 다시 추천에 나와요' : '30일 동안 자동 추천에서 빼 둬요') : '틀고 있는 곡이 없어요';
-  const b = $('#quick .q-track');
-  if (b) {
-    b.disabled = !t;
-    b.classList.toggle('on', on);
-    b.title = title;
-    b.innerHTML = `${ic('moon')}<span>${on ? '지금 곡 30일 스누즈 풀기' : t ? '지금 곡 30일 동안 추천에서 빼기' : '틀고 있는 곡이 없어요'}</span>`;
-  }
-  // 맨 아래 재생 막대의 스누즈 단추도 같은 상태를 따른다
+  // 맨 아래 재생 막대의 스누즈 단추가 같은 상태를 따른다
   const bar = $('#quick [data-act="snoozecur"]');
   if (bar) { bar.disabled = !t; bar.classList.toggle('on', on); bar.title = title; }
 }
@@ -5762,7 +5950,6 @@ function renderQuickActs(q = '') {
     const play = (a, i) => `<button type="button" data-act="qact" data-i="${i}" title="${esc(a.label)}" aria-label="${esc(a.label)}"><svg class="mi" aria-hidden="true"><use href="#${esc(a.icon)}"/></svg></button>`;
     ul.innerHTML = `<li class="q-block"><div class="q-cards">${cards.map(card).join('')}</div></li>
       <li class="q-block"><div class="q-trans">${trans.map((a, k) => play(a, cards.length + k)).join('')}</div></li>
-      <li class="q-block"><button type="button" class="q-track" data-act="qsnooze"></button></li>
       <li class="q-block"><div class="q-links">${links.map((a, k) => `<button type="button" data-act="qact" data-i="${cards.length + trans.length + k}">${esc(a.label)}</button>`).join('<span>·</span>')}</div></li>`;
     renderQuickSnooze();
     return;
@@ -6155,7 +6342,11 @@ function onKey(e) {
     return;
   }
   if (mode === 'music' && !typing && !e.altKey && !e.shiftKey && !e.ctrlKey && !e.metaKey) {
-    if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
+    if (e.code === 'Space') {
+      // 초점이 버튼·링크에 있으면 Space는 그 요소를 눌러야 한다 (재생/정지 가로채기 금지)
+      if (e.target.closest?.('button, a, summary, [role="button"], [contenteditable="true"]')) return;
+      e.preventDefault(); togglePlay();
+    }
     else if (e.code === 'KeyV') go(route.name === 'video' ? lastRoute : { name: 'video' });
     else if (e.code === 'KeyL') toggleLyrics();
     else if (e.code === 'KeyQ') setPanel('queue');
