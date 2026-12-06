@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800;900&family=Nanum+Gothic&family=Nanum+Myeongjo&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f9fbfd">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon.svg">
 <title>제목 없는 문서 - Google Docs</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 40'%3E%3Cpath d='M20 0H3a3 3 0 0 0-3 3v34a3 3 0 0 0 3 3h24a3 3 0 0 0 3-3V10z' fill='%234285f4'/%3E%3Cpath d='M20 0v7a3 3 0 0 0 3 3h7z' fill='%23a1c2fa'/%3E%3Cpath d='M7 18h16v2.4H7zm0 5h16v2.4H7zm0 5h16v2.4H7zm0 5h10v2.4H7z' fill='%23fff'/%3E%3C/svg%3E">
 <style>
@@ -93,7 +96,7 @@
   #alt-pad .ap-transport .main { background: #1a73e8; color: #fff; }
   #alt-pad .ap-transport .main:hover { background: #1765cc; }
   #alt-pad .ap-transport svg { width: 20px; height: 20px; fill: currentColor; }
-  #alt-pad .ap-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 10px 12px; }
+  #alt-pad .ap-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 10px 12px; }
   #alt-pad .ap-c { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-height: 66px; padding: 10px; border: 1px solid #e8eaed; border-radius: 10px; background: #fff; color: inherit; font: inherit; text-align: left; cursor: pointer; }
   #alt-pad .ap-c:hover { background: #f8f9fa; border-color: #dadce0; }
   #alt-pad .ap-c:focus-visible { outline: 2px solid #1a73e8; outline-offset: 1px; }
@@ -204,9 +207,28 @@
   #d-proxy .dp-x:hover { background: #f1f3f4; }
   #d-proxy .dp-body { flex: 1 1 auto; min-height: 0; background: #f9fbfd; }
   #d-proxy .dp-body iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+  #d-proxy .dp-code { margin-left: auto; flex: 0 0 auto; height: 30px; padding: 0 10px; border: 1px solid #dadce0; border-radius: 6px; background: #fff; color: #0b57d0; font: 500 12px/1 Arial, "Malgun Gothic", sans-serif; cursor: pointer; }
+  #d-proxy .dp-code:hover { background: #f1f3f4; }
+  #d-proxy .dp-x { margin-left: 0; }
+  #d-code { position: fixed; inset: 0; z-index: 92; display: flex; flex-direction: column; background: #f9fbfd; color: #1f1f1f; font: 13px/1.45 Arial, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; }
+  #d-code .dc-top { flex: none; display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 12px 0 16px; background: #fff; border-bottom: 1px solid #dadce0; }
+  #d-code .dc-top b { font-size: 15px; }
+  #d-code .dc-note { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #5f6368; font-size: 12px; }
+  #d-code .dc-top button { width: 32px; height: 32px; border-radius: 50%; color: #444746; font-size: 18px; }
+  #d-code .dc-top button:hover { background: #f1f3f4; }
+  #d-code .dc-bar { flex: none; display: flex; align-items: center; gap: 8px; padding: 8px 16px; background: #fff; border-bottom: 1px solid #dadce0; }
+  #d-code .dc-bar button { height: 30px; padding: 0 12px; border-radius: 6px; border: 1px solid #dadce0; background: #fff; color: #3c4043; font: 500 12px/1 Arial, "Malgun Gothic", sans-serif; }
+  #d-code .dc-bar button:hover { background: #f1f3f4; }
+  #d-code .dc-bar button.go { border-color: #0b57d0; background: #0b57d0; color: #fff; }
+  #d-code .dc-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; padding: 8px; }
+  #d-code textarea { width: 100%; height: 100%; resize: none; padding: 12px; border: 1px solid #dadce0; border-radius: 8px; background: #fff; color: #1f1f1f; font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; outline: none; }
+  #d-code textarea:focus { border-color: #0b57d0; }
+  #d-code iframe, #code-out-wrap { width: 100%; height: 100%; min-height: 0; border: 1px solid #dadce0; border-radius: 8px; background: #fff; }
+  #d-code iframe { display: block; }
+  @media (max-width: 760px) { #d-code .dc-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); } }
   @media print {
     html, body { height: auto; overflow: visible; background: #fff; }
-    #music, #m-sug, #m-modal, #quick, #yt-wrap, #menu, #menu2, #toast, #d-pop, #d-count, #d-keys, #d-log, #d-tab, #d-chat, #d-proxy, .d-top, .d-tools, .d-ruler, .d-outline { display: none !important; }
+    #music, #m-sug, #m-modal, #quick, #yt-wrap, #menu, #menu2, #toast, #d-pop, #d-count, #d-keys, #d-log, #d-tab, #d-chat, #d-proxy, #d-code, .d-top, .d-tools, .d-ruler, .d-outline { display: none !important; }
     #doc, .d-canvas { display: block; height: auto; overflow: visible; background: #fff; }
     .d-pages { padding: 0; }
     .d-page { box-shadow: none; margin: 0; padding: 0; width: auto; max-width: none; min-height: 0; zoom: 1 !important; }
@@ -629,6 +651,19 @@
   .sec .tbl { padding: 0; }
   .showmore { color: var(--sub); font-weight: 700; font-size: 14px; padding: 16px; }
   .showmore:hover { color: #fff; }
+  .pod-audio { display: block; width: 100%; margin: 12px 0 18px; }
+  .pod-ep { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .pod-ep .rp { flex: none; }
+  .pod-ep .tx { flex: 1; min-width: 0; }
+  .pod-ep .t1 { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pod-ep .t2 { margin-top: 2px; color: var(--sub); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pod-desc { display: -webkit-box; margin-top: 3px; overflow: hidden; color: var(--sub); font-size: 12px; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .pod-ep .pod-link { flex: none; padding: 6px; color: var(--sub); }
+  .pod-ep button:disabled { opacity: .35; }
+  .recw { display: grid; gap: 10px; margin: 8px 0 16px; }
+  .recw label { display: grid; grid-template-columns: 110px 1fr 34px; gap: 10px; align-items: center; font-size: 13px; color: var(--sub); }
+  .recw input { width: 100%; }
+  .recw b { color: #fff; text-align: right; }
   .pl-tools { display: flex; gap: 8px; padding: 0 24px 16px; flex-wrap: wrap; }
   .find-more-row { display: flex; justify-content: flex-end; padding: 0 24px; }
   .find-more { color: #fff; font-size: 14px; font-weight: 700; height: 32px; }
@@ -772,6 +807,10 @@
   .lyr-cover { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; background: #222; box-shadow: 0 18px 54px rgba(0,0,0,.55); }
   .lyr-meta b { display: block; font-size: 22px; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
   .lyr-meta span { display: block; margin-top: 4px; color: rgba(255,255,255,.62); font-size: 14px; font-weight: 400; overflow-wrap: anywhere; }
+  .lyr-rate { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 10px; font-size: 13px; color: rgba(255,255,255,.72); }
+  .lyr-rate b { color: #ffd76a; font-weight: 700; }
+  .lyr-rate a { color: rgba(255,255,255,.72); text-decoration: underline; text-underline-offset: 2px; }
+  .lyr-rate a:hover { color: #fff; }
   .lyr-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .lyr-tools > button { height: 30px; padding: 0 12px; border-radius: 15px; background: rgba(255,255,255,.12); color: #fff; font-size: 13px; font-weight: 700; }
   .lyr-tools > button:hover { background: rgba(255,255,255,.2); }
@@ -920,6 +959,8 @@
   .m-edit input[type=text], .m-edit textarea { width: 100%; box-sizing: border-box; background: rgba(255,255,255,.1); border: 1px solid transparent; border-radius: 4px; color: #fff; padding: 10px 12px; font-family: inherit; font-size: 14px; outline: 0; }
   .m-edit input[type=text]:focus, .m-edit textarea:focus { border-color: #535353; background: #333; }
   .m-edit input[type=text] { height: 40px; }
+  .m-lab { display: block; margin: 12px 0 6px; color: #b3b3b3; font-size: 12px; font-weight: 700; }
+  .m-lab:first-child { margin-top: 0; }
   .sp-folder { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; color: #b3b3b3; font-size: 13px; }
   .sp-folder select { flex: 1; min-width: 0; height: 36px; border: 0; border-radius: 4px; padding: 0 8px; background: rgba(255,255,255,.1); color: #fff; font-family: inherit; }
   .m-edit textarea { height: 124px; resize: none; margin-top: 8px; }
@@ -968,6 +1009,26 @@
   #quick .q-links { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 8px; margin: 9px 2px 2px; font-size: 11px; color: #80868b; }
   #quick .q-links button { width: auto; height: auto; display: inline; border-radius: 0; font-size: 11px; color: #5f6368; text-decoration: underline; text-underline-offset: 2px; }
   #quick .q-links button:hover { color: #1967d2; }
+  #quick .q-sec { display: flex; align-items: center; justify-content: space-between; margin: 10px 2px 2px; color: #5f6368; font-size: 11px; font-weight: 700; }
+  #quick .q-sec button { width: auto; height: auto; padding: 2px 4px; border-radius: 4px; font-size: 11px; font-weight: 400; color: #1967d2; }
+  #quick .q-sec button:hover { background: #e8f0fe; }
+  #quick .q-rows { display: flex; flex-direction: column; gap: 1px; }
+  #quick .q-row { display: flex; align-items: center; gap: 1px; border-radius: 6px; }
+  #quick .q-row:hover { background: #f1f3f4; }
+  #quick .q-row-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; padding: 5px 4px; border-radius: 6px; font: inherit; color: inherit; text-align: left; }
+  #quick .q-row-main .t { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #quick .q-row-main .d { flex: none; max-width: 42%; color: #80868b; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #quick .q-row-act { flex: none; width: 22px; height: 24px; border-radius: 5px; color: #5f6368; font-size: 12px; }
+  #quick .q-row-act:hover { background: #e8eaed; }
+  #quick .q-none { margin: 2px 4px 4px; color: #80868b; font-size: 11px; }
+  #sm-new { position: fixed; right: 16px; bottom: 16px; z-index: 55; display: flex; align-items: center; gap: 10px; max-width: min(340px, calc(100vw - 32px)); padding: 10px 12px; background: #fff; border: 1px solid #dadce0; border-radius: 10px; box-shadow: 0 4px 18px rgba(60,64,67,.22); font-size: 12px; color: #3c4043; }
+  #sm-new[hidden] { display: none; }
+  #sm-new .tx { min-width: 0; }
+  #sm-new b { display: block; font-size: 13px; color: #202124; }
+  #sm-new span { display: block; color: #5f6368; }
+  #sm-new button { flex: none; padding: 5px 10px; border-radius: 6px; font-size: 12px; }
+  #sm-new [data-act="newshow"] { background: #1a73e8; color: #fff; }
+  #sm-new [data-act="newhide"] { color: #5f6368; }
   #quick .q-now { flex: none; position: relative; z-index: 2; border-top: 1px solid #eee; margin-top: 8px; padding: 8px 0 18px; background: #fff; }
   #quick .q-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #202124; }
   #quick .q-seek { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #80868b; margin: 4px 0; }
@@ -1036,6 +1097,36 @@
   #menu .m-rate-clear { flex: none; width: auto; height: 24px; padding: 0 6px; font-size: 11px; color: #b3b3b3; }
   #toast { position: fixed; left: 50%; bottom: 100px; transform: translateX(-50%); background: #323232; color: #fff; padding: 9px 16px; border-radius: 6px; font-size: 13px; z-index: 90; pointer-events: none; }
   #music:not([hidden]) ~ #toast { background: #fff; color: #000; border-radius: 4px; padding: 8px 12px; font-size: 14px; font-family: Figtree, "Noto Sans KR", "Malgun Gothic", sans-serif; box-shadow: 0 4px 12px rgba(0,0,0,.3); }
+  /* ---------- 쇼츠 ---------- */
+  .short-page { display: grid; place-items: center; padding: 16px; min-height: calc(100vh - 160px); }
+  .short-stage { position: relative; height: min(calc(100vh - 150px), 760px); aspect-ratio: 9 / 16; max-width: 100%; background: #000; border-radius: 16px; overflow: hidden; box-shadow: 0 18px 50px rgba(0,0,0,.45); }
+  #short-slot { position: absolute; inset: 0; }
+  .short-ui { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; padding: 16px; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,.45), transparent 28%, transparent 62%, rgba(0,0,0,.65)); color: #fff; }
+  .short-ui button { pointer-events: auto; }
+  .short-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .short-meta { min-width: 0; text-shadow: 0 1px 3px rgba(0,0,0,.8); }
+  .short-meta b { display: block; font-size: 16px; line-height: 1.3; }
+  .short-meta span { display: block; font-size: 12px; opacity: .85; margin-top: 3px; }
+  .short-btns { display: flex; gap: 6px; flex: none; }
+  .short-btns button { width: 36px; height: 36px; border-radius: 50%; background: rgba(0,0,0,.45); display: grid; place-items: center; color: #fff; }
+  .short-btns button:hover { background: rgba(0,0,0,.7); }
+  .short-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .short-nav { display: flex; gap: 8px; }
+  .short-nav button { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.18); display: grid; place-items: center; color: #fff; backdrop-filter: blur(8px); }
+  .short-nav button:hover { background: rgba(255,255,255,.3); }
+  .short-kind { font-size: 12px; opacity: .8; text-shadow: 0 1px 3px rgba(0,0,0,.8); }
+  .short-empty { display: grid; place-items: center; min-height: 50vh; text-align: center; }
+  /* 문서 여러 개: 문서 탭 */
+  .d-docbar { display: flex; align-items: center; gap: 4px; height: 34px; padding: 0 16px; background: #f8f9fa; border-bottom: 1px solid #e0e0e0; overflow-x: auto; overflow-y: hidden; }
+  .d-docbar::-webkit-scrollbar { height: 4px; }
+  .d-dtab { display: flex; align-items: center; gap: 6px; max-width: 210px; height: 26px; padding: 0 8px 0 10px; border-radius: 6px 6px 0 0; color: #3c4043; font-size: 12px; white-space: nowrap; }
+  .d-dtab:hover { background: #e8eaed; }
+  .d-dtab.on { background: #fff; color: #1a73e8; box-shadow: 0 -1px 0 #dadce0, 1px 0 0 #dadce0, -1px 0 0 #dadce0; }
+  .d-dtab span { overflow: hidden; text-overflow: ellipsis; }
+  .d-dtab i { font-style: normal; opacity: .55; padding: 0 2px; border-radius: 3px; }
+  .d-dtab i:hover { opacity: 1; background: #dadce0; }
+  .d-dnew { width: 26px; height: 26px; border-radius: 50%; color: #5f6368; font-size: 18px; line-height: 1; }
+  .d-dnew:hover { background: #e8eaed; }
   ::-webkit-scrollbar { width: 10px; height: 10px; }
   #music ::-webkit-scrollbar-thumb { background: #4a4a4a; border-radius: 5px; }
 </style>
@@ -1059,6 +1150,7 @@
       <span id="d-people"></span><span class="d-avatar">나</span>
     </div>
   </div>
+  <div class="d-docbar" id="doc-tabs"></div>
   <div class="d-tools"><button type="button" class="d-tb d-search" data-doc="proxy" data-stealth="proxy" title="웹 프록시 (Alt+/ 또는 Alt+P)"><svg class="ic"><use href="#i-search"/></svg><span>메뉴 검색</span></button><button class="d-tb" data-cmd="undo" data-stealth="prev" title="실행취소 (Ctrl+Z)"><svg class="ic"><use href="#i-undo"/></svg></button><button class="d-tb" data-cmd="redo" data-stealth="next" title="재실행 (Ctrl+Y)"><svg class="ic"><use href="#i-redo"/></svg></button><button class="d-tb" data-doc="print" data-stealth="panic" title="인쇄 (Ctrl+P)"><svg class="ic"><use href="#i-print"/></svg></button><span class="d-tb d-hide-s" title="맞춤법 및 문법 검사 (Ctrl+Alt+X)"><svg class="ic"><use href="#i-spell"/></svg></span><span class="d-tb d-hide-s" title="서식 페인트"><svg class="ic"><use href="#i-paint"/></svg></span><i class="d-sep"></i><button class="d-tb d-dd" data-dd="zoom" title="확대/축소"><span class="lbl">100%</span><svg class="ic s"><use href="#i-drop"/></svg></button><i class="d-sep d-hide-s"></i><button class="d-tb d-dd d-style d-hide-s" data-dd="style" title="스타일"><span class="lbl">일반 텍스트</span><svg class="ic s"><use href="#i-drop"/></svg></button><i class="d-sep"></i><button class="d-tb d-dd d-font" data-dd="font" title="글꼴"><span class="lbl">Arial</span><svg class="ic s"><use href="#i-drop"/></svg></button><i class="d-sep"></i><span class="d-size"><button class="d-tb" data-size="-1" title="글꼴 크기 줄이기 (Ctrl+Shift+,)">−</button><input id="d-size-in" value="11" inputmode="numeric" autocomplete="off" title="글꼴 크기"><button class="d-tb" data-size="1" title="글꼴 크기 늘리기 (Ctrl+Shift+.)">+</button></span><i class="d-sep"></i><button class="d-tb" data-cmd="bold" title="굵게 (Ctrl+B)"><svg class="ic"><use href="#i-bold"/></svg></button><button class="d-tb" data-cmd="italic" title="기울임꼴 (Ctrl+I)"><svg class="ic"><use href="#i-italic"/></svg></button><button class="d-tb" data-cmd="underline" title="밑줄 (Ctrl+U)"><svg class="ic"><use href="#i-under"/></svg></button><button class="d-tb" data-dd="color" title="텍스트 색상"><span class="d-color"><svg class="ic"><use href="#i-tcolor"/></svg><i></i></span></button><button class="d-tb d-hide-s" data-dd="hilite" title="강조 색상"><svg class="ic"><use href="#i-hilite"/></svg></button><i class="d-sep d-hide-m"></i><span class="d-tb d-hide-m" title="링크 삽입 (Ctrl+K)"><svg class="ic"><use href="#i-link"/></svg></span><span class="d-tb d-hide-m" title="댓글 추가 (Ctrl+Alt+M)"><svg class="ic"><use href="#i-addcmt"/></svg></span><span class="d-tb d-hide-m" title="이미지 삽입"><svg class="ic"><use href="#i-image"/></svg></span><i class="d-sep"></i><button class="d-tb d-dd" data-dd="align" title="정렬 및 들여쓰기"><svg class="ic"><use href="#i-align"/></svg><svg class="ic s"><use href="#i-drop"/></svg></button><button class="d-tb d-hide-m" data-dd="spacing" title="줄 및 단락 간격"><svg class="ic"><use href="#i-spacing"/></svg></button><span class="d-tb d-dd d-hide-m" title="체크리스트"><svg class="ic"><use href="#i-check"/></svg><svg class="ic s"><use href="#i-drop"/></svg></span><button class="d-tb d-dd" data-cmd="insertUnorderedList" title="글머리기호 목록 (Ctrl+Shift+8)"><svg class="ic"><use href="#i-bullet"/></svg><svg class="ic s"><use href="#i-drop"/></svg></button><button class="d-tb d-dd" data-cmd="insertOrderedList" title="번호 매기기 목록 (Ctrl+Shift+7)"><svg class="ic"><use href="#i-number"/></svg><svg class="ic s"><use href="#i-drop"/></svg></button><button class="d-tb d-hide-m" data-cmd="outdent" title="내어쓰기 (Ctrl+[)"><svg class="ic"><use href="#i-outdent"/></svg></button><button class="d-tb d-hide-m" data-cmd="indent" title="들여쓰기 (Ctrl+])"><svg class="ic"><use href="#i-indent"/></svg></button><button class="d-tb d-hide-m" data-cmd="removeFormat" title="서식 지우기 (Ctrl+\)"><svg class="ic"><use href="#i-clear"/></svg></button><span class="d-tb d-dd d-mode" title="수정 모드"><svg class="ic s"><use href="#i-pencil"/></svg><span class="d-hide-m">수정</span><svg class="ic s"><use href="#i-drop"/></svg></span><span class="d-tb" title="메뉴 숨기기 (Ctrl+Shift+F)"><svg class="ic"><use href="#i-up"/></svg></span></div>
   <div class="d-canvas">
     <div class="d-ruler"><div></div></div>
@@ -1070,6 +1162,7 @@
       <button type="button" class="dp-back" data-doc="proxyback" title="뒤로" aria-label="뒤로" disabled>←</button>
       <svg class="dp-ic" viewBox="0 0 30 40" aria-hidden="true"><path d="M20 0H3a3 3 0 0 0-3 3v34a3 3 0 0 0 3 3h24a3 3 0 0 0 3-3V10z" fill="#4285f4"/><path d="M20 0v7a3 3 0 0 0 3 3h7z" fill="#a1c2fa"/><path d="M7 18h16v2.4H7zm0 5h16v2.4H7zm0 5h16v2.4H7zm0 5h10v2.4H7z" fill="#fff"/></svg>
       <span>미리보기</span><span class="dp-note" id="d-proxy-note" role="status"></span>
+      <button type="button" class="dp-code" data-doc="code">코드 실행</button>
       <button type="button" class="dp-x" data-doc="proxyclose" title="닫기 (Esc)" aria-label="미리보기 닫기">✕</button>
     </div>
     <div class="dp-body" id="d-proxy-body"></div>
@@ -1141,7 +1234,7 @@
 </div>
 
 <!-- 빠른 패널 (Ctrl+J) -->
-<div id="quick" hidden>
+<div id="quick" role="dialog" aria-modal="true" aria-label="빠른 메뉴" hidden>
   <div class="q-resize" title="크기 조절"></div>
   <div class="q-head" title="끌어서 옮기기 · 두 번 누르면 원래 자리로"><span>빠른 메뉴</span><div class="q-actions"><button data-act="quickview" data-view="search" class="active" aria-pressed="true">검색</button><button data-act="quickview" data-view="lyrics" aria-pressed="false">가사</button><button data-act="quickview" data-view="video" aria-pressed="false">영상</button><button data-act="quickview" data-view="settings" aria-pressed="false">설정</button><button data-act="quickclose" title="닫기"><svg class="mi" aria-hidden="true"><use href="#m-close"/></svg></button></div></div>
   <div class="q-body">
@@ -1160,11 +1253,11 @@
   </div>
 </div>
 
-<div id="yt-wrap" class="hide"><div id="yt-host"></div></div>
+<div id="yt-wrap" class="hide"><div id="yt-host"></div><div id="short-ui" hidden></div></div>
 <div id="m-sug" hidden></div>
 <div id="menu" hidden></div>
 <div id="menu2" hidden></div>
-<div id="m-modal" class="m-modal" hidden></div>
+<div id="m-modal" class="m-modal" role="dialog" aria-modal="true" aria-label="창" hidden></div>
 <div id="d-pop" hidden></div>
 <aside id="d-chat" hidden>
   <div class="dc-head"><span>댓글</span><button data-doc="chatclose" title="닫기"><svg class="ic"><use href="#m-close"/></svg></button></div>
@@ -1173,13 +1266,23 @@
   <form class="dc-name" hidden><label>댓글에 표시할 이름</label><input maxlength="20" autocomplete="off" placeholder="이름"><div class="dc-btns"><button type="submit" class="dc-send">확인</button></div></form>
   <form class="dc-form" hidden><textarea rows="2" maxlength="300" placeholder="댓글 추가"></textarea><div class="dc-btns"><button type="submit" class="dc-send">댓글</button></div></form>
 </aside>
+<div id="d-code" hidden>
+  <div class="dc-top"><b>코드 실행</b><span class="dc-note">sandbox 안에서만 실행돼요. 이 앱의 로그인·저장 기록에는 접근하지 못해요.</span><button type="button" data-doc="codeclose" title="닫기 (Esc)" aria-label="코드 실행 닫기">✕</button></div>
+  <div class="dc-bar"><button type="button" class="go" data-doc="coderun">실행 (Ctrl+Enter)</button><button type="button" data-doc="codefile">HTML/CSS/JS 파일 열기</button><input id="code-file" type="file" accept=".html,.htm,.css,.js,text/html,text/css,text/javascript" hidden><button type="button" data-doc="codeclear">지우기</button></div>
+  <div class="dc-body"><textarea id="code-in" spellcheck="false" aria-label="실행할 코드"><h1>Hello</h1>
+<p>HTML, CSS, JS를 넣고 실행을 눌러 보세요.</p>
+<style>body { font-family: sans-serif; padding: 24px; } h1 { color: #0b57d0; }</style>
+<script>document.querySelector('h1').textContent = '실행됐어요';</script></textarea><div id="code-out-wrap"></div></div>
+</div>
 <div id="d-count" hidden><div class="d-dialog"><h3>글자 수</h3><table><tr><td>단어</td><td data-count="words"></td></tr><tr><td>문자</td><td data-count="chars"></td></tr><tr><td>공백 제외 문자</td><td data-count="nospace"></td></tr></table><div class="d-dialog-btns"><button data-doc="countclose">확인</button></div></div></div>
 <div id="d-log" hidden><div class="d-dialog d-keys d-log"><h3>업데이트 내역</h3><p class="d-intro">지금까지 생긴 기능들이에요. 나중에 다시 보려면 도움말 → 업데이트 내역.</p><div class="d-log-body"></div><div class="d-dialog-btns"><button data-doc="logclose"><span class="d-notintro">닫기</span><span class="d-intro">시작하기</span></button></div></div></div>
 <div id="d-keys" hidden><div class="d-dialog d-keys"><h3>단축키</h3><button class="d-x" data-doc="keysclose" title="닫기"><svg class="mi" aria-hidden="true"><use href="#m-close"/></svg></button><p class="d-hint">이 창을 열려면 Ctrl + / 키를 누르세요</p><p class="d-intro">처음 오셨네요! 겉으로는 문서처럼 보이지만 음악을 들을 수 있는 페이지예요. 단축키부터 알아 두세요. 나중에 다시 보려면 Ctrl+/ 또는 도움말 → 단축키.</p><div class="d-keys-body"></div><div class="d-dialog-btns"><button data-doc="intronext" class="d-intro">다음: 업데이트 내역</button><button data-doc="keysclose" class="d-notintro">닫기</button></div></div></div>
 <div id="d-tab" hidden><div class="d-dialog"><h3>다른 탭에서 열려 있어요</h3><p>이 문서를 다른 탭에서 열었어요. 두 탭에서 같이 고치면 내용이 서로 덮어써져서 이 탭은 멈췄어요. 여기서 계속하려면 아래 버튼을 누르세요.</p><div class="d-dialog-btns"><button data-doc="takeover">여기서 계속하기</button></div></div></div>
-<div id="alt-pad" hidden></div>
-<div id="toast" hidden></div>
+<div id="alt-pad" role="dialog" aria-modal="true" aria-label="Alt 조작판" hidden></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<div id="sm-new" role="status" hidden><div class="tx"><b>새 업데이트</b><span>무엇이 바뀌었는지 볼까요?</span></div><button data-act="newshow">보기</button><button data-act="newhide" title="닫기" aria-label="닫기">✕</button></div>
 
+<script>if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => {});</script>
 <script>
 const CONFIG = {
   // 검색·믹스: 러버블 서버가 로그인을 확인하고 검색 서버(Google Apps Script)로 중계 (lovable/src/lib/search-proxy.ts)
@@ -1188,6 +1291,8 @@ const CONFIG = {
   lyricsUrl: '/api/lyrics',
   // 앨범, 표지, 가수 사진: 러버블 서버가 애플 음악 자료와 위키백과에서 가져온다 (lovable/src/lib/album-proxy.ts)
   albumUrl: '/api/album',
+  // 팟캐스트 RSS: 러버블 서버가 CORS·사설망을 막으며 대신 받아 온다 (lovable/src/lib/rss-proxy.ts)
+  rssUrl: '/api/rss',
   invidious: 'https://yt.chocolatemoo53.com',
   // 이 컴퓨터에서 도는 다운로드 서버 (~/stealth-music/dl)
   dlUrl: 'http://localhost:8790',
@@ -1222,7 +1327,7 @@ const fmt = s => { s = Math.max(0, Math.floor(s || 0)); const h = Math.floor(s /
 // ---------- 저장소 ----------
 const KEY = 'sm.v1';
 const STORE_MAX = 4500000; // 브라우저 저장 공간은 글자 약 500만 개
-const defaults = () => ({ liked: [], disliked: [], video: { liked: [], disliked: [], stats: {}, recent: [] }, playlists: [], recent: [], stats: {}, volume: 70, repeat: 'off', shuffle: false, smart: false, autoLog: [], autoSeq: 0, dayStats: {}, daily: {}, blocked: {}, panel: 'now', doc: null, settings: {}, following: [], folders: [], searches: [], pins: ['liked'], played: {}, lib: {}, lyricShift: {}, lyricPick: {}, albums: {}, savedAlbums: [], noArtist: [], ratings: {}, snoozed: {}, people: {} });
+const defaults = () => ({ liked: [], disliked: [], video: { liked: [], disliked: [], stats: {}, recent: [] }, playlists: [], recent: [], stats: {}, volume: 70, repeat: 'off', shuffle: false, smart: false, autoLog: [], autoSeq: 0, dayStats: {}, daily: {}, blocked: {}, panel: 'now', doc: null, docs: [], docId: '', settings: {}, following: [], folders: [], searches: [], pins: ['liked'], played: {}, lib: {}, lyricShift: {}, lyricPick: {}, albums: {}, savedAlbums: [], noArtist: [], ratings: {}, snoozed: {}, people: {}, podFeeds: [], podResume: {}, today: null, recWeights: null });
 // 이 브라우저에 저장된 게 하나도 없으면 처음 온 사람 (첫 방문 안내용)
 const FIRST_VISIT = (() => { try { return !localStorage.getItem(KEY); } catch (e) { return false; } })();
 // 저장된 기록을 못 읽었을 때 빈 기록으로 덮어쓰면 다 날아간다:
@@ -1259,7 +1364,7 @@ addEventListener('pagehide', () => {
   if (logOpen) { logOpen.r = 'x'; logOpen.ke = screenNow(); logOpen = null; }
   clearTimeout(saveTimer);
   // 문서 저장 타이머(0.6초)를 기다리지 않고 지금 문서도 같이 저장 (치자마자 Alt+K로 떠나도 안 날아가게)
-  store.doc = { title: docTitle.value, html: docPage.innerHTML };
+  syncDoc();
   try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {}
 });
 // 브라우저 저장 공간이 꽉 차면 조용히 잃지 않게 알린다
@@ -1306,17 +1411,62 @@ const DEFAULT_DOC = {
 <p><br></p>`,
 };
 const docTitle = $('#doc-title'), docPage = $('#doc-page');
-store.doc = store.doc || { ...DEFAULT_DOC };
-docTitle.value = store.doc.title;
-docPage.innerHTML = store.doc.html;
+const newDocId = () => 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+const activeDoc = () => store.docs.find(d => d.id === store.docId) || store.docs[0];
+// 옛 한 개짜리 store.doc을 첫 문서로 옮긴다. store.doc은 기존 시험·내보내기와 맞게 지금 문서의 사본으로 계속 둔다
+if (!Array.isArray(store.docs) || !store.docs.length) {
+  const first = { id: newDocId(), title: String(store.doc?.title || DEFAULT_DOC.title), html: String(store.doc?.html || DEFAULT_DOC.html), at: Date.now() };
+  store.docs = [first]; store.docId = first.id;
+}
+if (!store.docs.some(d => d.id === store.docId)) store.docId = store.docs[0].id;
+function syncDoc() {
+  const d = activeDoc();
+  d.title = docTitle.value; d.html = docPage.innerHTML; d.at = Date.now();
+  store.doc = { title: d.title, html: d.html };
+  return d;
+}
+function renderDocTabs() {
+  const box = $('#doc-tabs');
+  if (!box) return;
+  box.innerHTML = store.docs.map(d => `<button class="d-dtab${d.id === store.docId ? ' on' : ''}" data-doc="doctab" data-id="${esc(d.id)}" title="${esc(d.title || '제목 없는 문서')}"><span>${esc(d.title || '제목 없는 문서')}</span><i data-doc="docclose" data-id="${esc(d.id)}" title="문서 닫기">×</i></button>`).join('') + '<button class="d-dnew" data-doc="docnew" title="새 문서">+</button>';
+}
 const syncTitle = () => { document.title = (docTitle.value.trim() || '제목 없는 문서') + ' - Google Docs'; };
+function loadDoc(d) {
+  store.docId = d.id; docTitle.value = d.title; docPage.innerHTML = d.html;
+  store.doc = { title: d.title, html: d.html };
+  syncTitle(); renderDocTabs();
+}
+function switchDoc(id) {
+  if (id === store.docId) return;
+  syncDoc();
+  const d = store.docs.find(x => x.id === id);
+  if (d) { loadDoc(d); save(); }
+}
+function addDoc() {
+  syncDoc();
+  const d = { id: newDocId(), title: '제목 없는 문서', html: '<p><br></p>', at: Date.now() };
+  store.docs.push(d); loadDoc(d); save();
+  docTitle.focus(); docTitle.select();
+}
+function closeDocTab(id) {
+  const i = store.docs.findIndex(d => d.id === id);
+  if (i < 0) return;
+  if (store.docs.length < 2) return toast('문서가 하나뿐이라 닫을 수 없어요');
+  const was = id === store.docId;
+  store.docs.splice(i, 1);
+  if (was) loadDoc(store.docs[Math.max(0, i - 1)]); else renderDocTabs();
+  save();
+}
+loadDoc(activeDoc());
 syncTitle();
+renderDocTabs();
 let docTimer;
 function docChanged() {
   $('#doc-saved').textContent = '저장 중...';
+  syncDoc(); renderDocTabs();
   clearTimeout(docTimer);
   docTimer = setTimeout(() => {
-    store.doc = { title: docTitle.value, html: docPage.innerHTML };
+    syncDoc();
     if (!tabActive) return;
     clearTimeout(saveTimer);
     $('#doc-saved').textContent = writeStore() ? '모든 변경사항이 저장됨' : '저장하지 못했습니다';
@@ -1476,14 +1626,40 @@ const SHORTCUTS = [
   ['키보드 필수 단축키 (간소화)', [
     ['Alt+P 또는 Alt+/', '문서 안 미리보기 창으로 게임·웹사이트 열기'],
     ['Alt+M', '음악 화면 ↔ 문서 화면 전환'],
+    ['Ctrl+J', '빠른 메뉴를 열고 닫아요 (문서 화면에서도)'],
+    ['Space 또는 [', '재생 / 일시정지 (초점이 단추·입력칸에 없을 때)'],
     ['↑ / ↓, Enter', '곡 줄로 옮겨 다니고 고른 곡을 재생해요 (Shift+F10: 곡 메뉴)'],
-    ['Esc', '음악 화면에서 닥스 화면으로 즉시 탈출 (일시정지)'],
+    ['Esc', '음악 화면에서 문서 화면으로 숨겨요 (음악은 계속 재생)'],
     ['Ctrl+/', '이 사용법 창 열기 / 닫기'],
+    ['Ctrl+X 또는 Alt+K', '진짜 구글 문서로 긴급 탈출'],
     ['Alt+Z', '지금 곡을 30일 동안 자동 추천에서 빼거나 다시 넣어요'],
   ]],
 ];
 // 업데이트 내역 (도움말 메뉴, 설정). 새 기능을 올리면 맨 위에 추가한다
 const CHANGELOG = [
+  ['12월 6일', [
+    '문서 화면에서 빠른 메뉴(Ctrl+J)만 열어 플레이리스트를 골라 틀 수 있어요',
+    '빠른 메뉴에서 대기열의 다음 곡을 바로 보고, 순서를 위·아래로 바꾸거나 뺄 수 있어요',
+    '빠른 메뉴 첫 화면에 내 플레이리스트·대기열·최근 들은 곡을 모았어요',
+    '빠른 메뉴 곡 검색 결과의 + 를 누르면 대기열에 바로 넣어요',
+    '새 판이 올라오면 오른쪽 아래에 작은 업데이트 알림이 한 번 떠요',
+    '앨범 화면에 뮤직비디오를 모아 보여 주고, 이어 재생할 수 있어요',
+    '큰 가사 화면 왼쪽에 그 곡 앨범의 사람들 평점과 리드머 리뷰 링크를 보여 줘요',
+    '팟캐스트 화면에서 유튜브 팟캐스트를 찾고, 외부 RSS 피드를 추가해 들을 수 있어요',
+    '외부 RSS는 서버가 대신 받아 오고, 이어 듣기 위치는 이 브라우저에만 저장해요',
+    '홈 맨 위에 오늘의 추천 12곡을 보여 주고, 하루 동안 같은 곡으로 고정해요',
+    '설정에서 내 기록·믹스·취향·아는 가수의 추천 비중을 직접 조절할 수 있어요',
+    '앨범 장르를 찾은 곡은 많이 들은 장르를 조금 더 자주 추천해요',
+    '장르 폴더를 열면 앨범 정보에서 모은 곡으로 자동 플레이리스트를 채워요',
+    '검색 결과를 영상까지 넘겨 보고, 결과가 없으면 비슷한 검색어를 대신 보여 줘요',
+    '곡 더보기와 영상 화면에서 15~30초 하이라이트 쇼츠를 세로로 볼 수 있어요',
+    '영상 검색에서 60초 이하 쇼츠만 모아 연속으로 넘겨 볼 수 있어요',
+    '쇼츠는 손가락·화살표·M 키로 넘기고 소리를 끌 수 있어요',
+    '문서 위쪽 탭에서 여러 문서를 만들고 오가며 닫을 수 있어요',
+    '홈 화면에 앱처럼 설치할 수 있게 매니페스트와 서비스 워커를 넣었어요',
+    '문서의 프록시 화면에서 붙여넣은 HTML·CSS·JS를 sandbox에서 실행해 볼 수 있어요',
+    '코드 실행기는 파일 열기와 Ctrl+Enter 실행을 지원하고, 이 앱의 기록에는 접근하지 못해요',
+  ]],
   ['12월 3일', [
     '큰 가사 화면을 Spotify처럼 바꿨어요. 앨범 표지를 흐리게 깔고 지금 줄만 앨범 색으로 밝게 보여 줘서, 흰 글씨만 뜨던 화면과 달리 곡마다 분위기가 달라져요',
     '앨범·가사 서버가 잠깐 막혀도 표지와 앨범 정보를 브라우저가 애플 음악에서 직접 받아 와요. 못 찾은 곡도 하루 뒤에 다시 찾아보고, 큰 표지가 깨지면 작은 그림으로 내려가요',
@@ -1711,6 +1887,14 @@ document.addEventListener('click', e => {
   if (d.dataset.doc === 'chatclose') openChat(false);
   if (d.dataset.doc === 'logclose') $('#d-log').hidden = true;
   if (d.dataset.doc === 'takeover') location.reload();
+  if (d.dataset.doc === 'code') openCode();
+  if (d.dataset.doc === 'codeclose') closeCode();
+  if (d.dataset.doc === 'coderun') runCode();
+  if (d.dataset.doc === 'codefile') $('#code-file')?.click();
+  if (d.dataset.doc === 'codeclear') { const i = $('#code-in'); if (i) { i.value = ''; i.focus(); } }
+  if (d.dataset.doc === 'doctab') switchDoc(d.dataset.id);
+  if (d.dataset.doc === 'docnew') addDoc();
+  if (d.dataset.doc === 'docclose') closeDocTab(d.dataset.id);
 });
 // Alt + ` (또는 Ctrl + `) 로 조작판을 열고 닫는다. 열어 둔 채 제목을 끌어 옮기고 크기를 바꿀 수 있다.
 // Alt 하나만 누르는 것으로는 아무것도 뜨지 않아 문서 위장은 그대로다.
@@ -1749,6 +1933,7 @@ window.onYouTubeIframeAPIReady = () => {
         playing = e.data === YT.PlayerState.PLAYING;
         if (playing) { errorStreak = 0; noCaptions(); fillMissingTitle(); if ((store.settings.speed || 1) !== 1) setSpeedQuiet(); }
         if (e.data === YT.PlayerState.ENDED) {
+          if (route.name === 'shorts') { shortMove(1); return; }
           if (sleep.end) { sleep.end = false; stopAlong(); autoToast('수면 타이머로 멈췄어요'); if (mode === 'music') renderNow(); } else next(true);
         }
         renderPlayState();
@@ -1830,6 +2015,8 @@ function setQueue(list, i, source = 'list', ctx = null) {
 function playCurrent() {
   const t = current();
   if (!t) return;
+  const podAudio = $('#pod-audio');
+  if (podAudio && !podAudio.paused) podAudio.pause();
   counted = false; loopPlays = 0;
   Q.playKind = kind();
   logLeave('x'); // 분류 못 한 채 바뀐 곡
@@ -1984,9 +2171,12 @@ function setVolume(v) {
 // mine: 내 기록, mix: 지금 곡의 YouTube 믹스, taste: 내 취향 곡의 믹스, artist: 아는 가수의 안 들어 본 곡 (인기 음악은 뺐다. 비중은 임시)
 const AUTO_WEIGHTS = { mine: 50, mix: 30, taste: 15, artist: 5 };
 // 탐색 성향: 0 익숙한 곡, 1 균형, 2 새로운 곡. 새 곡 쪽은 믹스·취향 묶음을 늘려 잡는다
+const recWeight = k => { const v = Number(store.recWeights?.[k]); return Number.isFinite(v) ? Math.max(0, Math.min(100, v)) : AUTO_WEIGHTS[k]; };
 function autoWeights() {
   const d = Math.max(0, Math.min(2, Number(store.settings.discovery ?? 1))), k = d - 1;
-  return { mine: AUTO_WEIGHTS.mine * (1 - 0.35 * k), mix: AUTO_WEIGHTS.mix * (1 + 0.55 * k), taste: AUTO_WEIGHTS.taste * (1 + 0.25 * k), artist: AUTO_WEIGHTS.artist };
+  const base = { mine: recWeight('mine'), mix: recWeight('mix'), taste: recWeight('taste'), artist: recWeight('artist') };
+  if (base.mine + base.mix + base.taste + base.artist === 0) return { ...AUTO_WEIGHTS }; // 모두 0이면 멈추지 않게 기본값
+  return { mine: base.mine * (1 - 0.35 * k), mix: base.mix * (1 + 0.55 * k), taste: base.taste * (1 + 0.25 * k), artist: base.artist };
 }
 // 새 가수 위주: 믹스가 인기 아이돌·아는 가수만 물어 오는 일을 줄인다.
 // 후보를 지우지 않고 무게만 낮춰서, 정말 후보가 없을 때는 곡이 끊기지 않게 한다.
@@ -2071,6 +2261,71 @@ function pickNext(pools, weights, exclude, rng) {
   return { t: items[items.length - 1].t, from, p };
 }
 // @@autoplay-pure-end
+
+// ---------- 오늘의 추천 · 장르 보정 ----------
+// 날짜와 이름으로 고정된 난수. 같은 날에는 새로 고쳐도 같은 순서가 나온다
+function seedRng(n) {
+  let a = n >>> 0;
+  return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), 1 | t); t ^= t + Math.imul(t ^ (t >>> 7), 61 | t); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+function hashText(s) { let h = 2166136261; for (const c of String(s)) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+// 내 기록·좋아요·최근·인기에서 12곡을 골라 하루 동안 고정한다. 곡 ID를 저장하므로 다음 날까지 그대로다
+function buildToday() {
+  const B = bucket('music'), tb = channelTable(store.stats, store.video.stats);
+  const idx = dislikeIndex(B.disliked, t => artistsOf(t).map(a => artistKey(a.name)));
+  const namesOf = t => artistsOf(t).map(a => artistKey(a.name));
+  const pool = new Map();
+  const add = (t, w) => {
+    if (!t?.id || pool.has(t.id) || store.blocked[t.id] || isSnoozed(t.id) || artistBlocked(t) || B.disliked.some(d => d.t.id === t.id) || !musicOk(t, tb)) return;
+    pool.set(t.id, { t, w });
+  };
+  for (const x of minePool(B.stats, store.liked, Date.now(), store.ratings)) add(x.t, x.w);
+  for (const t of store.liked) add(t, 5);
+  for (const t of store.recent) add(t, 2.5);
+  for (const t of popularList || []) add(t, 1.5);
+  const items = [...pool.values()].map(x => ({ ...x, w: x.w * penaltyOf(x.t, idx, namesOf) })).filter(x => x.w > 0);
+  const rng = seedRng(hashText(dayKey(Date.now()) + '|' + myName())), picks = [];
+  while (picks.length < 12 && items.length) {
+    const total = items.reduce((s, x) => s + x.w, 0);
+    if (!(total > 0)) break;
+    let r = rng() * total, i = 0;
+    for (; i < items.length; i++) { r -= items[i].w; if (r < 0) break; }
+    picks.push(slim(items.splice(Math.min(i, items.length - 1), 1)[0].t));
+  }
+  store.today = { d: dayKey(Date.now()), list: picks, n: Object.keys(store.stats).length, at: Date.now() };
+  save();
+  return picks;
+}
+function todayList() {
+  const d = dayKey(Date.now()), t = store.today;
+  // 그날 처음 곡이 없었으면 새 곡이 생겼을 때만 다시 만든다
+  if (t?.d === d && Array.isArray(t.list) && (t.list.length || t.n === Object.keys(store.stats).length)) return t.list;
+  return buildToday();
+}
+// 애플 장르 이름을 장르 폴더 이름으로 바꾼다. K-Pop을 Pop보다 먼저 본다
+const GENRE_RULES = [
+  [/k-?pop|korean/i, '가요'], [/j-?pop|japanese/i, '일본 음악'], [/hip-?hop|rap/i, '힙합'], [/r&b|soul/i, 'R&B'],
+  [/ballad/i, '발라드'], [/indie|alternative/i, '인디'], [/rock|metal/i, '록'], [/dance|electronic|edm/i, '댄스/일렉트로닉'],
+  [/jazz/i, '재즈'], [/classical/i, '클래식'], [/anime|soundtrack/i, '애니메이션'], [/game/i, '게임 음악'], [/lo-?fi/i, '로파이'], [/\bpop\b/i, '팝'],
+];
+function genreName(g) { const s = String(g || ''); const hit = s && GENRE_RULES.find(([re]) => re.test(s)); return hit ? hit[1] : ''; }
+function genreTracks(name) {
+  const seen = new Map();
+  for (const [id, a] of Object.entries(store.albums)) if (genreName(a.g) === name) { const t = knownTrack(id); if (t) seen.set(t.id, t); }
+  return [...seen.values()].sort((x, y) => ((store.stats[y.id]?.plays || 0) - (store.stats[x.id]?.plays || 0)) || COLLATE.compare(meta(x).title, meta(y).title));
+}
+// 많이 들은 장르 상위 3개. 앨범을 찾은 곡이 3번 이상인 장르만 센다
+function genreTaste() {
+  const n = new Map();
+  for (const [id, s] of Object.entries(store.stats)) { const g = genreName(store.albums[id]?.g); if (g) n.set(g, (n.get(g) || 0) + Math.min(10, s.plays || 0)); }
+  return [...n].filter(([, v]) => v >= 3).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([g]) => g);
+}
+// '장르가 안 맞음'으로 넘긴 횟수. 최근 기록만 본다
+function genrePenaltyMap() {
+  const m = new Map();
+  for (const l of store.autoLog.slice(-400)) if (l.why === 'genre' && l.g) m.set(l.g, (m.get(l.g) || 0) + 1);
+  return m;
+}
 
 // ---------- 음악 화면 순수 함수 ----------
 // @@music-pure-start
@@ -2492,7 +2747,7 @@ function logStart(t, how) {
   if (store.settings.privateSession) return 0;
   const info = Q.autoInfo.get(t.id) || {};
   const line = { no: ++store.autoSeq, d: dayKey(Date.now()), v: RECS_V, from: info.from || '', p: info.p ?? 0, seed: info.seed || 'none', n: ++Q.autoRun,
-    kp: info.kp || recKind(), ks: screenNow(), ke: '', how, ch: chForm(t.channel), nu: bucket().stats[t.id] ? 0 : 1, r: '', rs: 0, why: '' };
+    kp: info.kp || recKind(), ks: screenNow(), ke: '', how, ch: chForm(t.channel), g: genreName(store.albums[t.id]?.g) || '', nu: bucket().stats[t.id] ? 0 : 1, r: '', rs: 0, why: '' };
   store.autoLog.push(line);
   if (store.autoLog.length > LOG_MAX) store.autoLog.splice(0, store.autoLog.length - LOG_MAX);
   logOpen = line; curOwn = false;
@@ -2691,7 +2946,7 @@ function refillAuto() {
     const mix = mergeMixes(mixes);
     if (token !== autoToken() || !(useAuto() || smartOn())) return;
     const tb = channelTable(store.stats, store.video.stats);
-    const open = l => l.filter(x => !artistBlocked(x.t) && musicOk(x.t, tb));
+    const open = l => l.filter(x => x && x.t && !artistBlocked(x.t) && musicOk(x.t, tb));
     const lower = l => l.map(x => ({ ...x, w: x.w * skipPenalty(B.stats[x.t.id]) }));
     // 같은 곡·딴 판 거르기는 새 후보 경로에만. 내 기록은 내가 들은 판 그대로 다시 나온다
     // 대기열은 지금 곡 앞뒤 25곡만 (긴 재생목록에서 비교가 너무 많아지지 않게. 같은 ID는 exclude가 따로 막는다)
@@ -2705,7 +2960,10 @@ function refillAuto() {
     const chartKeys = new Set((popularList || []).flatMap(t => artistsOf(t).map(a => artistKey(a.name))));
     const explore = l => l.map(x => ({ ...x, w: x.w * discoveryFactor(x.t, knownKeys, chartKeys) }));
     if (Number(store.settings.discovery ?? 1) >= 2) loadPopular();
-    const pools = { mine: open(mine), mix: fresh(open(lower(explore(weigh(mix, idx))))), taste: fresh(open(lower(explore(weigh(taste, idx))))), artist: fresh(open(weigh(artist, idx))) };
+    // 장르 보정: 많이 들은 장르는 조금 올리고, '장르가 안 맞음'으로 넘긴 장르는 조금 낮춘다. 앨범을 찾은 곡에만 걸린다
+    const gTaste = new Set(genreTaste()), gPen = genrePenaltyMap();
+    const genreW = x => { if (!x?.t) return x; const g = genreName(store.albums[x.t.id]?.g); if (!g) return x; const f = (gTaste.has(g) ? 1.18 : 1) * (gPen.get(g) ? Math.max(0.55, 1 - 0.12 * gPen.get(g)) : 1); return { ...x, w: x.w * f }; };
+    const pools = { mine: open(genreW(mine)), mix: fresh(open(genreW(lower(explore(weigh(mix, idx)))))), taste: fresh(open(genreW(lower(explore(weigh(taste, idx)))))), artist: fresh(open(genreW(weigh(artist, idx)))) };
     while (Q.auto.length < 5) {
       const p = pickNext(pools, autoWeights(), exclude, Math.random);
       if (!p) break;
@@ -2874,6 +3132,7 @@ function toggleQuick(force) {
   // 닫을 때마다 기본 크기로 돌아간다. 크기 조절은 한 번 쓰고 마는 임시 동작이다. 옮긴 자리는 남긴다
   if (!quickOpen && wasOpen) resetQuickSize();
   $('#quick').hidden = !quickOpen;
+  if (!quickOpen && newBuildTag && store.seenBuild !== newBuildTag) $('#sm-new').hidden = false;
   if (quickOpen) {
     if (mode === 'music') setMode('doc');
     // 열 때마다 빈 칸에서 시작한다: 지난번에 치던 말이 남아 바로 가기 대신 걸러진 목록이 보이면 헷갈린다
@@ -2928,9 +3187,14 @@ function go(r, nav) {
     if (hist.list.length > 50) hist.list.shift();
     hist.i = hist.list.length - 1;
   }
+  const wasShorts = route.name === 'shorts';
   route = r;
   clearSel();
   renderMain();
+  if (wasShorts && r.name !== 'shorts' && current()) {
+    const at = shortState.resume?.id === current().id ? shortState.resume.at : 0;
+    try { player.loadVideoById({ videoId: current().id, startSeconds: at || 0 }); } catch (e) {}
+  }
   renderLib();
   $('#main').scrollTop = nav ? r.y || 0 : 0;
   onKindChange();
@@ -2956,11 +3220,12 @@ function panic() {
 }
 
 // 영상 칸이 열려 있으면 플레이어를 그 자리에 겹쳐 보이고, 아니면 1px로 숨긴다 (플레이어는 하나라 재생이 끊기지 않음)
-const videoOpen = () => route.name === 'video' || (route.name === 'lyrics' && route.tab === 'video');
+const videoOpen = () => route.name === 'video' || route.name === 'shorts' || (route.name === 'lyrics' && route.tab === 'video');
 // 영상 자리: 영상 화면이 열려 있으면 거기, 아니면 지금 재생 중 패널의 표지 자리
 function playerSlot() {
   if (quickOpen && quickVideoOpen && current()) return $('#q-video-slot');
   if (mode !== 'music') return null;
+  if (route.name === 'shorts') return $('#short-slot');
   if (videoOpen()) return $('#video-slot');
   const s = store.panel === 'now' ? $('#np-video') : null;
   return s && s.getClientRects().length ? s : null;
@@ -3180,6 +3445,7 @@ function renderHome(el) {
   const tiles = [];
   if (music) {
     tiles.push(tile(`data-act="go" data-route="liked" data-ctx="liked"`, `<span class="pic" style="background:${GRAD.liked}">${ic('heart')}</span>`, '좋아요 표시한 곡', store.liked.length ? `<button class="cplay" data-act="playliked" title="재생">${ic('play')}</button>` : ''));
+    tiles.push(tile(`data-act="go" data-route="podcast"`, `<span class="pic" style="background:linear-gradient(135deg,#3b1d5a,#a678d8)">${ic('mic')}</span>`, '팟캐스트'));
     for (const p of pls.slice(0, 5)) tiles.push(tile(`data-act="go" data-route="playlist" data-id="${p.id}" data-ctx="pl:${p.id}"`, plArt(p), p.name, p.tracks.length ? `<button class="cplay" data-act="playpl" data-id="${p.id}" title="재생">${ic('play')}</button>` : ''));
     lists.recent = store.recent;
     store.recent.slice(0, 8 - tiles.length).forEach((t, i) => tiles.push(tile(`data-act="play" data-list="recent" data-i="${i}" data-ctx="track"`, `<img class="pic" src="${thumb(t.id)}" alt="" loading="lazy">`, meta(t).title, `<button class="cplay" data-act="play" data-list="recent" data-i="${i}" title="재생">${ic('play')}</button>`)));
@@ -3187,6 +3453,9 @@ function renderHome(el) {
   if (video && store.video.liked.length) tiles.push(tile(`data-act="go" data-route="liked" data-id="video" data-ctx="liked:video"`, `<span class="pic" style="background:${GRAD.video}">${ic('video')}</span>`, '좋아요 표시한 영상'));
   const parts = [];
   if (music) {
+    const today = todayList();
+    lists.today = today;
+    if (today.length) parts.push(`<section class="shelf"><div class="shelf-h"><h2>오늘의 추천</h2><button class="more" data-act="playall" data-list="today">${ic('play')} 모두 재생</button></div><div class="row1">${today.map((t, i) => cardTrack('today', t, i)).join('')}</div></section>`);
     if (store.recent.length) parts.push(shelf('최근 재생', row('recent'), 'recent'));
     const mixes = myMixes();
     if (mixes.length) parts.push(shelf('나를 위한 믹스', mixes.map(cardMix).join('')));
@@ -3227,11 +3496,135 @@ function renderRated(el) {
     ${rows.length ? `<div class="rated-list">${rows.map(([, x], i) => { const t = x.t; return `<div class="rate-row"><button class="rp" data-act="play" data-list="rated" data-i="${i}" title="재생">${ic('play')}</button><img src="${thumb(t.id)}" alt="" loading="lazy"><div class="tx"><div class="t1">${esc(meta(t).title)}</div><div class="t2">${artistLinks(t)}</div>${x.note ? `<div class="rate-note">${esc(x.note)}</div>` : ''}</div><span class="rate-stars" title="${x.r || 0}점">${x.r ? '★'.repeat(x.r) + '☆'.repeat(5 - x.r) : '감상'}</span><button class="more" data-act="more" data-list="rated" data-i="${i}" title="더보기">${ic('more')}</button></div>`; }).join('')}</div>` : '<p class="m-hint">아직 별점을 준 곡이 없어요. 곡의 더보기 메뉴에서 별을 눌러 보세요.</p>'}</div>`;
 }
 
+// ---------- 팟캐스트 (유튜브 검색 + 외부 RSS) ----------
+// RSS는 서버(/api/rss)가 대신 받아 온다. 받은 피드는 이번 화면에서만 기억하고, 이어 듣기 위치만 저장한다
+const podCache = new Map();
+const pod = { url: '', results: null, busy: false, error: '' };
+function podSecs(v) { const s = String(v ?? '').trim(); if (/^\d+(:\d+){1,2}$/.test(s)) return s.split(':').reduce((a, x) => a * 60 + +x, 0); return Math.max(0, Math.round(+s || 0)); }
+function podWhen(s) { const t = new Date(String(s || '')); return s && !Number.isNaN(+t) ? `${t.getFullYear()}. ${t.getMonth() + 1}. ${t.getDate()}.` : String(s || '').slice(0, 20); }
+function parsePodFeed(xml, url) {
+  const doc = new DOMParser().parseFromString(xml, 'application/xml');
+  if (doc.querySelector('parsererror')) throw new Error('xml');
+  const channel = doc.querySelector('channel');
+  const title = (channel?.querySelector('title')?.textContent || doc.querySelector('feed > title')?.textContent || url).trim().slice(0, 120);
+  const items = [...doc.querySelectorAll('item, entry')].slice(0, 100).map((el, i) => {
+    const child = n => [...el.children].find(c => c.localName.toLowerCase() === n)?.textContent?.trim() || '';
+    const attr = n => [...el.children].filter(c => c.localName.toLowerCase() === n).map(c => c.getAttribute('url') || '').find(u => /^https?:\/\//i.test(u)) || '';
+    const links = [...el.children].filter(c => c.localName.toLowerCase() === 'link');
+    const link = links.map(a => a.getAttribute('href') || a.textContent?.trim() || '').find(Boolean) || '';
+    const audio = attr('enclosure') || attr('content');
+    const name = child('title') || '제목 없음';
+    const desc = (child('description') || child('summary')).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 240);
+    return { id: (child('guid') || child('id') || audio || link || name + i).slice(0, 200), title: name.slice(0, 300), audio, link, secs: podSecs(child('duration')), date: podWhen(child('pubdate') || child('published') || child('updated')), desc };
+  });
+  return { title, items: items.filter(x => x.title) };
+}
+function podLoad(url) {
+  if (!podCache.has(url)) {
+    const p = fetch(`${CONFIG.rssUrl}?url=${encodeURIComponent(url)}`, { credentials: 'same-origin', headers: { accept: 'application/rss+xml, application/xml' } })
+      .then(r => { if (!r.ok) throw new Error('rss ' + r.status); return r.text(); })
+      .then(x => { const data = parsePodFeed(x, url); podCache.set(url, data); return data; })
+      .catch(e => { podCache.delete(url); throw e; });
+    podCache.set(url, p);
+  }
+  return podCache.get(url);
+}
+function podOpen(url) {
+  pod.url = url; pod.error = '';
+  renderMain();
+  podLoad(url).then(() => { if (route.name === 'podcast' && pod.url === url) renderMain(); })
+    .catch(() => { if (pod.url === url) { pod.error = '피드를 읽지 못했어요. 주소와 공개 여부를 확인해 주세요.'; if (route.name === 'podcast') renderMain(); } });
+}
+function podAdd(url) {
+  let u;
+  try { u = new URL(String(url || '').trim()); } catch { u = null; }
+  if (!u || (u.protocol !== 'http:' && u.protocol !== 'https:')) return toast('http(s) 주소를 넣어 주세요');
+  podLoad(u.toString()).then(f => {
+    const i = store.podFeeds.findIndex(x => x.url === u.toString());
+    if (i >= 0) store.podFeeds[i].title = f.title; else store.podFeeds.unshift({ url: u.toString(), title: f.title, at: Date.now() });
+    if (store.podFeeds.length > 30) store.podFeeds.length = 30;
+    save(); pod.url = u.toString(); renderMain(); toast('피드를 추가했어요');
+  }).catch(() => toast('피드를 읽지 못했어요'));
+}
+function podSearch(q) {
+  pod.busy = true; pod.results = null; renderMain();
+  search(q, { backup: false, link: false }).then(r => { pod.results = r; pod.busy = false; if (route.name === 'podcast') renderMain(); })
+    .catch(() => { pod.busy = false; toast('유튜브에서 찾지 못했어요'); if (route.name === 'podcast') renderMain(); });
+}
+const podPlayable = u => /^https:\/\//i.test(u || '');
+function podPlay(url, id, secs) {
+  const el = $('#pod-audio');
+  if (!el) return;
+  if (!podPlayable(url)) return toast('https 주소의 소리만 재생할 수 있어요');
+  if (playing) { try { player.pauseVideo(); } catch (e) {} }
+  const at = store.podResume[id] || 0;
+  // 사건을 먼저 걸고 src를 넣는다. 빠른 응답에서는 loadedmetadata가 그 전에 와서 재생이 시작되지 않는다
+  el.onloadedmetadata = () => { if (at > 3 && (!secs || at < secs - 5)) el.currentTime = at; el.play().catch(() => toast('재생하지 못했어요. 원문에서 들어 보세요')); };
+  el.onerror = () => toast('이 소리를 재생하지 못했어요. 원문에서 들어 보세요');
+  el.src = url; el.hidden = false; el.load();
+  let saved = 0;
+  el.ontimeupdate = () => {
+    if (el.currentTime < 1) return;
+    store.podResume[id] = Math.round(el.currentTime);
+    const keys = Object.keys(store.podResume);
+    if (keys.length > 200) delete store.podResume[keys[0]];
+    if (Date.now() - saved > 5000) { saved = Date.now(); save(); }
+  };
+  el.onended = () => { delete store.podResume[id]; save(); toast('끝까지 들었어요'); };
+}
+const podRow = x => {
+  const at = store.podResume[x.id] || 0, pct = at && x.secs ? Math.min(99, Math.round(at / x.secs * 100)) : 0, ok = podPlayable(x.audio);
+  return `<div class="pod-ep"><button class="rp" data-act="podplay" data-url="${esc(x.audio)}" data-id="${esc(x.id)}" data-secs="${x.secs}" ${ok ? '' : 'disabled'} title="${ok ? '이어 듣기' : 'https 소리가 없어 원문에서 들어야 해요'}">${ic('play')}</button><div class="tx"><div class="t1">${esc(x.title)}</div><div class="t2">${esc([x.date, x.secs ? longTime(x.secs) : '', pct ? `${pct}% 들음` : ''].filter(Boolean).join(' · '))}</div>${x.desc ? `<div class="pod-desc">${esc(x.desc)}</div>` : ''}</div>${x.link ? `<a class="pod-link" href="${esc(x.link)}" target="_blank" rel="noopener noreferrer" title="원문 열기">${ic('link')}</a>` : ''}</div>`;
+};
+function renderPodcast(el) {
+  const active = pod.url, cached = active ? podCache.get(active) : null, ready = cached && !(cached instanceof Promise) ? cached : null;
+  if (pod.results) lists.podsearch = pod.results;
+  const feeds = store.podFeeds;
+  el.innerHTML = `<div class="pad"><h1>팟캐스트</h1>
+    <p class="m-hint">유튜브에서 팟캐스트를 찾거나, 외부 RSS 피드를 넣어 에피소드를 들어 보세요. 피드는 서버가 대신 받아 오고, 이어 듣기 위치는 이 브라우저에만 저장해요.</p>
+    <form data-form="podsearch" class="m-form"><input name="q" maxlength="100" placeholder="유튜브에서 팟캐스트 찾기" autocomplete="off" spellcheck="false"><button type="submit" class="pill">찾기</button></form>
+    ${pod.busy ? '<p class="m-hint">찾는 중…</p>' : pod.results ? (pod.results.length ? `<div class="sec"><h2>유튜브 결과</h2>${trackTable('podsearch', pod.results, { head: false, album: false })}</div>` : '<p class="m-hint">유튜브에서 찾은 에피소드가 없어요.</p>') : ''}
+    <div class="sec"><h2>내 RSS 피드</h2>
+      <form data-form="podadd" class="m-form"><input name="url" type="url" maxlength="2048" placeholder="https://…/rss" autocomplete="off" spellcheck="false"><button type="submit" class="pill">추가</button></form>
+      ${feeds.length ? feeds.map(f => `<div class="pod-ep"><button class="rp" data-act="podopen" data-id="${esc(f.url)}" title="피드 열기">${ic('radio')}</button><div class="tx"><div class="t1">${esc(f.title)}</div><div class="t2">${esc(f.url)}</div></div><button data-act="poddel" data-id="${esc(f.url)}" title="피드 지우기">${ic('close')}</button></div>`).join('') : '<p class="m-hint">아직 추가한 피드가 없어요. 위에 RSS 주소를 넣어 보세요.</p>'}
+    </div>
+    ${active ? `<div class="sec"><h2>${esc(ready?.title || '피드')}</h2>${pod.error ? `<p class="m-hint">${esc(pod.error)}</p><button class="pill" data-act="podretry">다시 시도</button>` : !ready ? '<p class="m-hint">피드를 읽는 중…</p>' : `<audio id="pod-audio" class="pod-audio" controls preload="none"></audio>${ready.items.length ? ready.items.map(podRow).join('') : '<p class="m-hint">이 피드에는 에피소드가 없어요.</p>'}`}</div>` : ''}
+  </div>`;
+}
+
 const BROWSE = [['가요', '#2d46b9', '가요 인기곡'], ['팝', '#477d95', '팝송 인기곡'], ['힙합', '#ba5d07', '국내 힙합 인기곡'], ['R&B', '#8d67ab', '알앤비 인기곡'], ['발라드', '#e8115b', '발라드 명곡'],
   ['인디', '#e91429', '인디 음악 추천'], ['록', '#006450', '록 명곡'], ['댄스/일렉트로닉', '#477d95', 'EDM 인기곡'], ['재즈', '#1e3264', '재즈 플레이리스트'], ['클래식', '#7d4b32', '클래식 명곡'],
   ['일본 음악', '#dc148c', 'J-POP 인기곡'], ['애니메이션', '#8400e7', '애니메이션 OST'], ['게임 음악', '#148a08', '게임 OST'], ['로파이', '#503750', 'lofi hip hop'], ['공부할 때', '#27856a', '공부할 때 듣는 음악'],
   ['잠잘 때', '#1e3264', '잠잘 때 듣는 음악'], ['운동할 때', '#777777', '운동할 때 듣는 음악'], ['드라이브', '#e13300', '드라이브 노래'], ['카페', '#a56752', '카페 음악'], ['기분 좋을 때', '#dc148c', '신나는 노래'], ['슬플 때', '#509bf5', '슬픈 노래'], ['사랑 노래', '#e8115b', '사랑 노래 모음'], ['겨울', '#27856a', '겨울 노래'], ['옛날 노래', '#8d67ab', '90년대 가요']];
 let searchTab = 'all';
+// 오타 보정: 최근 검색·가수·내 플레이리스트 이름에서 한두 글자 차이 나는 것을 찾는다. 남의 서버로 보내지 않는다
+function editDist(a, b) {
+  const m = a.length, n = b.length;
+  if (!m) return n; if (!n) return m;
+  let prev = Array.from({ length: n + 1 }, (_, j) => j);
+  for (let i = 1; i <= m; i++) {
+    const row = [i];
+    for (let j = 1; j <= n; j++) row[j] = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = row;
+  }
+  return prev[n];
+}
+function searchFixes(q) {
+  const low = String(q || '').trim().toLowerCase();
+  if (low.length < 2) return [];
+  const seen = new Set([low]), out = [], lim = Math.min(2, Math.max(1, Math.floor(low.length / 4)));
+  const add = s => {
+    s = String(s || '').trim(); const k = s.toLowerCase();
+    if (!s || seen.has(k)) return; seen.add(k);
+    const d = editDist(low, k);
+    if (d <= lim) out.push({ s, d });
+  };
+  for (const s of store.searches) add(s);
+  for (const a of store.following) add(a.name);
+  for (const a of topArtists(store.stats, 30)) add(a.name);
+  for (const p of store.playlists) add(p.name);
+  return out.sort((a, b) => a.d - b.d || a.s.length - b.s.length).slice(0, 2).map(x => x.s);
+}
 function renderSearch(el) {
   const s = searchState;
   $('#main').style.removeProperty('--hc');
@@ -3250,11 +3643,15 @@ function renderSearch(el) {
   const res = s.results, foundAlbums = albumsFor(s.q);
   const artists = [];
   for (const t of res) for (const { name } of artistsOf(t)) if (!artists.some(a => sameArtist(a.name, name))) artists.push({ name, t });
-  const chips = `<div class="chips search-chips">${[['all', '모두'], ['songs', '곡'], ['artists', '아티스트'], ['albums', '앨범']].map(([k, l]) => `<button class="chip${searchTab === k ? ' on' : ''}" data-act="searchchip" data-id="${k}">${l}</button>`).join('')}</div>`;
+  const chips = `<div class="chips search-chips">${[['all', '모두'], ['songs', '곡'], ['artists', '아티스트'], ['albums', '앨범'], ['video', '영상']].map(([k, l]) => `<button class="chip${searchTab === k ? ' on' : ''}" data-act="searchchip" data-id="${k}">${l}</button>`).join('')}</div>`;
   if (!res.length) {
     lists.search = [];
     if (foundAlbums === null) { el.innerHTML = `<div class="pad"><p class="m-hint">앨범도 찾아보는 중…</p></div>`; return; }
-    if (!foundAlbums.length) { el.innerHTML = `<div class="pad s-empty"><h2>'${esc(s.q)}'에 대한 검색 결과가 없습니다</h2><p class="m-hint">철자를 확인하거나 다른 검색어를 사용해 보세요.</p></div>`; return; }
+    if (!foundAlbums.length) {
+      const fixes = searchFixes(s.q);
+      el.innerHTML = `<div class="pad s-empty"><h2>'${esc(s.q)}'에 대한 검색 결과가 없습니다</h2><p class="m-hint">철자를 확인하거나 다른 검색어를 사용해 보세요.</p>${fixes.length ? `<div class="actions" style="justify-content:center;margin-top:16px"><span class="m-hint" style="margin:0 8px 0 0">이 뜻인가요?</span>${fixes.map(f => `<button class="pill" data-act="searchfix" data-q="${esc(f)}">${esc(f)}</button>`).join('')}</div>` : ''}</div>`;
+      return;
+    }
   }
   let body;
   if (searchTab === 'songs') body = trackTable('search', res);
@@ -3262,6 +3659,12 @@ function renderSearch(el) {
   else if (searchTab === 'albums') {
     lists.search = res;
     body = foundAlbums === null ? '<p class="m-hint">불러오는 중…</p>' : foundAlbums.length ? `<div class="gridall">${foundAlbums.map(cardAlbum).join('')}</div>` : '<p class="m-hint">찾는 앨범이 없어요</p>';
+  }
+  else if (searchTab === 'video') {
+    const tb = channelTable(store.stats, store.video.stats);
+    const vids = res.filter(t => !musicOk(t, tb) && musicLike(t) < 1);
+    lists.search = vids;
+    body = vids.length ? `<div class="vgrid">${vids.map((t, i) => vCard('search', t, i)).join('')}</div>` : '<p class="m-hint">찾는 영상이 없어요. 위 검색창을 영상 검색으로 바꿔 보세요.</p>';
   }
   else {
     // 맨 위 띠: 검색어가 가수 이름이면 가수, 아니면 첫 곡. 그 아래는 곡과 가수가 섞인 한 줄 목록
@@ -3343,12 +3746,33 @@ function renderPlaylist(el, r) {
     <div class="below">${actBar(key, { more: 'plmore', id: p.id, extra: `<button class="ab" data-act="plshare" data-id="${p.id}" title="공유">${ic('link')}</button>` })}<div class="pl-tools"><button class="pill" data-act="plshare" data-id="${p.id}">${ic('link')}공유</button><button class="pill" data-act="plfindopen" data-id="${p.id}">${ic('add')}추가</button><button class="pill" data-act="pledit" data-id="${p.id}">${ic('edit')}이름 및 세부 정보</button></div>${trackTable(key, p.tracks, { date: true, empty: '아래에서 곡을 찾아 넣어 보세요' })}</div>${finderHtml(p)}`;
   setHero(p.tracks[0]?.id, p.name);
 }
+// 장르 폴더를 처음 열면 앨범 정보에서 모은 곡으로 자동 플레이리스트를 하나 만든다. 사용자가 고친 뒤에는 건드리지 않는다
+function ensureGenrePlaylist(f) {
+  if (!SPOTIFY_GENRES.includes(f.name)) return null;
+  let p = store.playlists.find(x => x.folder === f.id && x.autoGenre === f.name);
+  if (p?.tracks.length) return p;
+  const tracks = genreTracks(f.name);
+  if (tracks.length < 3) return p || null;
+  const at = Date.now(), rows = tracks.map(t => ({ ...slim(t), at }));
+  let made = false;
+  if (p) p.tracks = rows;
+  else {
+    let id = at.toString(36);
+    while (plById(id)) id += 'x';
+    p = { id, name: `${f.name} 자동 플리`, desc: '앨범 정보에서 모은 곡', at, tracks: rows, folder: f.id, autoGenre: f.name };
+    store.playlists.push(p); made = true;
+  }
+  save();
+  if (made) { renderLibHead(); renderLib(); }
+  return p;
+}
 function renderFolder(el, r) {
   const f = folderById(r.id);
   if (!f) return go({ name: 'home' });
-  const inside = store.playlists.filter(p => p.folder === f.id);
+  ensureGenrePlaylist(f);
+  const inside = store.playlists.filter(p => p.folder === f.id), auto = SPOTIFY_GENRES.includes(f.name);
   el.innerHTML = `<div class="hero"><div class="art">${ic('folder')}</div><div class="hero-t"><div class="hero-type">폴더</div><h1 class="edit" data-act="folderedit" data-id="${f.id}">${esc(f.name)}</h1><div class="hero-sub">플레이리스트 ${inside.length}개</div></div></div>
-    <div class="pad">${inside.length ? `<div class="gridall">${inside.map(cardPlaylist).join('')}</div>` : '<p class="m-hint">플레이리스트의 더보기 메뉴에서 이 폴더로 옮길 수 있어요.</p>'}</div>`;
+    <div class="pad">${inside.length ? `<div class="gridall">${inside.map(cardPlaylist).join('')}</div>` : `<p class="m-hint">${auto ? '앨범을 찾은 곡이 3곡 이상 쌓이면 이 폴더에 자동 플레이리스트를 만들어요. 곡을 들으면서 앨범 정보가 쌓이면 채워져요.' : '플레이리스트의 더보기 메뉴에서 이 폴더로 옮길 수 있어요.'}</p>`}</div>`;
   setHero(null, f.name);
 }
 
@@ -3512,6 +3936,21 @@ function paintAlbumsSoon() {
 
 // 앨범 화면
 const albumShown = new Map(), albumLoads = new Map();
+// 앨범 뮤직비디오: 같은 앨범의 영상만 모아 앨범 화면에서 이어 본다. 한 번 찾으면 다시 묻지 않는다
+const albumMv = new Map();
+function albumVideos(a) {
+  const id = String(a.id);
+  if (!albumMv.has(id)) {
+    albumMv.set(id, null);
+    search(`${a.a} ${albumTitle(a.n)} MV`.slice(0, 200), { backup: false, link: false }).then(r => {
+      const seen = new Set(), list = [];
+      for (const t of r) if (t?.id && !seen.has(t.id) && hasArtist(t, a.a)) { seen.add(t.id); list.push(t); }
+      albumMv.set(id, list.slice(0, 8));
+      if (route.name === 'album' && String(route.id) === id) renderMain();
+    }).catch(() => albumMv.set(id, []));
+  }
+  return albumMv.get(id);
+}
 function loadAlbum(id) {
   if (albumLoads.has(id)) return albumLoads.get(id);
   const p = albumApi({ action: 'album', id: +id }).then(r => (r.album ? { album: r.album, tracks: r.tracks || [] } : null)).catch(() => null).then(d => {
@@ -3638,7 +4077,7 @@ function peopleRating(a) {
     .then(v => {
       peopleRatings.set(key, v);
       if (!v.temp) { store.people[key] = v; save(); }
-      if (v.count && route.name === 'album' && String(route.id) === String(a.id)) renderMain();
+      if (v.count && ((route.name === 'album' && String(route.id) === String(a.id)) || route.name === 'lyrics')) renderMain();
     });
   return null;
 }
@@ -3660,6 +4099,8 @@ function renderAlbum(el, r) {
   let found = 0, disc = 0;
   const rows = d.tracks.map((x, i) => (discs && x.disc !== disc ? `<div class="disc">디스크 ${disc = x.disc}</div>` : '') + (x.yt ? trackRow(key, x.yt, found++, { album: false, pic: false, no: x.no }) : albumRow(id, x, i))).join('');
   const disco = discoOf(a.a, a.aid), others = (disco?.albums || []).filter(x => String(x.id) !== id).slice(0, 8), ppl = peopleRating(a);
+  const mvs = albumVideos(a), mkey = 'mv:' + id;
+  if (mvs) lists[mkey] = mvs;
   const rhy = `http://m.rhythmer.net/src/search.php?q=${encodeURIComponent(`${a.a} ${a.n}`)}`;
   // 사람들 평점은 찾는 동안에는 줄을 비워 두고, 다 찾으면 "아직 없음"까지 보여 준다 (있는 척하지 않는다)
   const rateLine = ppl ? `<div class="hero-rate">${ppl.count ? `<span title="Discogs 사람들 평점 · ${ppl.count}명">사람들 <b>${peopleStars(ppl.avg)}</b> ${ppl.avg.toFixed(1)} · ${ppl.count}명</span>` : '<span>사람들 평점 아직 없음</span>'}<a href="${rhy}" target="_blank" rel="noopener noreferrer" title="리드머에서 이 앨범의 리뷰를 찾아요">리드머 리뷰 찾기</a></div>` : '';
@@ -3668,6 +4109,7 @@ function renderAlbum(el, r) {
     <div class="below">${actBar(key, { more: 'albmore', id, find: false, extra: `<button class="pill" data-act="playalbums" data-id="${esc(id)}">${ic('play')}전체 재생</button><button class="ab${saved ? ' on' : ''}" data-act="albsave" data-id="${esc(id)}" title="${saved ? '내 라이브러리에서 삭제' : '내 라이브러리에 저장하기'}">${ic(saved ? 'check-circle' : 'add-circle')}</button>` })}
     <div class="tbl noalb nodate"><div class="thead"><span class="n">#</span><span>제목</span><span class="tail">${ic('clock')}</span></div>${rows}</div>
     <div class="alb-end">${a.date ? `<div>${esc(dateKo(a.date))}</div>` : ''}${a.copy ? `<div class="alb-copy">${esc(a.copy)}</div>` : ''}</div>
+    ${mvs?.length ? `<div class="sec"><h2>뮤직비디오 <button class="showmore" data-act="playall" data-list="${esc(mkey)}">${ic('play')} 이어 재생</button></h2><div class="row1">${mvs.map((t, i) => cardTrack(mkey, t, i)).join('')}</div></div>` : ''}
     ${others.length ? `<div class="sec">${shelf(`${a.a}의 곡 더 보기`, others.map(cardAlbum).join(''))}</div>` : ''}</div>`;
   setHero(key, title, a.c);
   resolveAlbum(d);
@@ -3828,22 +4270,26 @@ function renderDisliked(el) {
 const setRow = (title, sub, ctl) => `<label class="set-row"><span><b>${title}</b>${sub || ''}</span>${ctl}</label>`;
 const boolBox = (k, on) => `<input type="checkbox" data-setting-bool="${k}" ${on ? 'checked' : ''}>`;
 function renderSettings(el) {
-  const speed = store.settings.speed || 1;
+  const speed = store.settings.speed || 1, rw = k => recWeight(k);
   el.innerHTML = `<div class="pad"><h1>설정</h1><div class="set">
     <h2>내 라이브러리</h2>
     ${setRow('간략한 레이아웃', '라이브러리를 사진 없이 작게 보여 줘요', `<input type="checkbox" data-libcompact ${store.lib.view === 'compact' ? 'checked' : ''}>`)}
     <p class="m-hint">보관함은 브라우저별로 저장돼요. 플레이리스트는 공유 링크로 보내고, 전체 보관함은 파일로 옮길 수 있어요.</p>
-    <div class="actions"><button class="pill" data-act="export">내보내기 (.json)</button><label class="pill" style="cursor:pointer">가져오기<input type="file" id="import" accept=".json,application/json" hidden></label><button class="pill" data-act="go" data-route="disliked">싫어요 목록 보기 · 음악 ${store.disliked.length} · 영상 ${store.video.disliked.length}</button></div>
+    <div class="actions"><button class="pill" data-act="export">내보내기 (.json)</button><label class="pill" style="cursor:pointer">가져오기<input type="file" id="import" accept=".json,application/json" hidden></label><button class="pill" data-act="go" data-route="disliked">싫어요 목록</button><span class="m-hint">음악 ${store.disliked.length}곡 · 영상 ${store.video.disliked.length}곡</span></div>
     <h2>디스플레이</h2>
     ${setRow('곡을 틀면 지금 재생 중 패널 열기', '', boolBox('nowOnPlay', store.settings.nowOnPlay !== false))}
     ${setRow('가사 모양', '빠른 가사와 사이드 가사에 적용되고, 큰 가사 화면은 앨범 색을 따라가요', `<select data-lyrics-style>${[['doc', 'Google 문서처럼'], ['spotify', 'Spotify처럼 산뜻하게'], ['clean', '깔끔하게']].map(([v, label]) => `<option value="${v}" ${((store.settings.lyricsStyle || 'clean') === v) ? 'selected' : ''}>${label}</option>`).join('')}</select>`)}
     <h2>재생하기</h2>
     ${setRow('자동 추천', '곡이 끝나면 어울리는 곡을 이어서 재생', boolBox('autoplay', autoplayOn()))}
     ${setRow('새 곡 발굴', '새 가수 위주는 믹스에서 아는 가수·인기 채널도 크게 줄여요. 인기 아이돌만 나올 때 골라 보세요', `<select data-discovery>${[[0, '익숙한 곡 위주'], [1, '균형'], [2, '새로운 가수 위주']].map(([v, l]) => `<option value="${v}" ${Number(store.settings.discovery ?? 1) === v ? 'selected' : ''}>${l}</option>`).join('')}</select>`)}
+    <h2>추천 조정</h2>
+    <p class="m-hint">자동 곡을 고를 때 내 기록·지금 곡 믹스·취향·아는 가수를 얼마나 섞을지 정해요. 바꾼 값은 다음에 뽑는 곡부터 쓰고, 이미 대기열에 담긴 추천은 그대로 둬요. 앨범 장르를 찾은 곡은 많이 들은 장르를 조금 더 자주 골라요.</p>
+    <div class="recw">${[['mine', '내 기록'], ['mix', '지금 곡 믹스'], ['taste', '취향'], ['artist', '아는 가수']].map(([k, l]) => `<label><span>${l}</span><input type="range" min="0" max="100" step="5" data-recw="${k}" value="${rw(k)}" aria-label="${l} 비중"><b data-recw-v="${k}">${rw(k)}</b></label>`).join('')}</div>
+    ${store.noArtist.length ? `<p class="m-hint">자동 추천에서 빼 둔 가수: ${store.noArtist.map(n => `<button class="chip" data-act="unblockartist" data-id="${esc(n)}" title="다시 추천에 넣기">${esc(shortName(n))} ✕</button>`).join(' ')}</p>` : ''}
     ${setRow('재생 속도', '', `<select data-speed>${[0.75, 1, 1.25, 1.5, 2].map(v => `<option value="${v}" ${v === speed ? 'selected' : ''}>${v}배</option>`).join('')}</select>`)}
     <h2>내 별점과 스누즈</h2>
     <p class="m-hint">곡의 더보기 메뉴에서 별점과 한 줄 감상을 남기고, 30일 동안 추천에서 뺄 수 있어요. 별점이 높은 곡은 자동 추천의 씨앗으로 더 자주 쓰여요.</p>
-    <div class="actions"><button class="pill" data-act="go" data-route="rated">내 별점 보기 · ${ratedTracks().length}곡</button>${snoozedIds().size ? `<button class="pill" data-act="snoozeclear">스누즈 모두 풀기 · ${snoozedIds().size}곡</button>` : ''}</div>
+    <div class="actions"><button class="pill" data-act="go" data-route="rated">내 별점</button><span class="m-hint">${ratedTracks().length}곡</span>${snoozedIds().size ? `<button class="pill" data-act="snoozeclear">스누즈 모두 풀기</button><span class="m-hint">${snoozedIds().size}곡</span>` : ''}</div>
     <h2>청취 활동</h2>
     ${setRow('비공개 세션', '켜 두면 듣는 곡이 기록과 추천에 안 남고 친구에게도 안 보여요', boolBox('privateSession', !!store.settings.privateSession))}
     <h2>다른 사람에게 보이는 정보</h2>
@@ -3876,7 +4322,7 @@ function videoNext() {
 function renderVideo(el) {
   const t = current(), m = t && meta(t);
   el.innerHTML = `<div class="pad vid-page"><div><div id="video-slot">${t ? '' : '재생 중인 곡이 없어요'}</div>
-    ${t ? `<div class="vid-t">${esc(m.title)}</div><p class="m-hint vid-s">${esc(artistText(t))} · V 또는 영상 버튼으로 닫기</p>` : ''}</div><aside id="vid-next">${videoNext()}</aside></div>`;
+    ${t ? `<div class="vid-t">${esc(m.title)}</div><p class="m-hint vid-s">${esc(artistText(t))} · V 또는 영상 버튼으로 닫기</p><div class="actions"><button class="pill" data-act="shortscur">${ic('video')}쇼츠로 보기</button></div>` : ''}</div><aside id="vid-next">${videoNext()}</aside></div>`;
 }
 // 영상 검색: 음악 검색과 결과, 기록을 따로 둔다
 const vsearches = () => store.video.searches || (store.video.searches = []); // 옛 저장 데이터에는 이 칸이 없다
@@ -3892,22 +4338,103 @@ function renderVSearch(el) {
     el.innerHTML = `<div class="pad">
       ${qs.length ? `<section style="margin-bottom:32px"><div class="shelf-h"><h2>최근 영상 검색</h2><a class="more" data-act="vrecentclear">모두 지우기</a></div>${qs.slice(0, 6).map((q, i) => `<div class="rec-row" data-act="vrecentq" data-i="${i}"><span class="pic">${ic('search')}</span><span class="t1">${esc(q)}</span><button data-act="vrecentdel" data-i="${i}" title="지우기">${ic('close')}</button></div>`).join('')}</section>` : ''}
       ${rec.length ? `<div class="shelf-h"><h2>최근 본 영상</h2></div><div class="vgrid">${rec.map((t, i) => vCard('vrecent', t, i)).join('')}</div>` : ''}
-      ${qs.length || rec.length ? '' : '<div class="s-empty"><h2>어떤 영상을 볼까요?</h2><p class="m-hint">위쪽 영상 검색 칸에 검색어를 넣어 보세요.</p></div>'}
+      ${qs.length || rec.length ? '' : '<div class="s-empty"><h2>어떤 영상을 볼까요?</h2><p class="m-hint">위쪽 영상 검색 칸에 검색어를 넣어 보세요.</p><button class="pill" data-act="shortfind" style="margin-top:16px">쇼츠 찾기</button></div>'}
     </div>`;
     return;
   }
   lists.vsearch = s.results;
-  el.innerHTML = s.results.length ? `<div class="pad"><div class="vgrid">${s.results.map((t, i) => vCard('vsearch', t, i)).join('')}</div></div>`
-    : `<div class="pad s-empty"><h2>'${esc(s.q)}'에 대한 영상이 없습니다</h2><p class="m-hint">철자를 확인하거나 다른 검색어를 사용해 보세요.</p></div>`;
+  const shorts = s.results.filter(t => +t.seconds > 0 && +t.seconds <= 60);
+  lists.vshort = shorts;
+  el.innerHTML = s.results.length ? `<div class="pad">${shorts.length ? `<div class="actions" style="margin-bottom:16px"><button class="pill solid" data-act="shortfeed">${ic('video')}쇼츠 ${shorts.length}개 연속 보기</button><span class="m-hint" style="margin:0">60초 이하 영상만 세로로 넘겨요</span></div>` : '<p class="m-hint">이 검색에는 60초 이하 쇼츠가 없어요. 다른 검색어로 찾아보세요.</p>'}<div class="vgrid">${s.results.map((t, i) => vCard('vsearch', t, i)).join('')}</div></div>`
+    : `<div class="pad s-empty"><h2>'${esc(s.q)}'에 대한 영상이 없습니다</h2><p class="m-hint">철자를 확인하거나 다른 검색어를 사용해 보세요.</p><button class="pill" data-act="shortfind" style="margin-top:16px">쇼츠 찾기</button></div>`;
 }
 
-const PAGES = { home: renderHome, search: renderSearch, vsearch: renderVSearch, liked: renderLiked, playlist: renderPlaylist, folder: renderFolder, artist: renderArtist, album: renderAlbum, radio: renderRadio, shelf: renderShelf, rated: renderRated, me: renderMe, downloads: renderDownloads, disliked: renderDisliked, settings: renderSettings, video: renderVideo, lyrics: renderLyrics };
+// ---------- 쇼츠 ----------
+// 노래 하이라이트: 지금 듣던 곳(없으면 30% 지점)부터 15~30초. 진짜 쇼츠: 검색 결과 중 60초 이하 영상
+const shortState = { list: [], i: 0, muted: false, kind: 'highlight', loaded: '', resume: null };
+function shortSeg(t) {
+  const secs = +t.seconds || 0;
+  const at = t.id === current()?.id ? curTime() : 0;
+  const start = at > 4 && (!secs || at < secs - 25) ? Math.max(0, Math.round(at) - 5) : Math.max(0, Math.min(30, Math.round((secs || 60) * .3)));
+  return { start, end: start + Math.min(30, Math.max(15, (secs || start + 30) - start)) };
+}
+function highlightList(t) {
+  const out = [];
+  for (const x of [t, ...Q.list.slice(Q.i + 1), ...Q.auto]) {
+    if (!x || !x.id || out.some(y => y.id === x.id)) continue;
+    out.push(slim(x));
+    if (out.length >= 12) break;
+  }
+  return out;
+}
+function openShorts(list, i = 0, kind = 'highlight') {
+  const out = [];
+  for (const t of list || []) if (t && t.id && !out.some(x => x.id === t.id)) out.push(slim(t));
+  if (!out.length) return toast('보여 줄 영상이 없어요');
+  shortState.list = out; shortState.i = Math.max(0, Math.min(out.length - 1, i)); shortState.kind = kind; shortState.loaded = '';
+  shortState.muted = store.volume === 0;
+  shortState.resume = current() ? { id: current().id, at: Math.max(0, Math.round(curTime() || 0)) } : null;
+  go({ name: 'shorts' });
+}
+function shortKey(t, seg) { return t.id + '|' + (seg ? seg.start + '-' + seg.end : 'full'); }
+function shortPlay() {
+  const t = shortState.list[shortState.i];
+  if (!t) return;
+  const seg = shortState.kind === 'highlight' ? shortSeg(t) : null, key = shortKey(t, seg);
+  if (shortState.loaded === key) return;
+  shortState.loaded = key;
+  try {
+    if (seg) player.loadVideoById({ videoId: t.id, startSeconds: seg.start, endSeconds: seg.end });
+    else player.loadVideoById(t.id);
+    if (shortState.muted) player.mute(); else { player.unMute(); player.setVolume(store.volume || 70); }
+  } catch (e) { toast('영상을 불러오지 못했어요'); }
+}
+function shortMove(d) {
+  if (!shortState.list.length) return;
+  shortState.i = (shortState.i + d + shortState.list.length) % shortState.list.length;
+  shortState.loaded = '';
+  renderMain();
+}
+function shortMute() {
+  shortState.muted = !shortState.muted;
+  try { shortState.muted ? player.mute() : (player.unMute(), player.setVolume(store.volume || 70)); } catch (e) {}
+  const b = $('[data-act="shortmute"]');
+  if (b) { b.innerHTML = ic(shortState.muted ? 'volume-down' : 'volume'); b.title = shortState.muted ? '소리 켜기' : '소리 끄기'; }
+}
+function closeShorts() {
+  const back = hist.list[hist.i - 1];
+  try { player.unMute(); player.setVolume(store.volume); } catch (e) {}
+  if (back && hist.i > 0) histGo(-1); else go({ name: 'video' });
+  lastRoute = route;
+  shortState.loaded = '';
+}
+function paintShortsUI(t) {
+  const ui = $('#short-ui'), seg = t && shortState.kind === 'highlight' ? shortSeg(t) : null;
+  if (!ui) return;
+  ui.hidden = !t;
+  if (!t) { ui.innerHTML = ''; return; }
+  const m = meta(t);
+  ui.innerHTML = `<div class="short-top"><div class="short-meta"><b>${esc(m.title)}</b><span>${esc(artistText(t))}</span></div><div class="short-btns"><button data-act="shortmute" title="${shortState.muted ? '소리 켜기' : '소리 끄기'}" aria-pressed="${shortState.muted}">${ic(shortState.muted ? 'volume-down' : 'volume')}</button><button data-act="shortclose" title="닫기">${ic('close')}</button></div></div>
+    <div class="short-bottom"><span class="short-kind">${shortState.i + 1} / ${shortState.list.length} · ${shortState.kind === 'highlight' ? `하이라이트 ${seg.start}~${seg.end}초` : '60초 이하'}</span><div class="short-nav"><button data-act="shortprev" title="이전">${ic('arrow-l')}</button><button data-act="shortnext" title="다음">${ic('arrow-r')}</button></div></div>`;
+  ui.className = 'short-ui';
+}
+function renderShorts(el) {
+  const t = shortState.list[shortState.i];
+  if (!t) { $('#short-ui').hidden = true; el.innerHTML = `<div class="pad short-empty"><div><h2>보여 줄 쇼츠가 없어요</h2><p class="m-hint">영상 검색에서 60초 이하 영상을 찾아보세요.</p><button class="pill" data-act="shortfind">쇼츠 찾기</button></div></div>`; return; }
+  el.innerHTML = `<div class="short-page"><div class="short-stage"><div id="short-slot"></div></div></div>`;
+  paintShortsUI(t);
+  setTimeout(shortPlay, 0);
+}
+
+const PAGES = { home: renderHome, search: renderSearch, vsearch: renderVSearch, liked: renderLiked, playlist: renderPlaylist, folder: renderFolder, artist: renderArtist, album: renderAlbum, radio: renderRadio, shelf: renderShelf, rated: renderRated, me: renderMe, downloads: renderDownloads, disliked: renderDisliked, settings: renderSettings, video: renderVideo, lyrics: renderLyrics, podcast: renderPodcast, shorts: renderShorts };
 let searchState = { q: '', results: [], loading: false, error: '' };
 let vsearchState = { q: '', results: [], loading: false, error: '' }, vsearchTimer = 0, vsearchSeq = 0;
 function renderMain() {
   const el = $('#main'), f = PAGES[route.name];
   $('#music').classList.toggle('big', route.name === 'lyrics');
   if (fsOpen && route.name !== 'lyrics') { fsBack = false; openFs(false); }
+  const sui = $('#short-ui');
+  if (sui) { sui.hidden = route.name !== 'shorts'; if (route.name !== 'shorts') sui.innerHTML = ''; }
   if (f) f(el, route);
   paintSel();
   onMainScroll();
@@ -4186,6 +4713,7 @@ function showMenu(anchor, key, i) {
     ${mi('m-next', 'next', '다음에 재생')}
     ${mi('m-dislike', 'thumb-down-o', isDisliked(menuTrack.id, menuKind) ? '싫어요 취소' : '싫어요')}
     ${menuKind === 'video' ? '' : `<hr><div class="m-rate"><span>내 별점</span>${starButtons(menuTrack.id, 'm-rate')}${ratingOf(menuTrack.id) ? '<button class="m-rate-clear" data-act="m-rateclear">지우기</button>' : ''}</div>${mi('m-note', 'edit', store.ratings[menuTrack.id]?.note ? '한 줄 감상 고치기' : '한 줄 감상 쓰기')}${mi('m-snooze', 'moon', isSnoozed(menuTrack.id) ? '30일 스누즈 풀기' : '30일 동안 추천에서 빼기')}`}
+    ${menuKind === 'music' ? mi('m-shorts', 'video', '노래 하이라이트 쇼츠') : ''}
     ${many ? '' : `<hr>${mi('m-radio', 'radio', '음악 라디오 보러가기')}${artistsOf(menuTrack).length > 1 ? `<button data-act="m-artist" data-sub="1">${ic('person')}<span>아티스트로 이동하기</span>${ic('chev-r')}</button>` : artistsOf(menuTrack).length ? mi('m-artist', 'person', '아티스트로 이동하기') : ''}${store.albums[menuTrack.id]?.id ? mi('m-album', 'note', '앨범으로 이동하기') : ''}${mi('m-share', 'link', '곡 링크 복사')}`}
     <hr>${DL_ITEMS}${key === 'now' ? `<hr>${mi('sleepmenu', 'moon', '수면 타이머')}${mi('speedmenu', 'speed', '재생 속도')}` : ''}`;
   placeMenu(anchor);
@@ -4265,7 +4793,11 @@ document.addEventListener('mouseover', e => {
 
 // 창
 const modalEl = $('#m-modal');
-function openModal(html) { modalEl.innerHTML = `<div class="m-dlg">${html}</div>`; modalEl.hidden = false; }
+function openModal(html) {
+  modalEl.innerHTML = `<div class="m-dlg">${html}</div>`;
+  modalEl.hidden = false;
+  setTimeout(() => modalEl.querySelector('input:not([type=file]), textarea, button')?.focus(), 0);
+}
 function closeModal() { modalEl.hidden = true; modalEl.innerHTML = ''; pendingCover = null; }
 let pendingCover = null;
 let pendingSharedPlaylist = null, pendingPlaylistShareUrl = '';
@@ -4273,8 +4805,8 @@ function editPlaylist(p) {
   pendingCover = null;
   openModal(`<h3>세부 정보 수정<button data-act="modalclose" title="닫기">${ic('close')}</button></h3>
     <form data-form="pledit" data-id="${p.id}"><div class="m-edit"><label class="cov" title="사진 선택">${plArt(p, 'pic')}<span class="ovl">사진 선택</span><span class="cov-edit">${ic('edit')}</span><input type="file" accept="image/*" data-plcover hidden></label>
-    <div><input type="text" name="name" maxlength="100" value="${esc(p.name)}" placeholder="이름 추가" autocomplete="off" spellcheck="false"><textarea name="desc" maxlength="300" placeholder="설명 추가 (선택 사항)" spellcheck="false">${esc(p.desc || '')}</textarea></div></div>
-    <div class="m-btns"><button type="submit" class="go">저장하기</button></div><p class="m-note">사진은 이 브라우저에만 저장돼요.</p></form>`);
+    <div><label class="m-lab" for="pl-name">이름</label><input id="pl-name" type="text" name="name" maxlength="100" value="${esc(p.name)}" placeholder="이름 추가" autocomplete="off" spellcheck="false"><label class="m-lab" for="pl-desc">설명</label><textarea id="pl-desc" name="desc" maxlength="300" placeholder="설명 추가 (선택 사항)" spellcheck="false">${esc(p.desc || '')}</textarea></div></div>
+    <div class="m-btns"><button type="button" class="no" data-act="modalclose">취소</button><button type="submit" class="go">저장하기</button></div><p class="m-note">사진은 이 브라우저에만 저장돼요.</p></form>`);
   setTimeout(() => modalEl.querySelector('[name="name"]')?.select(), 0);
 }
 // Spotify 공개 플레이리스트 가져오기: embed 페이지에서 읽은 곡을 유튜브에서 찾아 내 플레이리스트로 만든다
@@ -4352,13 +4884,13 @@ async function importSpotify(form) {
 }
 function editFolder(f) {
   openModal(`<h3>폴더 이름<button data-act="modalclose" title="닫기">${ic('close')}</button></h3>
-    <form data-form="folderedit" data-id="${f.id}"><div class="m-edit" style="display:block"><input type="text" name="name" maxlength="100" value="${esc(f.name)}" autocomplete="off" spellcheck="false"></div><div class="m-btns"><button type="submit" class="go">저장하기</button></div></form>`);
+    <form data-form="folderedit" data-id="${f.id}"><div class="m-edit" style="display:block"><label class="m-lab" for="fd-name">폴더 이름</label><input id="fd-name" type="text" name="name" maxlength="100" value="${esc(f.name)}" autocomplete="off" spellcheck="false"></div><div class="m-btns"><button type="button" class="no" data-act="modalclose">취소</button><button type="submit" class="go">저장하기</button></div></form>`);
   setTimeout(() => modalEl.querySelector('[name="name"]')?.select(), 0);
 }
 // 이름은 문서 댓글·친구 활동에 쓰는 이름과 같다
 function editName() {
   openModal(`<h3>이름 바꾸기<button data-act="modalclose" title="닫기">${ic('close')}</button></h3><p>친구에게 보이는 이름이에요. 문서 댓글에도 같은 이름이 나와요.</p>
-    <form data-form="myname"><div class="m-edit" style="display:block"><input type="text" name="name" maxlength="20" value="${esc(chatName())}" autocomplete="off" spellcheck="false" placeholder="이름"></div><div class="m-btns"><button type="submit" class="go">저장하기</button></div></form>`);
+    <form data-form="myname"><div class="m-edit" style="display:block"><label class="m-lab" for="my-name">이름</label><input id="my-name" type="text" name="name" maxlength="20" value="${esc(chatName())}" autocomplete="off" spellcheck="false" placeholder="이름"></div><div class="m-btns"><button type="button" class="no" data-act="modalclose">취소</button><button type="submit" class="go">저장하기</button></div></form>`);
   setTimeout(() => modalEl.querySelector('[name="name"]')?.select(), 0);
 }
 function confirmModal(title, text, act, id) {
@@ -4381,6 +4913,20 @@ function toast(msg) {
   t.textContent = msg; t.hidden = false;
   clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 1800);
 }
+// 새 판 알림: 서버가 모든 답에 다는 x-sm-build를 읽어 마지막으로 본 판과 비교한다.
+// 첫 방문에는 조용히 현재 판을 기억하고, 판이 바뀐 뒤에만 오른쪽 아래에 한 번 띄운다.
+var newBuildTag = '';
+function checkNewBuild() {
+  fetch('/login/ping', { method: 'POST', credentials: 'same-origin', cache: 'no-store' }).then(r => {
+    const tag = r && r.ok ? r.headers.get('x-sm-build') : '';
+    if (!tag) return;
+    if (!store.seenBuild) { store.seenBuild = tag; save(); return; }
+    if (store.seenBuild === tag) return;
+    newBuildTag = tag;
+    if (!quickOpen) $('#sm-new').hidden = false;
+  }).catch(() => {});
+}
+setTimeout(checkNewBuild, 1200);
 
 // ---------- 다운로드 (이 컴퓨터의 다운로드 서버가 변환) ----------
 const DL_OFF = '다운로드는 이 컴퓨터에서만 돼요 (다운로드 서버가 꺼져 있어요)';
@@ -4622,6 +5168,8 @@ function ctxOf(key) {
   if (key.startsWith('ar:')) return { key, name: key.slice(3), route: { name: 'artist', id: key.slice(3) } };
   if (key.startsWith('al:')) return { key, name: albumTitle(albumShown.get(key.slice(3))?.album?.n) || '앨범', route: { name: 'album', id: key.slice(3) } };
   if (key.startsWith('radio:')) return { key, name: route.label || `${route.title || '곡'} 라디오`, route: { ...route } };
+  if (key.startsWith('mv:')) return { key, name: '뮤직비디오' };
+  if (key === 'today') return { key, name: '오늘의 추천' };
   if (key === 'search') return { key, name: '검색 결과' };
   if (key === 'vsearch') return { key, name: '영상 검색 결과', route: { name: 'vsearch' } };
   return { key, name: '' };
@@ -4849,6 +5397,57 @@ function proxyOrigin() {
   return '';
 }
 function proxyNote(html) { const n = $('#d-proxy-note'); if (n) n.innerHTML = html; }
+// 코드 실행: 붙여넣은 코드를 data: 문서로 만들어 sandbox(allow-scripts) 안에서만 돌린다.
+// 같은 출처가 아니라서 부모 앱의 쿠키·localStorage·DOM에 닿지 못한다
+function openCode() { const b = $('#d-code'); if (b) { b.hidden = false; $('#code-in')?.focus(); } }
+function ensureCodeFrame() {
+  let f = $('#code-out');
+  const box = $('#code-out-wrap');
+  if (!box) return null;
+  if (!f) {
+    f = document.createElement('iframe');
+    f.id = 'code-out'; f.title = '코드 실행 결과';
+    f.setAttribute('sandbox', 'allow-scripts'); f.referrerPolicy = 'no-referrer';
+    f.addEventListener('load', () => {
+      if (!f.src || f.src.endsWith('about:blank')) return;
+      f.dataset.ready = '1';
+      if (f.dataset.pending && f.contentWindow) f.contentWindow.postMessage({ type: 'sm-run', html: f.dataset.pending }, '*');
+    });
+    box.appendChild(f);
+  }
+  return f;
+}
+function closeCode() {
+  const b = $('#d-code'), f = $('#code-out');
+  if (f) { f.src = 'about:blank'; f.dataset.ready = ''; f.dataset.pending = ''; }
+  if (b) b.hidden = true;
+}
+function codeHtml(raw, name = '') {
+  const s = String(raw || '');
+  if (/<html[\s>]/i.test(s) || /<!doctype/i.test(s)) return s;
+  const ext = String(name).split('.').pop().toLowerCase();
+  if (ext === 'css') return `<!doctype html><meta charset="utf-8"><style>${s}</style><p>CSS를 적용한 미리보기예요.</p>`;
+  if (ext === 'js') return `<!doctype html><meta charset="utf-8"><pre id="out"></pre><script>${s}<\/script>`;
+  return `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${s}`;
+}
+function runCode() {
+  const i = $('#code-in'), f = ensureCodeFrame();
+  if (!f || !i) return;
+  const html = codeHtml(i.value);
+  f.dataset.pending = html;
+  if (f.dataset.ready && f.contentWindow) f.contentWindow.postMessage({ type: 'sm-run', html }, '*');
+  else f.src = '/runner';
+}
+function codeFile(file) {
+  if (!file) return;
+  if (file.size > 2 * 1024 * 1024) return toast('파일이 너무 커요 (2MB까지)');
+  const r = new FileReader();
+  r.onload = () => { const i = $('#code-in'); if (!i) return; i.value = codeHtml(String(r.result || ''), file.name); runCode(); };
+  r.onerror = () => toast('파일을 읽지 못했어요');
+  r.readAsText(file);
+}
+$('#code-file')?.addEventListener('change', e => { codeFile(e.target.files?.[0]); e.target.value = ''; });
+$('#code-in')?.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); runCode(); } });
 function proxyStop() {
   clearInterval(proxy.timer); proxy.timer = 0;
   clearTimeout(proxy.slow); proxy.slow = 0;
@@ -4976,6 +5575,10 @@ document.addEventListener('click', e => {
       if (el.dataset.route === 'search') { $('#m-q').focus(); $('#m-q').select(); } // 뒤로 가기나 영상 닫기로 돌아올 때는 키를 뺏지 않는다
       break;
     case 'goctx': if (Q.ctx?.route) go(Q.ctx.route); break;
+    case 'podopen': podOpen(id); break;
+    case 'podretry': if (pod.url) podOpen(pod.url); break;
+    case 'poddel': { const n = store.podFeeds.findIndex(f => f.url === id); if (n >= 0) store.podFeeds.splice(n, 1); if (pod.url === id) { pod.url = ''; pod.error = ''; } save(); renderMain(); break; }
+    case 'podplay': podPlay(el.dataset.url, id, +el.dataset.secs || 0); break;
     case 'histback': histGo(-1); break;
     case 'histfwd': histGo(1); break;
     case 'dl-retry': { const d = downloads.find(x => x.key === +el.dataset.key); if (d) downloadTrack(d.t, d.fmt, d); break; }
@@ -5119,6 +5722,7 @@ document.addEventListener('click', e => {
     case 'modalclose': closeModal(); break;
     case 'follow': toggleFollow(id); hideMenu(); break;
     case 'armore': showArtistMenu(el, id); break;
+    case 'unblockartist': store.noArtist = store.noArtist.filter(n => n !== id); save(); renderMain(); toast('다시 추천에 넣을게요'); break;
     case 'ar-block': {
       const on = store.noArtist.includes(id);
       store.noArtist = on ? store.noArtist.filter(n => n !== id) : [...store.noArtist, id];
@@ -5137,6 +5741,15 @@ document.addEventListener('click', e => {
     case 'nowtitle': if (Q.ctx?.route) go(Q.ctx.route); break;
     case 'homechip': homeTab = id; renderMain(); break;
     case 'searchchip': searchTab = id; renderMain(); break;
+    case 'searchfix': { const q = el.dataset.q; $('#m-q').value = q; syncClear(); rememberSearch(q); runSearch(q); break; }
+    case 'm-shorts': { const t = menuTrack; hideMenu(); openShorts(highlightList(t), 0, 'highlight'); break; }
+    case 'shortscur': { const t = current(); if (t) openShorts(highlightList(t), 0, 'highlight'); break; }
+    case 'shortfeed': { const l = lists.vshort || []; openShorts(l, 0, 'feed'); break; }
+    case 'shortfind': { const q = '쇼츠'; $('#m-vq').value = q; syncVClear(); runVSearch(q); break; }
+    case 'shortnext': shortMove(1); break;
+    case 'shortprev': shortMove(-1); break;
+    case 'shortmute': shortMute(); break;
+    case 'shortclose': closeShorts(); break;
     case 'browse': { const q = el.dataset.q; $('#m-q').value = q; syncClear(); rememberSearch(q); runSearch(q); break; }
     case 'recentq': { const q = store.searches[i]; $('#m-q').value = q; syncClear(); runSearch(q); break; }
     case 'recentdel': store.searches.splice(i, 1); save(); renderMain(); break;
@@ -5204,7 +5817,7 @@ document.addEventListener('click', e => {
       placeMenu(at); break;
     }
     case 'speedset': setSpeed(+id); hideMenu(); break;
-    case 'jump': jumpTo(i); break;
+    case 'jump': jumpTo(i); if (quickOpen) renderQuickActs($('#q-input').value); break;
     case 'recscopy': {
       const text = recsSummary(store.autoLog, store.daily, store.dayStats, dayKey(Date.now()));
       navigator.clipboard.writeText(text).then(() => toast('복사했어요'), () => toast('복사하지 못했어요'));
@@ -5225,12 +5838,12 @@ document.addEventListener('click', e => {
       if (Q.base) { const k = Q.base.indexOf(gone); if (k >= 0) Q.base.splice(k, 1); } // 셔플을 꺼도 다시 안 나오게
       if (i < Q.i) Q.i--;
       else if (i <= Q.i + Q.user) Q.user = Math.max(0, Q.user - 1);
-      renderQueue(); break;
+      renderQueue(); if (quickOpen) renderQuickActs($('#q-input').value); break;
     }
     case 'clearqueue': {
       const gone = Q.list.splice(Q.i + 1, Q.user);
       if (Q.base) Q.base = Q.base.filter(t => !gone.includes(t));
-      Q.user = 0; renderQueue(); break;
+      Q.user = 0; renderQueue(); if (quickOpen) renderQuickActs($('#q-input').value); break;
     }
     case 'friendplay': { const f = chat.friends.find(x => x.name === id); if (f?.np) setQueue([npTrack(f.np)], 0, autoplayOn() ? 'search' : 'list', { key: 'friend', name: `${f.name}님이 듣는 곡` }); break; }
     case 'along': toggleAlong(id); break;
@@ -5250,9 +5863,15 @@ document.addEventListener('click', e => {
     case 'video': go(route.name === 'video' ? lastRoute : { name: 'video' }); break;
     case 'quickclose': toggleQuick(false); break;
     case 'quickview': setQuickView(el.dataset.view); break;
+    case 'qplaypl': { const p = plById(id); if (p) quickPlay(p.tracks, ctxOfPl(p)); break; }
+    case 'qplayrecent': { const t = store.recent[+i]; if (t) quickPlay([t], { key: 'recent', name: '최근 들은 곡' }); break; }
+    case 'qadd': { const t = lists.quick?.[+i]; if (t) addToQueue(t); break; }
+    case 'qmove': { moveInQueue(+i, +i + (+el.dataset.dir || 0)); if (quickOpen) renderQuickActs($('#q-input').value); break; }
+    case 'newshow': if (newBuildTag) { store.seenBuild = newBuildTag; save(); } $('#sm-new').hidden = true; showLog(); break;
+    case 'newhide': if (newBuildTag) { store.seenBuild = newBuildTag; save(); } $('#sm-new').hidden = true; break;
     case 'qact': quickShown[+el.dataset.i]?.run(); break;
     case 'quicklyrics': toggleQuickLyrics(); break;
-    case 'quickshuffle': cycleShuffle(); if (quickSettingsOpen) renderQuickSettings(); break;
+    case 'quickshuffle': cycleShuffle(); if (quickSettingsOpen) renderQuickSettings(); else if (quickOpen) renderQuickActs($('#q-input').value); break;
     case 'quickfullsettings': toggleQuick(false); setMode('music'); go({ name: 'settings' }); break;
     case 'export': {
       const blob = new Blob([JSON.stringify({ liked: store.liked, playlists: store.playlists, folders: store.folders, following: store.following, pins: store.pins, disliked: store.disliked, video: { liked: store.video.liked, disliked: store.video.disliked } }, null, 2)], { type: 'application/json' });
@@ -5412,7 +6031,11 @@ document.addEventListener('pointerdown', e => {
   const end = () => { h.removeEventListener('pointermove', move); h.removeEventListener('pointerup', end); h.removeEventListener('pointercancel', end); save(); };
   h.addEventListener('pointermove', move); h.addEventListener('pointerup', end); h.addEventListener('pointercancel', end);
 });
-addEventListener('resize', () => { if (mode === 'music') applyWidths(); });
+addEventListener('resize', () => {
+  if (mode !== 'music') return;
+  if (innerWidth <= 1000 && store.panel) closePanel();
+  applyWidths();
+});
 $('#main').addEventListener('scroll', onMainScroll, { passive: true });
 new ResizeObserver(() => { if (videoOpen()) placePlayer(); }).observe($('#main'));
 // 큰 표지가 없으면(120px짜리 빈 그림이 온다) 작은 표지로
@@ -5566,6 +6189,8 @@ document.addEventListener('submit', async e => {
     importSpotify(f);
   }
   if (form === 'lyricfind') { const q = f.elements.q.value.trim(); if (q) findLyricChoices(q); }
+  if (form === 'podadd') { const u = f.elements.url.value.trim(); if (u) { f.reset(); podAdd(u); } }
+  if (form === 'podsearch') { const q = f.elements.q.value.trim(); if (q) podSearch(q); }
   if (form === 'plfind') {
     const id = f.dataset.id, fd = finderOf(id), q = f.querySelector('input').value;
     Object.assign(fd, { q, results: [], loading: true, error: '' });
@@ -5589,6 +6214,14 @@ document.addEventListener('submit', async e => {
 });
 document.addEventListener('input', e => {
   const t = e.target;
+  if (t.matches('[data-recw]')) {
+    const k = t.dataset.recw;
+    store.recWeights = { ...(store.recWeights || {}), [k]: +t.value };
+    save();
+    const v = $(`[data-recw-v="${k}"]`);
+    if (v) v.textContent = t.value;
+    return;
+  }
   if (t.matches('[data-quick-volume]')) {
     setVolume(+t.value);
     const label = $('#q-volume-label');
@@ -5814,6 +6447,10 @@ function renderLyrics(el) {
     fetchLyrics(t).then(d => { if (lyr.key === key) { lyr.data = d; if (route.name === 'lyrics' && bigTab() === 'lyrics') renderMain(); } });
   }
   const d = lyr.data, m = meta(t);
+  // 곡 화면에서도 앨범 평점을 보여 준다. 앨범을 아직 못 찾았으면 있는 척하지 않고 비워 둔다
+  const alb = store.albums[t.id], ppl = alb?.id ? peopleRating({ ...alb, a: m.artist }) : null;
+  const rhy = alb?.id ? `http://m.rhythmer.net/src/search.php?q=${encodeURIComponent(`${m.artist} ${alb.n}`)}` : '';
+  const rateLine = ppl?.count ? `<div class="lyr-rate"><span title="Discogs 사람들 평점 · ${ppl.count}명">사람들 <b>${peopleStars(ppl.avg)}</b> ${ppl.avg.toFixed(1)} · ${ppl.count}명</span><a href="${rhy}" target="_blank" rel="noopener noreferrer">리드머 리뷰</a></div>` : '';
   // Spotify식 큰 가사: 왼쪽에 앨범 표지를 붙여 두고 오른쪽 가사가 따라간다.
   // 배경은 같은 표지를 크게 흐리게 깔고 앨범 색을 더해, 흰 글씨만 뜨던 예전 화면과 달리 곡마다 색이 달라진다
   const stage = (body, o = {}) => {
@@ -5824,7 +6461,7 @@ function renderLyrics(el) {
       <div class="lyr-inner">
         <aside class="lyr-hero">
           <img class="lyr-cover" src="${esc(thumbBig(t.id))}" data-big="${esc(t.id)}" alt="">
-          <div class="lyr-meta"><b>${esc(m.title)}</b><span>${esc(m.artist)}</span></div>
+          <div class="lyr-meta"><b>${esc(m.title)}</b><span>${esc(m.artist)}</span>${rateLine}</div>
           ${tools ? `<div class="lyr-tools">${tools}</div>` : ''}
         </aside>
         <div class="lyr-lines">${body}</div>
@@ -5971,6 +6608,21 @@ function renderQuickSnooze() {
 }
 const QUICK_LINKS = ['웹 프록시', '단축키', '업데이트 내역'];
 let quickShown = [];
+// 문서 화면에서 빠른 메뉴만으로 음악을 고른다. 음악 화면으로 나가지 않는다(위장 유지)
+function quickPlay(list, ctx) {
+  if (!list || !list.length) return toast('재생할 곡이 없어요');
+  playList(list, ctx);
+  if (mode !== 'doc') setMode('doc');
+}
+function quickRowsHtml() {
+  const pls = store.playlists.slice(0, 5);
+  const up = Q.list.slice(Q.i + 1, Q.i + 6).map((t, k) => ({ t, k: Q.i + 1 + k }));
+  const rec = store.recent.slice(0, 4);
+  const title = t => `<span class="t">${esc(meta(t).title)}</span><span class="d">${esc(artistText(t))}</span>`;
+  return `<li class="q-block"><div class="q-sec"><b>내 플레이리스트</b></div><div class="q-rows">${pls.length ? pls.map(p => `<div class="q-row"><button type="button" class="q-row-main" data-act="qplaypl" data-id="${p.id}" title="${esc(p.name)} 재생"><span class="t">${esc(p.name)}</span><span class="d">${p.tracks.length}곡</span></button></div>`).join('') : '<p class="q-none">플레이리스트가 없어요</p>'}</div></li>
+    <li class="q-block"><div class="q-sec"><b>대기열</b>${Q.list.length ? `<button type="button" data-act="quickshuffle">셔플 ${store.shuffle ? (store.smart ? '스마트' : '켬') : '끔'}</button>` : ''}</div><div class="q-rows">${up.length ? up.map(({ t, k }) => `<div class="q-row"><button type="button" class="q-row-main" data-act="jump" data-i="${k}" title="${esc(meta(t).title)}">${title(t)}</button><button type="button" class="q-row-act" data-act="qmove" data-i="${k}" data-dir="-1" title="위로" aria-label="위로">↑</button><button type="button" class="q-row-act" data-act="qmove" data-i="${k}" data-dir="1" title="아래로" aria-label="아래로">↓</button><button type="button" class="q-row-act" data-act="unqueue" data-i="${k}" title="빼기" aria-label="빼기">✕</button></div>`).join('') : '<p class="q-none">다음에 재생할 곡이 없어요</p>'}</div></li>
+    <li class="q-block"><div class="q-sec"><b>최근 들은 곡</b></div><div class="q-rows">${rec.length ? rec.map((t, k) => `<div class="q-row"><button type="button" class="q-row-main" data-act="qplayrecent" data-i="${k}" title="${esc(meta(t).title)}">${title(t)}</button></div>`).join('') : '<p class="q-none">아직 들은 곡이 없어요</p>'}</div></li>`;
+}
 function renderQuickActs(q = '') {
   const s = q.trim().toLowerCase(), ul = $('#q-results');
   if (!s) {
@@ -5980,7 +6632,7 @@ function renderQuickActs(q = '') {
     const play = (a, i) => `<button type="button" data-act="qact" data-i="${i}" title="${esc(a.label)}" aria-label="${esc(a.label)}"><svg class="mi" aria-hidden="true"><use href="#${esc(a.icon)}"/></svg></button>`;
     ul.innerHTML = `<li class="q-block"><div class="q-cards">${cards.map(card).join('')}</div></li>
       <li class="q-block"><div class="q-trans">${trans.map((a, k) => play(a, cards.length + k)).join('')}</div></li>
-      <li class="q-block"><div class="q-links">${links.map((a, k) => `<button type="button" data-act="qact" data-i="${cards.length + trans.length + k}">${esc(a.label)}</button>`).join('<span>·</span>')}</div></li>`;
+      <li class="q-block"><div class="q-links">${links.map((a, k) => `<button type="button" data-act="qact" data-i="${cards.length + trans.length + k}">${esc(a.label)}</button>`).join('<span>·</span>')}</div></li>${quickRowsHtml()}`;
     renderQuickSnooze();
     return;
   }
@@ -6145,7 +6797,7 @@ $('#q-input').addEventListener('keydown', async e => {
   if (seq !== quickSeq) return;
   quickResults = res;
   lists.quick = quickResults;
-  ul.innerHTML = !res.length ? '<li>찾는 곡이 없어요</li>' : quickResults.slice(0, 10).map((t, i) => `<li data-act="play" data-list="quick" data-i="${i}"><span class="t">${esc(t.title)}</span><span class="d">${esc(t.duration)}</span><button data-act="qdl" data-i="${i}" title="MP3/MP4로 받기">${ic('download')}</button></li>`).join('') || '<li>결과가 없어요</li>';
+  ul.innerHTML = !res.length ? '<li>찾는 곡이 없어요</li>' : quickResults.slice(0, 10).map((t, i) => `<li data-act="play" data-list="quick" data-i="${i}"><span class="t">${esc(t.title)}</span><span class="d">${esc(t.duration)}</span><button data-act="qadd" data-i="${i}" title="대기열에 추가">${ic('add')}</button><button data-act="qdl" data-i="${i}" title="MP3/MP4로 받기">${ic('download')}</button></li>`).join('') || '<li>결과가 없어요</li>';
 });
 
 // ---------- Esc: 가장 앞에 뜬 창부터 하나씩 닫기 (Alt 조작판의 '닫기/뒤로' 버튼도 이걸 쓴다) ----------
@@ -6224,15 +6876,20 @@ function apAt(label) {
     const i = ALT_PAD[g][1].findIndex(it => it[1] === label);
     if (i >= 0) return { g, i };
   }
-  return { g: 0, i: 0 };
+  console.warn('ALT_PAD에 없는 이름:', label);
+  return null;
 }
 function buildAltPad() {
   const card = label => {
-    const p = apAt(label), [icon, name, desc] = ALT_PAD[p.g][1][p.i];
+    const p = apAt(label);
+    if (!p) return '';
+    const [icon, name, desc] = ALT_PAD[p.g][1][p.i];
     return `<button type="button" class="ap-c" data-g="${p.g}" data-i="${p.i}" title="${esc(name)} — ${esc(desc)}"><svg class="ap-i" aria-hidden="true"><use href="#${esc(icon)}"/></svg><span>${esc(name)}</span></button>`;
   };
   const move = (label, text, cls = '') => {
-    const p = apAt(label), [icon, name, desc] = ALT_PAD[p.g][1][p.i];
+    const p = apAt(label);
+    if (!p) return '';
+    const [icon, name, desc] = ALT_PAD[p.g][1][p.i];
     return `<button type="button" class="${cls}" data-g="${p.g}" data-i="${p.i}" title="${esc(name)} — ${esc(desc)}"><svg aria-hidden="true"><use href="#${esc(icon)}"/></svg><span>${esc(text)}</span></button>`;
   };
   const danger = apAt('긴급 탈출');
@@ -6240,7 +6897,7 @@ function buildAltPad() {
     <div class="ap-body">
       <div class="ap-transport">${move('이전 곡', '이전')}${move('재생 / 일시정지', '재생', 'main ap-main')}${move('다음 곡', '다음')}</div>
       <div class="ap-cards">${ALT_CARDS.map(card).join('')}</div>
-      <div class="ap-foot"><button type="button" class="ap-all-btn" data-apall>모든 조작 ${ALT_COUNT}개 보기</button><button type="button" class="ap-danger" data-g="${danger.g}" data-i="${danger.i}">긴급 탈출</button></div>
+      <div class="ap-foot"><button type="button" class="ap-all-btn" data-apall>모든 조작 ${ALT_COUNT}개 보기</button>${danger ? `<button type="button" class="ap-danger" data-g="${danger.g}" data-i="${danger.i}">긴급 탈출</button>` : ''}</div>
       <div class="ap-all" hidden><div class="ap-groups">${ALT_PAD.map(([title, items], gi) => `<div class="ap-g"><h5>${esc(title)}</h5>${items.map(([icon, label, desc, keys], i) =>
         `<button type="button" class="ap-b${label === '긴급 탈출' ? ' danger' : ''}" data-g="${gi}" data-i="${i}" title="${esc(label)} — ${esc(desc)}"><svg class="ap-i" aria-hidden="true"><use href="#${esc(icon)}"/></svg><span class="ap-n">${esc(label)}</span><span class="kbd">${keys.map(k => `<kbd>${esc(k)}</kbd>`).join('')}</span></button>`).join('')}</div>`).join('')}</div>
     </div>
@@ -6261,7 +6918,11 @@ function toggleAltAll(force) {
   box.hidden = !open;
   btn.textContent = open ? '모든 조작 접기' : `모든 조작 ${ALT_COUNT}개 보기`;
 }
-function showAltPad() { if (!altPad.innerHTML) buildAltPad(); else syncAltPad(); altPad.hidden = false; placeAltPad(); }
+function showAltPad() {
+  if (!altPad.innerHTML) buildAltPad(); else syncAltPad();
+  altPad.hidden = false; placeAltPad();
+  setTimeout(() => altPad.querySelector('.ap-c, .ap-main, .ap-x')?.focus(), 0);
+}
 function hideAltPad() { altPad.hidden = true; }
 function toggleAltPad() { if (altPad.hidden) showAltPad(); else hideAltPad(); }
 // 열어 둔 판은 제목을 끌어 옮기고 오른쪽 아래 손잡이로 크기를 바꾼다. 바꾼 자리는 다음에도 그대로 쓴다
@@ -6339,6 +7000,13 @@ function onKey(e) {
   const isSlash = e.code === 'Slash' || e.key === '/';
   const isM = e.code === 'KeyM' || e.key === 'm' || e.key === 'M' || e.key === 'ㅡ';
   const typing = (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && e.target.type !== 'range') || e.target.isContentEditable;
+  // 쇼츠 화면: 위아래(또는 좌우)로 넘기고, M으로 소리를 끈다
+  if (route.name === 'shorts' && !typing && !e.altKey && !e.ctrlKey && !e.metaKey) {
+    if (e.key === 'Escape') { e.preventDefault(); closeShorts(); return; }
+    if (e.code === 'ArrowDown' || e.code === 'ArrowRight') { e.preventDefault(); shortMove(1); return; }
+    if (e.code === 'ArrowUp' || e.code === 'ArrowLeft') { e.preventDefault(); shortMove(-1); return; }
+    if (e.code === 'KeyM') { e.preventDefault(); shortMute(); return; }
+  }
   // 초점이 곡 줄이나 카드에 있을 때: 키보드만으로 곡을 고른다
   const keyRow = !typing && document.activeElement?.closest?.('#main .trk[data-row]');
   if (keyRow && !e.altKey && !e.ctrlKey && !e.metaKey) {
@@ -6366,6 +7034,7 @@ function onKey(e) {
     if (e.code === 'KeyZ') { e.preventDefault(); const t = current(); if (!t) { toast('틀고 있는 곡이 없어요'); return; } toggleSnooze(t); toast(isSnoozed(t.id) ? '30일 동안 추천에서 뺐어요' : '다시 추천에 나와요'); renderQuickNow(); return; }
   }
   if (e.key === 'Escape') {
+    if (!$('#d-code').hidden) { e.preventDefault(); closeCode(); return; }
     if (!$('#m-sug').hidden) e.preventDefault();
     if (!altPad.hidden) { hideAltPad(); return; }   // 열어 둔 조작판이 있으면 그것부터 닫는다
     escBack();
@@ -6406,6 +7075,15 @@ function onKey(e) {
   }
 }
 window.addEventListener('keydown', onKey, true);
+// 쇼츠는 손가락으로 위아래로 넘긴다 (마우스만 있으면 화면의 화살표 버튼)
+let shortTouchY = 0;
+$('#main').addEventListener('touchstart', e => { if (route.name === 'shorts' && e.touches[0]) shortTouchY = e.touches[0].clientY; }, { passive: true });
+$('#main').addEventListener('touchend', e => {
+  if (route.name !== 'shorts' || !shortTouchY) return;
+  const y = e.changedTouches[0]?.clientY || 0, d = shortTouchY - y;
+  shortTouchY = 0;
+  if (Math.abs(d) > 40) shortMove(d > 0 ? 1 : -1);
+}, { passive: true });
 
 // ---------- 친구 채팅 (문서의 '댓글' 창, 오른쪽 위 접속 표시) ----------
 const chatEl = $('#d-chat'), chatList = $('#d-chat .dc-list'), chatDot = $('.d-right [data-doc="chat"] .d-dot');
