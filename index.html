@@ -41,7 +41,15 @@
   .d-rb:hover { background: rgba(68,71,70,.08); }
   .d-meet { display: flex; align-items: center; height: 36px; padding: 0 6px 0 10px; border-radius: 18px; }
   .d-meet:hover { background: rgba(68,71,70,.08); }
-  .d-share { display: flex; align-items: center; gap: 8px; background: #c2e7ff; color: #001d35; border-radius: 24px; height: 40px; padding: 0 24px 0 16px; font-size: 14px; font-weight: 500; margin: 0 6px; }
+  .d-share { display: flex; align-items: center; gap: 8px; background: #c2e7ff; color: #001d35; border: 0; border-radius: 24px; height: 40px; padding: 0 24px 0 16px; font: inherit; font-size: 14px; font-weight: 500; margin: 0 6px; cursor: pointer; }
+  .sd-wrap { position: relative; max-height: 46vh; overflow: auto; margin: 10px 0; border: 1px solid #dadce0; border-radius: 12px; background: #fff; }
+  .shared-doc { padding: 16px 20px; font-size: 14px; line-height: 1.65; color: #1f1f1f; }
+  .shared-doc h1 { font-size: 24px; } .shared-doc h2 { font-size: 18px; } .shared-doc a { color: #0b57d0; text-decoration: underline; }
+  #sd-paint { position: absolute; left: 0; top: 0; cursor: crosshair; touch-action: none; z-index: 2; }
+  .sd-game { margin: 10px 0; padding: 12px; border-radius: 12px; background: #f1f3f4; }
+  .sd-game .sd-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+  .sd-game .sd-row button { height: 32px; padding: 0 12px; border-radius: 16px; border: 1px solid #c4c7c5; background: #fff; font: inherit; font-size: 13px; cursor: pointer; }
+  .sd-game .sd-row button:hover { background: #e8f0fe; }
   .d-share:hover { box-shadow: 0 1px 2px rgba(0,0,0,.3), 0 1px 3px 1px rgba(0,0,0,.15); }
   .d-avatar { width: 32px; height: 32px; border-radius: 50%; background: #7b5ea7; color: #fff; display: grid; place-items: center; font-size: 14px; margin-left: 4px; }
   .d-tools { display: flex; align-items: center; gap: 1px; background: #edf2fa; margin: 6px 8px 0; border-radius: 24px; height: 40px; padding: 0 8px; font-size: 14px; color: #444746; flex: none; overflow: hidden; }
@@ -60,6 +68,11 @@
   .d-tb.on { background: #d3e3fd; }
   .d-chatbtn { position: relative; color: inherit; }
   .d-dot { position: absolute; top: 8px; right: 8px; width: 8px; height: 8px; border-radius: 50%; background: #0b57d0; }
+  .dc-tabs { display: flex; gap: 4px; padding: 7px 10px; overflow-x: auto; border-bottom: 1px solid #e3e3e3; scrollbar-width: thin; }
+  .dc-tab { flex: none; display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 9px; border-radius: 14px; color: #444746; font: inherit; font-size: 12px; white-space: nowrap; }
+  .dc-tab:hover { background: #f1f3f4; }
+  .dc-tab.on { background: #d3e3fd; color: #041e49; }
+  .dc-tab .n { min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: #0b57d0; color: #fff; font-size: 10px; line-height: 16px; text-align: center; }
   #d-people { display: flex; }
   #d-people .d-avatar { margin-left: -6px; border: 2px solid #f9fbfd; box-sizing: content-box; }
   #d-chat { position: fixed; right: 16px; top: 112px; bottom: 16px; width: 340px; max-width: calc(100vw - 32px); background: #fff; border-radius: 12px; box-shadow: 0 1px 3px rgba(60,64,67,.3), 0 4px 8px 3px rgba(60,64,67,.15); z-index: 45; display: flex; flex-direction: column; font-size: 14px; color: #1f1f1f; }
@@ -1146,7 +1159,7 @@
       <span class="d-rb d-hide-s" title="최근 변경사항 보기"><svg class="ic"><use href="#i-history"/></svg></span>
       <button class="d-rb d-chatbtn" data-doc="chat" title="댓글 기록 열기"><svg class="ic"><use href="#i-comment"/></svg><i class="d-dot" hidden></i></button>
       <span class="d-meet" title="회의에 참여하거나 이 탭을 바로 공유"><svg class="ic"><use href="#i-video"/></svg><svg class="ic s"><use href="#i-drop"/></svg></span>
-      <span class="d-share"><svg class="ic s"><use href="#i-lock"/></svg>공유</span>
+      <button type="button" class="d-share" data-doc="docshare" title="이 문서를 링크로 공유"><svg class="ic s"><use href="#i-lock"/></svg>공유</button>
       <span id="d-people"></span><span class="d-avatar">나</span>
     </div>
   </div>
@@ -1260,7 +1273,8 @@
 <div id="m-modal" class="m-modal" role="dialog" aria-modal="true" aria-label="창" hidden></div>
 <div id="d-pop" hidden></div>
 <aside id="d-chat" hidden>
-  <div class="dc-head"><span>댓글</span><button data-doc="chatclose" title="닫기"><svg class="ic"><use href="#m-close"/></svg></button></div>
+  <div class="dc-head"><span>댓글 · 쪽지</span><button type="button" data-doc="chatnew" title="새 1:1 쪽지·단체방" aria-label="새 대화">+</button><button type="button" data-doc="chatclose" title="닫기"><svg class="ic"><use href="#m-close"/></svg></button></div>
+  <div class="dc-tabs" role="tablist" aria-label="대화"></div>
   <div class="dc-list"></div>
   <p class="dc-note"></p>
   <form class="dc-name" hidden><label>댓글에 표시할 이름</label><input maxlength="20" autocomplete="off" placeholder="이름"><div class="dc-btns"><button type="submit" class="dc-send">확인</button></div></form>
@@ -1637,6 +1651,13 @@ const SHORTCUTS = [
 ];
 // 업데이트 내역 (도움말 메뉴, 설정). 새 기능을 올리면 맨 위에 추가한다
 const CHANGELOG = [
+  ['12월 7일', [
+    '댓글 창에서 전체·1:1 쪽지·단체방을 탭으로 골라 대화해요',
+    '문서 공유 버튼으로 보기/편집 링크를 만들고, 공유 문서 위에 그림을 그리거나 가위바위보를 해요',
+    '링크를 받은 사람은 편집 링크일 때 내 문서로 복사해 이어서 고쳐요',
+    'Spotify 공개 플레이리스트를 100곡씩 끝까지 읽어 최대 500곡까지 가져와요',
+    '가져오는 중 창을 닫으면 남은 검색을 취소하고, 제목 없이 길이만 맞는 영상은 넣지 않아요',
+  ]],
   ['12월 6일', [
     '문서 화면에서 빠른 메뉴(Ctrl+J)만 열어 플레이리스트를 골라 틀 수 있어요',
     '빠른 메뉴에서 대기열의 다음 곡을 바로 보고, 순서를 위·아래로 바꾸거나 뺄 수 있어요',
@@ -1885,6 +1906,9 @@ document.addEventListener('click', e => {
   if (d.dataset.doc === 'log') showLog();
   if (d.dataset.doc === 'chat') openChat();
   if (d.dataset.doc === 'chatclose') openChat(false);
+  if (d.dataset.doc === 'chatnew') openChatNew();
+  if (d.dataset.doc === 'chatdm') { const n = decodeURIComponent(d.dataset.name || ''); if (n) { closeModal(); selectChatTarget('dm', n); } }
+  if (d.dataset.doc === 'chattarget') { const k = d.dataset.kind || 'global', n = decodeURIComponent(d.dataset.name || ''); selectChatTarget(k, n); }
   if (d.dataset.doc === 'logclose') $('#d-log').hidden = true;
   if (d.dataset.doc === 'takeover') location.reload();
   if (d.dataset.doc === 'code') openCode();
@@ -1895,6 +1919,13 @@ document.addEventListener('click', e => {
   if (d.dataset.doc === 'doctab') switchDoc(d.dataset.id);
   if (d.dataset.doc === 'docnew') addDoc();
   if (d.dataset.doc === 'docclose') closeDocTab(d.dataset.id);
+  if (d.dataset.doc === 'docshare') shareDoc('view');
+  if (d.dataset.doc === 'docshareview') shareDoc('view');
+  if (d.dataset.doc === 'docshareedit') shareDoc('edit');
+  if (d.dataset.doc === 'docsharecopy') { if (pendingSharedDoc) copySharedDoc(); else copyDocShareUrl(); }
+  if (d.dataset.doc === 'docsharedraw') toggleSharedPaint();
+  if (d.dataset.doc === 'docsharegame') paintSharedGame();
+  if (d.dataset.doc === 'sdgame') playSharedGame(d.dataset.pick);
 });
 // Alt + ` (또는 Ctrl + `) 로 조작판을 열고 닫는다. 열어 둔 채 제목을 끌어 옮기고 크기를 바꿀 수 있다.
 // Alt 하나만 누르는 것으로는 아무것도 뜨지 않아 문서 위장은 그대로다.
@@ -2885,8 +2916,8 @@ function takeAuto() {
   return true;
 }
 // 검색 서버 부르기 (러버블 /api/search): {action: 'search', q} | {action: 'mix', id} → {results} | {error}
-async function searchApi(body) {
-  const r = await fetch(CONFIG.searchUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify(body) });
+async function searchApi(body, signal) {
+  const r = await fetch(CONFIG.searchUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify(body), signal });
   if (r.status === 401) kicked();
   const j = await r.json().catch(() => ({}));
   if (!r.ok && !j.error) j.error = 'HTTP ' + r.status;
@@ -4798,9 +4829,14 @@ function openModal(html) {
   modalEl.hidden = false;
   setTimeout(() => modalEl.querySelector('input:not([type=file]), textarea, button')?.focus(), 0);
 }
-function closeModal() { modalEl.hidden = true; modalEl.innerHTML = ''; pendingCover = null; }
+let spotifyJob = null;
+function closeModal() {
+  if (spotifyJob) { spotifyJob.cancelled = true; spotifyJob.controller.abort(); spotifyJob = null; }
+  modalEl.hidden = true; modalEl.innerHTML = ''; pendingCover = null;
+}
 let pendingCover = null;
 let pendingSharedPlaylist = null, pendingPlaylistShareUrl = '';
+let pendingSharedDoc = null, pendingDocShareUrl = '';
 function editPlaylist(p) {
   pendingCover = null;
   openModal(`<h3>세부 정보 수정<button data-act="modalclose" title="닫기">${ic('close')}</button></h3>
@@ -4815,7 +4851,7 @@ function spotifyModal() {
   const folders = store.folders.slice().sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'ko'))
     .map(f => `<option value="${esc(f.id)}">${esc(f.name)}</option>`).join('');
   openModal(`<h3>Spotify에서 가져오기<button data-act="modalclose" title="닫기">${ic('close')}</button></h3>
-    <p>공개 Spotify 플레이리스트 링크를 붙여 넣으면 곡을 찾아 내 플레이리스트로 만들어요. 최대 50곡이고, 맞는 영상이 없는 곡은 건너뛰어요.</p>
+    <p>공개 Spotify 플레이리스트 링크를 붙여 넣으면 곡을 찾아 내 플레이리스트로 만들어요. 100곡씩 끝까지 읽어 최대 500곡까지 가져오고, 맞는 영상이 없는 곡은 건너뛰어요.</p>
     <form data-form="spotifyimport"><div class="m-edit" style="display:block"><input type="text" name="url" inputmode="url" placeholder="https://open.spotify.com/playlist/..." autocomplete="off" spellcheck="false"></div>
       <label class="sp-folder">넣을 폴더 <select name="folder"><option value="">폴더 없음</option>${folders}</select></label>
       <div class="m-btns"><button type="button" class="no" data-act="modalclose">취소</button><button type="submit" class="go">가져오기</button></div></form>
@@ -4826,57 +4862,75 @@ const sq = s => String(s || '').toLowerCase().normalize('NFKC').replace(/[^\p{L}
 // 제목이 겹치고 길이가 비슷한 영상을 고른다. 커버·라이브·모음은 뒤로 밀어낸다
 function pickSpotifyTrack(list, x) {
   const want = (+x.ms || 0) / 1000, title = sq(x.t || x.title), artist = sq(String(x.a || x.artist || '').split(',')[0]);
+  if (!title) return null;
   let best = null, top = 0;
   for (const t of list.slice(0, 10)) {
     const sec = +t.seconds || 0;
     if (sec && (sec < 45 || sec > 900)) continue;
     const tt = sq(t.title), ch = sq(t.channel);
-    let score = title && tt.includes(title) ? 4 : 0;
-    if (artist && ch.includes(artist.slice(0, Math.min(4, artist.length)))) score += 1;
-    if (want && sec) { const gap = Math.abs(sec - want); score += gap <= 4 ? 3 : gap <= 12 ? 2 : gap <= 30 ? 1 : -2; }
+    if (!tt) continue;
+    // 제목이 전혀 맞지 않는데 길이만 비슷한 영상은 받지 않는다.
+    // 제목이 달라도 가수와 길이가 정확히 맞으면 같은 곡의 다른 표기로 본다
+    const titleHit = tt.includes(title) || (title.length >= 6 && tt.length >= 4 && title.includes(tt));
+    const artistHit = !!artist && ch.includes(artist.slice(0, Math.min(4, artist.length)));
+    const gap = want && sec ? Math.abs(sec - want) : Infinity;
+    if (!titleHit && !(artistHit && gap <= 4)) continue;
+    let score = titleHit ? 4 : 0;
+    if (artistHit) score += 1;
+    if (want && sec) score += gap <= 4 ? 3 : gap <= 12 ? 2 : gap <= 30 ? 1 : -2;
     if (/cover|live|1시간|한시간|playlist|모음|mix|sped|slowed|reaction/i.test(t.title)) score -= 2;
     if (score > top) { top = score; best = t; }
   }
-  return top >= 3 ? best : null;
+  return top >= 4 ? best : null;
 }
 async function importSpotify(form) {
   const box = modalEl.querySelector('[data-sp-progress]'), btn = form.querySelector('button[type="submit"]');
   const say = (text, bad) => { if (box) { box.hidden = false; box.textContent = text; box.style.color = bad ? '#f87171' : ''; } };
+  const job = { cancelled: false, controller: new AbortController() };
+  spotifyJob = job;
+  const stopped = () => job.cancelled || spotifyJob !== job;
   if (btn) { btn.disabled = true; btn.textContent = '가져오는 중…'; }
   try {
     say('플레이리스트 정보를 받는 중…');
-    const r = await fetch('/api/spotify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify({ url: form.elements.url.value }) });
+    const r = await fetch('/api/spotify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify({ url: form.elements.url.value }), signal: job.controller.signal });
     if (r.status === 401) { kicked(); return; }
     const j = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(j.error === 'url' || j.error === 'bad request' ? 'Spotify 플레이리스트 주소가 아니에요' : j.error === 'empty' ? '가져올 곡이 없어요' : '비공개이거나 읽을 수 없는 플레이리스트예요');
-    const list = Array.isArray(j.tracks) ? j.tracks.slice(0, 50) : [];
+    if (stopped()) return;
+    const list = Array.isArray(j.tracks) ? j.tracks.slice(0, 500) : [];
     if (!list.length) throw new Error('가져올 곡이 없어요');
+    const total = Math.max(list.length, +j.total || 0);
     const out = new Array(list.length);
     let done = 0, next = 0;
     const work = async () => {
-      while (next < list.length) {
+      while (next < list.length && !stopped()) {
         const i = next++, x = list[i];
         try {
-          const s = await searchApi({ action: 'search', q: `${x.t || x.title} ${x.a || x.artist}`.trim().slice(0, 200) });
+          const s = await searchApi({ action: 'search', q: `${x.t || x.title} ${x.a || x.artist}`.trim().slice(0, 200) }, job.controller.signal);
+          if (stopped()) return;
           const t = pickSpotifyTrack(s.results || [], x);
           if (t) out[i] = { ...slim(t), at: Date.now() };
-        } catch (e) {}
+        } catch (e) { if (stopped()) return; }
         done++;
         say(`${done}/${list.length}곡 찾는 중…`);
       }
     };
     await Promise.all([work(), work(), work()]);
+    if (stopped()) return;
     const seen = new Set(), tracks = out.filter(t => t && !seen.has(t.id) && seen.add(t.id));
     if (!tracks.length) throw new Error('맞는 영상을 찾지 못했어요');
     const p = newPlaylist();
     p.name = String(j.name || 'Spotify 플레이리스트').slice(0, 100);
-    p.desc = `Spotify에서 가져옴 · ${tracks.length}/${list.length}곡`;
+    p.desc = `Spotify에서 가져옴 · ${tracks.length}/${list.length}곡${total > list.length ? ` (전체 ${total}곡 중 ${list.length}곡)` : ''}`;
     p.tracks = tracks;
     if (j.cover) p.cover = j.cover;
     if (form.elements.folder.value && folderById(form.elements.folder.value)) p.folder = form.elements.folder.value;
+    spotifyJob = null;
     save(); closeModal(); renderLibHead(); go({ name: 'playlist', id: p.id });
     toast(`${tracks.length}곡을 가져왔어요`);
   } catch (e) {
+    if (stopped()) return;
+    spotifyJob = null;
     say(e.message || '가져오지 못했어요', true);
     delete form.dataset.busy;
     if (btn) { btn.disabled = false; btn.textContent = '가져오기'; }
@@ -5356,6 +5410,142 @@ function importSharedPlaylist() {
   setMode('music');
   go({ name: 'playlist', id: p.id });
   toast('플레이리스트를 내 보관함에 추가했어요');
+}
+// ---------- 문서 링크 공유 ----------
+// 문서 내용을 URL 해시에 담는다. 서버 없이도 보기/편집 권한을 링크마다 정할 수 있고, 받은 사람은 자기 문서로 복사해 고친다.
+const DOC_SHARE_MAX = 60000;
+function cleanSharedDocHtml(html) {
+  // 위험한 태그·이벤트 속성을 먼저 지운 뒤 DOM으로 한 번 더 검사한다. 템플릿에 넣는 순간 CSP가 막는 일도 줄인다
+  const raw = String(html || '').slice(0, DOC_SHARE_MAX)
+    .replace(/<\s*(script|iframe|object|embed|link|meta|form|base|style|template|noscript|frame|frameset)\b[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi, '')
+    .replace(/<\s*(script|iframe|object|embed|link|meta|form|base|style|template|noscript|frame|frameset)\b[^>]*\/?\s*>/gi, '')
+    .replace(/\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+    .replace(/\s+(?:href|xlink:href)\s*=\s*(?:"\s*javascript:[^"]*"|'\s*javascript:[^']*'|javascript:[^\s>]+)/gi, '')
+    .replace(/\s+srcdoc\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+  const tpl = document.createElement('template');
+  tpl.innerHTML = raw;
+  tpl.content.querySelectorAll('script,iframe,object,embed,link,meta,form,base,style,template,noscript,frame,frameset').forEach(n => n.remove());
+  for (const el of [...tpl.content.querySelectorAll('*')]) {
+    for (const a of [...el.attributes]) {
+      const n = a.name.toLowerCase(), v = a.value.trim();
+      if (n.startsWith('on') || n === 'srcdoc' || n === 'contenteditable' || n === 'target') el.removeAttribute(a.name);
+      else if ((n === 'href' || n === 'xlink:href') && !/^(https?:|mailto:|#|\/)/i.test(v)) el.removeAttribute(a.name);
+      else if (n === 'style' && /url\s*\(/i.test(v)) el.removeAttribute(a.name);
+    }
+  }
+  return tpl.innerHTML;
+}
+function docShareUrl(mode = 'view') {
+  const d = syncDoc(), html = String(d.html || '');
+  if (html.length > DOC_SHARE_MAX) throw new Error('문서가 너무 커서 링크로 공유할 수 없어요');
+  const payload = { v: 1, t: String(d.title || '제목 없는 문서').slice(0, 200), h: html, m: mode === 'edit' ? 'edit' : 'view' };
+  const url = new URL(location.href);
+  url.hash = `smdoc=${base64UrlEncode(JSON.stringify(payload))}`;
+  if (url.href.length > PLAYLIST_SHARE_URL_MAX) throw new Error('링크가 너무 길어요. 문서를 조금 줄여 주세요');
+  return url.href;
+}
+function shareDoc(mode = 'view') {
+  let url;
+  try { url = docShareUrl(mode); } catch (e) { toast(e.message || '공유 링크를 만들지 못했어요'); return; }
+  pendingSharedDoc = null; pendingDocShareUrl = url;
+  const edit = mode === 'edit', other = edit ? 'view' : 'edit';
+  openModal(`<h3>문서 공유<button data-act="modalclose" title="닫기">${ic('close')}</button></h3>
+    <p>${edit ? '받은 사람이 내 문서로 복사해 고칠 수 있는 링크예요.' : '읽기 전용 링크예요. 받은 사람은 내용을 보고 그림·미니게임을 할 수 있어요.'}</p>
+    <textarea id="doc-share-url" class="m-share-url" readonly aria-label="문서 공유 링크">${esc(url)}</textarea>
+    <div class="m-btns"><button class="no" data-act="modalclose">닫기</button><button class="go" data-doc="docsharecopy">링크 복사</button></div>
+    <p class="m-hint"><button class="chip" data-doc="docshare${other}">${other === 'edit' ? '편집 링크 만들기' : '보기 링크 만들기'}</button> 링크에 문서 내용이 통째로 들어가요.</p>`);
+  setTimeout(() => { const f = $('#doc-share-url'); if (f) { f.focus(); f.select(); } }, 0);
+}
+function copyDocShareUrl() {
+  const field = $('#doc-share-url'), url = pendingDocShareUrl || field?.value;
+  if (!url) return;
+  const copied = () => { toast('문서 공유 링크를 복사했어요'); closeModal(); pendingDocShareUrl = ''; };
+  const fallback = () => {
+    if (field) { field.focus(); field.select(); try { if (document.execCommand('copy')) return copied(); } catch (e) {} }
+    toast('링크를 선택했어요. 복사해 주세요');
+  };
+  if (typeof navigator.clipboard?.writeText === 'function') navigator.clipboard.writeText(url).then(copied, fallback);
+  else fallback();
+}
+function parseSharedDoc(token) {
+  const data = JSON.parse(base64UrlDecode(token));
+  if (!data || data.v !== 1 || typeof data.t !== 'string' || typeof data.h !== 'string' || (data.m !== 'view' && data.m !== 'edit')) throw new Error('invalid doc');
+  return { title: data.t.trim().slice(0, 200) || '공유 문서', html: cleanSharedDocHtml(data.h), mode: data.m };
+}
+let sdGameScore = { w: 0, l: 0, d: 0 };
+function offerSharedDoc(data) {
+  pendingSharedDoc = data;
+  sdGameScore = { w: 0, l: 0, d: 0 };
+  openModal(`<h3>${data.mode === 'edit' ? '공유 문서 · 편집' : '공유 문서 · 보기'}<button data-act="modalclose" title="닫기">${ic('close')}</button></h3>
+    <p><b>${esc(data.title)}</b>${data.mode === 'edit' ? ' · 내 문서로 복사해 고칠 수 있어요' : ' · 읽기 전용'}</p>
+    <div class="sd-wrap" id="sd-wrap"><div class="shared-doc" id="shared-doc"></div><canvas id="sd-paint" hidden></canvas></div>
+    <div class="sd-game" id="sd-game" hidden></div>
+    <div class="m-btns"><button class="no" data-act="modalclose">닫기</button><button class="no" data-doc="docsharedraw">그림</button><button class="no" data-doc="docsharegame">미니게임</button>${data.mode === 'edit' ? '<button class="go" data-doc="docsharecopy">내 문서로 복사</button>' : ''}</div>
+    <p class="m-hint">그림은 이 화면에서만 보이고 저장되지 않아요.</p>`);
+  const host = $('#shared-doc'); if (host) host.innerHTML = data.html;
+}
+function copySharedDoc() {
+  const data = pendingSharedDoc;
+  if (!data) return;
+  pendingSharedDoc = null; closeModal();
+  if (!storeWritable) return toast('이 브라우저에서는 문서를 저장할 수 없어요');
+  syncDoc();
+  const d = { id: newDocId(), title: data.title.slice(0, 200) || '공유 문서', html: data.html, at: Date.now() };
+  while (store.docs.some(x => x.id === d.id)) d.id += 'x';
+  store.docs.push(d);
+  if (JSON.stringify(store).length > STORE_MAX) { store.docs.pop(); return toast('저장 공간이 부족해 문서를 복사하지 못했어요'); }
+  loadDoc(d); save();
+  toast('공유 문서를 내 문서로 복사했어요');
+}
+function toggleSharedPaint() {
+  const wrap = $('#sd-wrap'), canvas = $('#sd-paint');
+  if (!wrap || !canvas) return;
+  if (!canvas.hidden) { canvas.hidden = true; return; }
+  wrap.scrollTop = 0;
+  canvas.width = Math.max(1, wrap.clientWidth); canvas.height = Math.max(1, wrap.scrollHeight);
+  canvas.style.width = canvas.width + 'px'; canvas.style.height = canvas.height + 'px';
+  canvas.hidden = false;
+  const ctx = canvas.getContext('2d'), red = '#d93025';
+  ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = red;
+  let down = false;
+  const pos = e => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  canvas.onpointerdown = e => { down = true; canvas.setPointerCapture?.(e.pointerId); const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+  canvas.onpointermove = e => { if (!down) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
+  canvas.onpointerup = canvas.onpointercancel = () => { down = false; };
+  toast('문서 위에 그려 보세요. 그림은 저장되지 않아요');
+}
+function paintSharedGame(note = '') {
+  const box = $('#sd-game');
+  if (!box) return;
+  box.hidden = false;
+  box.innerHTML = `<b>가위바위보</b> <span class="m-hint">이김 ${sdGameScore.w} · 비김 ${sdGameScore.d} · 짐 ${sdGameScore.l}</span>
+    <div class="sd-row">${['가위', '바위', '보'].map(x => `<button data-doc="sdgame" data-pick="${x}">${x}</button>`).join('')}</div>
+    <div id="sd-game-note" class="m-hint">${esc(note || '하나를 골라 보세요.')}</div>`;
+}
+function playSharedGame(pick) {
+  const opts = ['가위', '바위', '보'], cpu = opts[Math.floor(Math.random() * 3)];
+  const win = (pick === '가위' && cpu === '보') || (pick === '바위' && cpu === '가위') || (pick === '보' && cpu === '바위');
+  const draw = pick === cpu;
+  if (draw) sdGameScore.d++; else if (win) sdGameScore.w++; else sdGameScore.l++;
+  paintSharedGame(`나 ${pick} · 컴퓨터 ${cpu} — ${draw ? '비겼어요' : win ? '이겼어요!' : '졌어요'}`);
+}
+function consumeSharedDocLink() {
+  const params = new URLSearchParams(location.hash.replace(/^#/, ''));
+  let token = params.get('smdoc');
+  try {
+    if (token) sessionStorage.setItem('sm.docSharePending', token);
+    else token = sessionStorage.getItem('sm.docSharePending');
+  } catch (e) {}
+  if (!token) return;
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  try {
+    const data = parseSharedDoc(token);
+    try { sessionStorage.removeItem('sm.docSharePending'); } catch (e) {}
+    setTimeout(() => offerSharedDoc(data), 0);
+  } catch (e) {
+    try { sessionStorage.removeItem('sm.docSharePending'); } catch (err) {}
+    toast('문서 링크가 잘못되었거나 너무 커요');
+  }
 }
 function canReorder(key) { const v = viewOf(key); return key.startsWith('pl:') && !v.by && !v.q; }
 function reorderPlaylist(p, idx, to) {
@@ -5846,6 +6036,7 @@ document.addEventListener('click', e => {
       Q.user = 0; renderQueue(); if (quickOpen) renderQuickActs($('#q-input').value); break;
     }
     case 'friendplay': { const f = chat.friends.find(x => x.name === id); if (f?.np) setQueue([npTrack(f.np)], 0, autoplayOn() ? 'search' : 'list', { key: 'friend', name: `${f.name}님이 듣는 곡` }); break; }
+    case 'frienddm': openChat(true); selectChatTarget('dm', id); break;
     case 'along': toggleAlong(id); break;
     case 'toggle': togglePlay(); break;
     case 'prev': prev(); break;
@@ -6205,6 +6396,16 @@ document.addEventListener('submit', async e => {
     if (v && old && v !== old) chatRequest({ action: 'poll', name: old, np: null }).catch(() => {});
     if (v) { store.settings.chatName = v; save(); chatPoll(); }
     closeModal(); renderAll();
+  }
+  if (form === 'chatdmstart') {
+    const v = f.elements.name?.value.trim().slice(0, 20);
+    if (!v) return;
+    closeModal(); selectChatTarget('dm', v);
+  }
+  if (form === 'chatroomstart') {
+    const v = f.elements.room?.value.trim().slice(0, 30);
+    if (!v) return;
+    closeModal(); selectChatTarget('room', v);
   }
   if (form === 'friendname') {
     const v = f.querySelector('input').value.trim().slice(0, 20);
@@ -7087,8 +7288,73 @@ $('#main').addEventListener('touchend', e => {
 
 // ---------- 친구 채팅 (문서의 '댓글' 창, 오른쪽 위 접속 표시) ----------
 const chatEl = $('#d-chat'), chatList = $('#d-chat .dc-list'), chatDot = $('.d-right [data-doc="chat"] .d-dot');
-const chat = { since: 0, msgs: [], online: [], friends: [], now: 0, along: '', timer: 0, busy: false, again: false };
+const chat = { since: 0, msgs: [], online: [], friends: [], now: 0, along: '', timer: 0, busy: false, again: false, target: { kind: 'global' } };
 const chatName = () => store.settings.chatName || '';
+function chatSeen() {
+  const seen = store.settings.chatSeenThreads;
+  if (!seen || typeof seen !== 'object' || Array.isArray(seen)) store.settings.chatSeenThreads = { global: 0 };
+  return store.settings.chatSeenThreads;
+}
+const dmKey = (a, b) => 'dm:' + [a, b].map(n => encodeURIComponent(n)).sort().join('|');
+function chatKeyOf(m) {
+  if (m.room) return 'room:' + encodeURIComponent(m.room);
+  if (m.to) return dmKey(m.name, m.to);
+  return 'global';
+}
+function chatTargetKey(t = chat.target) {
+  if (t.kind === 'room') return 'room:' + encodeURIComponent(t.name);
+  if (t.kind === 'dm') return dmKey(chatName(), t.name);
+  return 'global';
+}
+function chatThreadTitle(key) {
+  if (key === 'global') return '전체';
+  if (key.startsWith('room:')) return decodeURIComponent(key.slice(5));
+  const names = key.slice(3).split('|').map(decodeURIComponent);
+  return names.find(n => n !== chatName()) || names[0] || '쪽지';
+}
+function chatThreadMsgs(key) { return chat.msgs.filter(m => chatKeyOf(m) === key); }
+function chatThreads() {
+  const map = new Map();
+  for (const m of chat.msgs) {
+    const key = chatKeyOf(m);
+    const t = map.get(key) || { key, at: 0, msgs: [] };
+    t.msgs.push(m); t.at = Math.max(t.at, +m.at || 0); map.set(key, t);
+  }
+  const cur = chatTargetKey();
+  if (!map.has(cur)) map.set(cur, { key: cur, at: 0, msgs: [] });
+  if (!map.has('global')) map.set('global', { key: 'global', at: 0, msgs: [] });
+  return [...map.values()].sort((a, b) => a.key === 'global' ? -1 : b.key === 'global' ? 1 : b.at - a.at);
+}
+function chatUnread(key) {
+  const seen = +chatSeen()[key] || 0;
+  return chatThreadMsgs(key).filter(m => +m.at > seen && m.name !== chatName()).length;
+}
+function renderChatTabs() {
+  const box = $('#d-chat .dc-tabs');
+  if (!box) return;
+  box.innerHTML = chatThreads().map(t => {
+    const kind = t.key === 'global' ? 'global' : t.key.startsWith('room:') ? 'room' : 'dm';
+    const name = kind === 'global' ? '' : kind === 'room' ? decodeURIComponent(t.key.slice(5)) : (t.key.slice(3).split('|').map(decodeURIComponent).find(n => n !== chatName()) || '');
+    const n = chatUnread(t.key);
+    return `<button type="button" class="dc-tab${t.key === chatTargetKey() ? ' on' : ''}" role="tab" aria-selected="${t.key === chatTargetKey()}" data-doc="chattarget" data-kind="${kind}" data-name="${esc(encodeURIComponent(name))}" title="${esc(chatThreadTitle(t.key))}">${esc(chatThreadTitle(t.key))}${n ? `<span class="n">${n > 99 ? '99+' : n}</span>` : ''}</button>`;
+  }).join('');
+}
+function selectChatTarget(kind, name) {
+  chat.target = kind === 'global' ? { kind: 'global' } : { kind, name };
+  openChat(true);
+  renderChatTabs(); renderChat(); markChatSeen();
+  setTimeout(() => $('#d-chat textarea')?.focus(), 0);
+}
+function openChatNew() {
+  if (!chatName()) return openChat(true);
+  const people = [...new Set([...chat.online, ...chat.friends.map(f => f.name)])].filter(n => n && n !== chatName());
+  openModal(`<h3>새 대화<button data-act="modalclose" title="닫기">${ic('close')}</button></h3>
+    <p class="m-hint">이름을 적으면 그 사람과 1:1 쪽지를 시작해요. 단체방은 이름을 정해 만들고, 같은 이름을 아는 사람이 들어와요.</p>
+    <form data-form="chatdmstart"><div class="m-edit" style="display:block"><label class="m-lab" for="dm-name">1:1 상대 이름</label><input id="dm-name" name="name" maxlength="20" autocomplete="off" spellcheck="false" placeholder="친구 이름"></div><div class="m-btns"><button type="button" class="no" data-act="modalclose">취소</button><button type="submit" class="go">1:1 시작</button></div></form>
+    <form data-form="chatroomstart"><div class="m-edit" style="display:block"><label class="m-lab" for="room-name">단체방 이름</label><input id="room-name" name="room" maxlength="30" autocomplete="off" spellcheck="false" placeholder="예: 우리 셋"></div><div class="m-btns"><button type="button" class="no" data-act="modalclose">취소</button><button type="submit" class="go">단체방 열기</button></div></form>
+    ${people.length ? `<p class="m-hint">지금 접속한 사람: ${people.map(n => `<button class="chip" data-doc="chatdm" data-name="${esc(encodeURIComponent(n))}">${esc(n)}</button>`).join(' ')}</p>` : ''}`);
+  setTimeout(() => modalEl.querySelector('[name="name"]')?.focus(), 0);
+}
 const nameColor = name => { let h = 0; for (const c of name) h = (h * 31 + c.codePointAt(0)) % 360; return `hsl(${h} 45% 45%)`; };
 const nameCircle = (name, cls) => `<span class="${cls}" style="background:${nameColor(name)}" title="${esc(name)}">${esc([...name][0] || '?')}</span>`;
 function chatTime(at) {
@@ -7119,7 +7385,7 @@ function renderFriends() {
     return `<div class="fr"><span class="av${chat.online.includes(f.name) ? ' on' : ''}" style="background:${nameColor(f.name)}">${esc([...f.name][0] || '?')}</span><div class="tx">
       <div class="t0">${esc(f.name)}<span>${live ? '<span class="eq"><i></i><i></i><i></i></span>' : esc(friendAgo(f))}</span></div>
       <div class="t1" data-act="friendplay" data-id="${esc(f.name)}" title="이 곡 재생">${esc(f.np.title)}</div><div class="t2">${esc(f.np.artist || '')}</div>
-      ${live ? `<button class="pill${on ? ' on' : ''}" data-act="along" data-id="${esc(f.name)}">${on ? '같이 듣는 중' : '같이 듣기'}</button>` : ''}
+      ${live ? `<button class="pill${on ? ' on' : ''}" data-act="along" data-id="${esc(f.name)}">${on ? '같이 듣는 중' : '같이 듣기'}</button>` : ''}<button class="pill" data-act="frienddm" data-id="${esc(f.name)}">쪽지</button>
     </div></div>`;
   }).join('');
   $('#friends').innerHTML = head + `<div class="rp-body">${rows || '<p class="m-hint">아직 친구 활동이 없어요. 친구가 곡을 들으면 여기에 나와요.</p>'}</div>`;
@@ -7153,9 +7419,16 @@ async function chatRequest(body) {
   return j;
 }
 function markChatSeen() {
-  const last = chat.msgs.length ? chat.msgs[chat.msgs.length - 1].id : 0;
-  if (last > (store.settings.chatSeen || 0)) { store.settings.chatSeen = last; save(); }
-  chatDot.hidden = true;
+  const key = chatTargetKey(), list = chatThreadMsgs(key);
+  const at = list.length ? Math.max(...list.map(m => +m.at || 0)) : 0;
+  const seen = chatSeen();
+  if (at > (+seen[key] || 0)) { seen[key] = at; save(); }
+  if (key === 'global') {
+    const last = list.length ? list[list.length - 1].id : 0;
+    if (last > (store.settings.chatSeen || 0)) { store.settings.chatSeen = last; save(); }
+  }
+  chatDot.hidden = !chatThreads().some(t => chatUnread(t.key) > 0);
+  renderChatTabs();
 }
 function chatApply(j) {
   for (const m of j.messages || []) if (m.id > chat.since) { chat.msgs.push(m); chat.since = m.id; }
@@ -7166,15 +7439,17 @@ function chatApply(j) {
   if (mode === 'music') renderFriends();
   syncAlong();
   $('#d-people').innerHTML = chat.online.filter(n => n !== chatName()).map(n => nameCircle(n, 'd-avatar')).join('');
+  renderChatTabs();
   if (!chatEl.hidden) markChatSeen();
-  else chatDot.hidden = !chat.msgs.some(m => m.id > (store.settings.chatSeen || 0) && m.name !== chatName());
+  else chatDot.hidden = !chatThreads().some(t => chatUnread(t.key) > 0);
   renderChat();
 }
 function renderChat() {
   if (chatEl.hidden) return;
   const atBottom = chatList.scrollTop + chatList.clientHeight >= chatList.scrollHeight - 30;
-  chatList.innerHTML = chat.msgs.map(m => `<div class="dc-msg"><div class="dc-who">${nameCircle(m.name, 'dc-av')}<div class="dc-name"><b>${esc(m.name)}</b><div class="dc-time">${chatTime(m.at)}</div></div></div><div class="dc-text">${esc(m.text)}</div></div>`).join('')
-    || '<p class="dc-empty">아직 댓글이 없어요</p>';
+  const key = chatTargetKey(), list = chatThreadMsgs(key);
+  chatList.innerHTML = list.map(m => `<div class="dc-msg"><div class="dc-who">${nameCircle(m.name, 'dc-av')}<div class="dc-name"><b>${esc(m.name)}</b><div class="dc-time">${chatTime(m.at)}</div></div></div><div class="dc-text">${esc(m.text)}</div></div>`).join('')
+    || `<p class="dc-empty">${key === 'global' ? '아직 댓글이 없어요' : '아직 쪽지가 없어요'}</p>`;
   if (atBottom) chatList.scrollTop = chatList.scrollHeight;
 }
 // 창이 열려 있으면 3초, 친구 활동을 보거나 같이 듣는 중이면 5초, 닫혀 있으면 15초(접속 표시·새 글 점), 탭이 안 보이면 1분마다
@@ -7195,8 +7470,10 @@ async function chatPoll() {
 }
 async function chatSend(text) {
   if (!text.trim()) return false;
-  try { chatApply(await chatRequest({ action: 'send', text })); setChatNote(''); return true; }
-  catch (e) { setChatNote('댓글을 보내지 못했어요.'); return false; }
+  const t = chat.target;
+  const extra = t.kind === 'dm' ? { to: t.name } : t.kind === 'room' ? { room: t.name } : {};
+  try { chatApply(await chatRequest({ action: 'send', text, ...extra })); setChatNote(''); return true; }
+  catch (e) { setChatNote('쪽지를 보내지 못했어요.'); return false; }
 }
 function openChat(open = chatEl.hidden) {
   chatEl.hidden = !open;
@@ -7204,7 +7481,7 @@ function openChat(open = chatEl.hidden) {
   const named = !!chatName();
   $('#d-chat .dc-name').hidden = named;
   $('#d-chat .dc-form').hidden = !named;
-  renderChat(); markChatSeen();
+  renderChatTabs(); renderChat(); markChatSeen();
   if (named) { chatPoll(); setTimeout(() => $('#d-chat textarea').focus(), 0); }
   else setTimeout(() => $('#d-chat .dc-name input').focus(), 0);
 }
@@ -7266,6 +7543,7 @@ setInterval(checkMe, 60000);
 // 처음 온 사람에게만: 단축키 → 업데이트 내역. 띄우는 순간 봤음으로 저장해서 다시는 안 뜬다
 if (FIRST_VISIT && !store.settings.introSeen) { store.settings.introSeen = true; save(); showKeys(true); }
 consumeSharedPlaylistLink();
+consumeSharedDocLink();
 </script>
 </body>
 </html>
